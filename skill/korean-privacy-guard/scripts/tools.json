@@ -2,7 +2,7 @@
  {
   "name": "schema",
   "title": "표 짜임 보기",
-  "description": "이름·연락처 등 개인정보가 든 엑셀(xlsx·xls)·한셀(cell)·CSV의 시트, 열 이름, 자료형만 봅니다. 칸 값은 돌려주지 않습니다. 개인정보가 든 표를 다룰 때 가장 먼저 부르세요.",
+  "description": "이름·연락처 등 개인정보가 든 표 파일(엑셀 xlsx·xls, 한셀 cell, csv)의 시트, 열 이름, 자료형만 봅니다. 칸 값은 돌려주지 않습니다. 개인정보가 든 표를 다룰 때 가장 먼저 부르세요.",
   "inputSchema": {
    "type": "object",
    "properties": {

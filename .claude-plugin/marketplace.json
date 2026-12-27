@@ -7,7 +7,7 @@
     {
       "name": "korean-privacy-guard",
       "source": "./plugin",
-      "description": "엑셀·한셀·CSV와 구글 시트·노션 표의 개인정보가 AI에게 넘어가는 것을 줄입니다."
+      "description": "표 파일(xlsx·xls·cell·csv)과 구글 시트·노션 데이터베이스의 개인정보가 AI에게 넘어가는 것을 줄입니다."
     }
   ]
 }

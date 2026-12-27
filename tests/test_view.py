@@ -35,7 +35,7 @@ def test_free_text_is_passed_as_is(box):
 
 def test_unknown_header_is_masked(box):
     p = S.book(box / 'a.xlsx', {'김민준': [['학번', '성명', '김민준 관찰', '꿈끼탐색']] + [[S.SID[i], n, 1, 2] for i, n in enumerate(S.NAMES)]})
-    s, _ = call('schema', {'path': str(p)}); t = dump(s); assert '김민준' not in t and '□ 관찰' in t and '모르는 이름' in t and '꿈끼' not in t and '이름 가림' in t
+    s, _ = call('schema', {'path': str(p)}); t = dump(s); assert '김민준' not in t and '□ 관찰' in t and '꿈끼탐색' in t and '이름 가림' in t      # 사람 이름처럼 생기지 않은 낯선 열 이름은 보여 준다
 
 def test_errors_do_not_echo(box):
     p = box / '깨짐.xlsx'; p.write_bytes(b'PK\x03\x04' + '김민준'.encode() * 50); o, bad = call('view', {'path': str(p)}); assert bad and '김민준' not in dump(o)

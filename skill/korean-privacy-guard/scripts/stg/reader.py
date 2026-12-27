@@ -22,9 +22,10 @@ class Unreadable(Exception):
     """메시지는 언제나 아래 고정 문구 가운데 하나다."""
 
 class Sheet:
-    __slots__ = ('name', 'hidden', 'rows', 'merges', 'side', 'part', 'formulas', 'pending', 'typed', 'widths', 'heights', 'note')   # typed·widths·heights는 legacy가 xlsx로 옮길 때만 채운다
+    __slots__ = ('name', 'hidden', 'rows', 'merges', 'side', 'part', 'formulas', 'pending', 'typed', 'widths', 'heights', 'note', 'opened')   # typed·widths·heights는 legacy가 xlsx로 옮길 때만 채운다
     def __init__(s, name, rows=None, hidden=False, merges=(), side=(), part=None, note=False):
         s.name, s.rows, s.hidden, s.merges, s.side, s.part, s.note = name, rows or {}, hidden, list(merges), list(side), part, note   # note: 진짜 시트가 아니라 메모·글상자 글을 모아 둔 자리
+        s.opened = ()                                              # 사용자가 '열 허용'으로 연 열 이름(다듬은 꼴)
         s.formulas = set()                                         # 수식이 든 칸 (행, 열)
         s.pending = set()                                          # 그 가운데 계산된 값이 저장되지 않아 비어 보이는 칸
     def width(s): return max((max(r) + 1 for r in s.rows.values() if r), default=0)

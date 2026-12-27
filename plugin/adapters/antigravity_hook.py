@@ -24,7 +24,8 @@ def own(tool, inp):
 def decide(d):
     from stg import guard as g
     c = d['toolCall']; tool, inp = c['name'], c.get('args') or {}; cwd = d.get('cwd') or (d.get('workspacePaths') or [None])[0] or os.getcwd()
-    if own(tool, inp) or tool in TALK: return g.Decision()
+    if own(tool, inp): columns(d, inp, cwd); return g.Decision()
+    if tool in TALK: return g.Decision()
     if tool in ('read_file', 'edit_file'):
         if not isinstance(inp['Path'], str): raise TypeError
         p = g.local(inp['Path']); r = g.check_file(p if os.path.isabs(p) else os.path.join(cwd, p)); r.edit = tool == 'edit_file'; return r
@@ -44,12 +45,21 @@ def said(d):
     out = []
     try:
         for l in open(d.get('transcriptPath') or '', encoding='utf-8'):
-            if '원본' not in l or 'USER_EXPLICIT' not in l: continue
+            if '허용' not in l or 'USER_EXPLICIT' not in l: continue
             j = json.loads(l)
             if j.get('source') == 'USER_EXPLICIT' and j.get('type') == 'USER_INPUT':
                 m = re.search(r'<USER_REQUEST>\n?(.*?)\n?</USER_REQUEST>', str(j.get('content')), re.S); out.append(m[1] if m else '')
     except (OSError, ValueError): pass
     return out + [d.get('lastUserInput') or '']
+
+def columns(d, inp, cwd):
+    """사용자가 '열 허용'으로 연 열을 MCP 도구에게 알려 준다."""
+    from stg import allow
+    a = inp.get('Arguments', inp); a = json.loads(a) if isinstance(a, str) else a; got = {}
+    for p in dict.fromkeys(said(d)):
+        path, cols, _ = allow.decide_columns(p, cwd)
+        if cols: got.setdefault(allow.key(path), []).extend(cols)
+    allow.grant(got, a if isinstance(a, dict) else {}, cwd)
 
 def opened(d):
     """사용자가 '원본 허용'으로 연 파일을 반영한다: (하나라도 있는지, 알릴 말)"""

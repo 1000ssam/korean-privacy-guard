@@ -150,7 +150,8 @@ def value_type(vals):
     return '고르는 값 %d가지' % k if n >= 5 and k <= max(2, min(8, n * .4)) else '짧은 글'
 
 class Column:
-    __slots__ = ('c', 'raw', 'label', 'known', 'kind', 'type')
+    __slots__ = ('c', 'raw', 'label', 'known', 'kind', 'type', 'opened')
+    def __init__(s): s.opened = False
 
 class Table:
     """problem이 있으면 짜임이 확실하지 않아 내용을 다루지 않는다."""
@@ -366,7 +367,21 @@ def find_table(sh):
     if any(v > 1 for v in same.values()) or any(v > 1 for v in dup.values()) and sum(v for v in last.values() if v > 1) >= .6 * len(t.columns):
         t.problem = '여러 단으로 나뉜 표'; t.detail = '같은 식별 열이 옆으로 되풀이되어 한 줄에 사람이 여러 명 있습니다.'
     if not t.data and not t.problem: t.problem = '자료 줄이 없음'; t.detail = '%s번째 줄을 열 이름으로 보았고, 그 아래에 자료가 없습니다.' % ', '.join(map(str, header))
+    if not t.problem and (con.get(h, 0) >= 2 or sum(map(_known, rows[h].values())) >= 2):   # 열 이름 줄이 확실하면 사전에 없는 열 이름도 보여 준다. 사람 이름이나 번호처럼 생긴 것은 계속 가린다
+        for x in t.columns:
+            if not x.known and x.raw and not (x.kind in ('이름으로 보이는 값', '이름이 든 칸') and not header_kind(x.raw)) and all(map(_plain_title, grid.get(x.c, []))): x.label = x.raw
+    for x in t.columns:
+        if sh.opened and x.kind not in FIXED and {W.N(x.raw), W.N(x.raw.split(' / ')[-1])} & set(sh.opened): x.kind = None; x.opened = True
     return t
+
+_TITLE_END = re.compile(r'(?:이름|명|번호|코드|일자|일시|금액|비용|수량|횟수|점수|등급|구분|종류|유형|상태|여부|내용|사유|비고|지역|장소|시간|기간|단위|규격|위치|비율|결과|방식|분야|기관|부서)$')
+def _plain_title(p):
+    """사전에 없는 열 이름을 그대로 보여 줘도 되는지. 첫 사람의 자료가 열 이름 자리에 온 것일 수 있어, 이름·번호처럼 생긴 것은 안 된다."""
+    q = re.sub(r'\([^)]*\)', '', p).strip()
+    if not q or len(p) > 20 or _sentence(p) or re.search(r'@|\d{3}', p) or any(r.search(p) for _, r in PAT) or W.roman_name(q) or re.fullmatch(r'[A-Z][a-z]+(?: [A-Z][a-z]+)+', q): return False
+    if any(W.name_grade(w) == 2 or len(w) >= 3 and W.name_grade(w[:3]) and w[:3] not in VOC and w[:3] not in DAILY for w in re.split(r'[\s()/_\-·,]+', p) if w): return False     # '윤가람 관찰', '윤가람점수'
+    if _TITLE_END.search(q): return W.name_grade(q) < 2
+    return not (_personal(q) or W.name_grade(q) or re.fullmatch(r'[가-힣]{2,4}', q) and q[0] in W.SUR_ALL or ' ' in q and not any(w in VOC or w in DAILY for w in q.split()))
 
 def _headless(sh, t, order, why):
     """열 이름을 정하지 못한 표: 값은 보이지 않고 줄 번호와 열마다의 꼴만 알려 준다."""

@@ -53,7 +53,9 @@ def shell(g, cmd, cwd, kinds=SHELLS):
 def decide(d):
     from stg import guard as g
     tool, inp, cwd = d['tool_name'], d.get('tool_input'), d.get('cwd') or os.getcwd()
-    if OWN.fullmatch(tool): return g.Decision()
+    if OWN.fullmatch(tool):
+        from stg import allow
+        allow.grant(allow.columns_of(d.get('session_id') or ''), inp if isinstance(inp, dict) else {}, cwd); return g.Decision()
     if tool in ('Bash', 'apply_patch'):
         c = inp['command']
         if not isinstance(c, str): raise TypeError
@@ -70,6 +72,10 @@ def allowed(d):
         if d.get('agent_id') or not who: return
         ok, notes = allow.decide(d.get('prompt') or '', d.get('cwd') or os.getcwd())
         if ok: allow.remember(who, ok)
+        p, cols, said = allow.decide_columns(d.get('prompt') or '', d.get('cwd') or os.getcwd())
+        if cols: allow.remember_columns(who, p, cols)
+        if said and _once.acquire(blocking=False):
+            sys.stdout.buffer.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': allow.COLUMN_NOTE % ' / '.join(said)}}, ensure_ascii=True).encode('ascii')); sys.stdout.flush(); return
         if notes and _once.acquire(blocking=False):
             o = {'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': '[AI 개인정보 보호기] 사용자가 원본 열기를 허용했습니다. ' + ' / '.join(notes) + '. 열 수 있다고 적힌 파일은 셸 명령(cat 등)으로 바로 읽으세요. 막히지 않습니다. privacy_table 도구는 허용한 파일에서도 이름을 빼고 보여 주므로 이 파일에는 쓰지 마세요. 이름 등 개인정보가 들어 있으니 필요한 만큼만 쓰세요. 허용되지 않은 파일이 있으면 사용자에게 까닭을 알리세요.'}}
             sys.stdout.buffer.write(json.dumps(o, ensure_ascii=True).encode('ascii')); sys.stdout.flush()

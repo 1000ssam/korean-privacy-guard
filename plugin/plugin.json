@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "korean-privacy-guard",
+  "version": "0.2.0",
+  "description": "엑셀·한셀·CSV와 구글 시트·노션 표의 개인정보가 AI에게 넘어가는 것을 줄입니다.",
+  "author": {
+    "name": "korean-privacy-guard contributors"
+  },
+  "keywords": [
+    "privacy",
+    "excel",
+    "csv",
+    "korean"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/codex.json",
+      "interface": {
+        "displayName": "AI 개인정보 보호기",
+        "shortDescription": "표의 개인정보를 빼고 보여 줍니다",
+        "developerName": "korean-privacy-guard contributors",
+        "category": "Productivity"
+      }
+    }
+  },
+  "license": "MIT"
+}

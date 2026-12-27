@@ -1,13 +1,13 @@
 {
-  "name": "school-privacy-guard-dev",
+  "name": "korean-privacy-guard",
   "owner": {
-    "name": "school-privacy-guard contributors"
+    "name": "korean-privacy-guard contributors"
   },
   "plugins": [
     {
-      "name": "school-privacy-guard",
+      "name": "korean-privacy-guard",
       "source": "./plugin",
-      "description": "엑셀·한셀·CSV의 개인정보 열이 AI에게 실수로 넘어가는 양을 줄입니다."
+      "description": "엑셀·한셀·CSV와 구글 시트·노션 표의 개인정보가 AI에게 넘어가는 것을 줄입니다."
     }
   ]
 }

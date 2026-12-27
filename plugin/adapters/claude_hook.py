@@ -6,7 +6,7 @@ sys.path.insert(0, ROOT)
 _c = os.environ.get('STG_STATE_DIR') or os.environ.get('CLAUDE_PLUGIN_DATA')
 if _c and '$' not in _c: sys.pycache_prefix = os.path.join(_c, 'pycache')   # 플러그인 폴더에는 쓰지 않고, 다음 실행을 빠르게 한다
 else: sys.dont_write_bytecode = True
-T = 'mcp__plugin_school-privacy-guard_table__'
+T = 'mcp__plugin_korean-privacy-guard_table__'
 NAMES = {k: T + k for k in ('schema', 'view', 'run', 'write', 'save_original')}
 
 def say(obj):
@@ -26,7 +26,7 @@ def decide(d):
         ok, notes = allow.decide(d.get('prompt') or '', cwd)
         if ok and who: allow.remember(who, ok)
         allow.recall(who); r = g.check_prompt(d.get('prompt') or '', cwd)
-        if notes and not r.block: say({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': '[학교 개인정보 보호기] 사용자가 원본 열기를 허용했습니다. ' + ' / '.join(notes) + '. 열 수 있다고 적힌 파일은 막히지 않으니 셸 명령이나 읽기 도구로 바로 읽으세요. 이름 등 개인정보가 들어 있으니 필요한 만큼만 쓰세요. 허용되지 않은 파일이 있으면 사용자에게 까닭을 알리세요.'}})
+        if notes and not r.block: say({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': '[AI 개인정보 보호기] 사용자가 원본 열기를 허용했습니다. ' + ' / '.join(notes) + '. 열 수 있다고 적힌 파일은 막히지 않으니 셸 명령이나 읽기 도구로 바로 읽으세요. 이름 등 개인정보가 들어 있으니 필요한 만큼만 쓰세요. 허용되지 않은 파일이 있으면 사용자에게 까닭을 알리세요.'}})
         return r
     allow.recall(who)
     if tool.startswith(T): return g.Decision()
@@ -38,7 +38,7 @@ def decide(d):
     if tool in ('Bash', 'PowerShell', 'Monitor') or 'command' in inp and isinstance(inp['command'], str): return g.check_shell(inp.get('command') or '', cwd, cli, tool == 'PowerShell')
     return g.check_strings(inp, cwd, tool=tool)
 
-FAIL = '[학교 개인정보 보호기] 가져온 결과를 검사하다가 오류(%s)가 나서 내용을 넘기지 않았습니다. 사용자에게 엑셀로 내려받아 달라고 하거나, 범위를 줄여 다시 시도하세요.'
+FAIL = '[AI 개인정보 보호기] 가져온 결과를 검사하다가 오류(%s)가 나서 내용을 넘기지 않았습니다. 사용자에게 엑셀로 내려받아 달라고 하거나, 범위를 줄여 다시 시도하세요.'
 def shaped(old, text):
     """바꿔 끼우는 값은 원래 결과와 같은 꼴이어야 한다."""
     if isinstance(old, dict) and 'stdout' in old: return {**{k: v for k, v in old.items() if isinstance(v, bool)}, 'stdout': text, 'stderr': ''}
@@ -70,7 +70,7 @@ def main():
         r = decide(d)
         if not r.block: return
         if event == 'UserPromptSubmit':
-            deny(event, '[학교 개인정보 보호기] @로 붙인 파일은 %s. @로 붙이면 파일 내용이 통째로 AI에게 넘어갑니다. @를 지우고 파일 이름이나 경로만 적어 다시 보내 주세요. 이름까지 든 원본을 꼭 넘겨야 하면 첫 줄에 "원본 허용 파일이름"이라고 적으세요.' % r.why.replace('입니다', '로 보입니다' if r.why.endswith('표입니다') else '입니다'))
+            deny(event, '[AI 개인정보 보호기] @로 붙인 파일은 %s. @로 붙이면 파일 내용이 통째로 AI에게 넘어갑니다. @를 지우고 파일 이름이나 경로만 적어 다시 보내 주세요. 이름까지 든 원본을 꼭 넘겨야 하면 첫 줄에 "원본 허용 파일이름"이라고 적으세요.' % r.why.replace('입니다', '로 보입니다' if r.why.endswith('표입니다') else '입니다'))
             return
         from stg.guard import explain
         text = explain(r, NAMES, allow=True)
@@ -78,7 +78,7 @@ def main():
         deny(event, text)
     except BaseException as e:
         if event == 'UserPromptSubmit' and '@' not in prompt: return   # 허용은 기록되지 않으므로 계속 막힌다.   # 파일을 붙이지 않은 대화까지 멈추지 않는다
-        deny(event, '[학교 개인정보 보호기] 파일을 검사하다가 오류(%s)가 나서 안전하게 막았습니다. 개인정보와 관계없는 작업이라면 명령을 짧게 나누어 다시 시도하고, 계속되면 사용자에게 알리세요.' % type(e).__name__)
+        deny(event, '[AI 개인정보 보호기] 파일을 검사하다가 오류(%s)가 나서 안전하게 막았습니다. 개인정보와 관계없는 작업이라면 명령을 짧게 나누어 다시 시도하고, 계속되면 사용자에게 알리세요.' % type(e).__name__)
 
 def tool_is_edit(d): return d.get('tool_name') in ('Edit', 'NotebookEdit')
 

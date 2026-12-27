@@ -132,7 +132,7 @@ def _run(code, paths, timeout, top):
     base = os.path.join(os.path.dirname(src[0]), os.path.splitext(os.path.basename(src[0]))[0] + '_결과')
     try:
         os.makedirs(base, exist_ok=True)
-        with open(os.path.join(base, MARK), 'w', encoding='utf-8') as f: f.write('이 폴더의 파일은 학교 개인정보 보호기가 보호합니다. 지우면 보호가 풀립니다.\n')
+        with open(os.path.join(base, MARK), 'w', encoding='utf-8') as f: f.write('이 폴더의 파일은 AI 개인정보 보호기가 보호합니다. 지우면 보호가 풀립니다.\n')
         shown, hidden = [], 0
         for m in made:
             sub = os.path.relpath(os.path.dirname(m), d['work']).split(os.sep); sub = [x for x in sub if x != '.'][:5]          # 1반/결과.xlsx, 2반/결과.xlsx가 섞이지 않게 폴더를 지킨다
@@ -142,5 +142,5 @@ def _run(code, paths, timeout, top):
     except OSError: raise Stop('원본이 있는 폴더에 결과를 저장하지 못했습니다. 폴더에 쓸 수 있는지 확인하세요.')
     out = {'성공': True, '결과 폴더': base, '결과 파일': shown}
     if hidden: out['이름을 가린 파일'] = '%d개(코드가 자료로 지은 이름이라 보여 주지 않음)' % hidden
-    out['안내'] = '표로 저장한 결과는 schema와 view로 볼 수 있습니다. ' + note
+    out['안내'] = '계산은 끝났지만 값은 아직 보지 않은 상태입니다. 답하기 전에 반드시 view로 결과 파일을 열어 값을 확인하세요. 열어 보지 않은 숫자를 답하지 마세요. ' + note
     return out

@@ -39,7 +39,7 @@ def test_file_tools(desk):
     f = lambda n: str(desk / n)
     for t, i, want in (('Read', {'file_path': f('성적.csv')}, True), ('Read', {'file_path': f('명단.txt')}, True), ('Read', {'file_path': f('메모.txt')}, False), ('Read', {'file_path': f('없음.csv')}, False), ('Edit', {'file_path': f('성적.csv'), 'old_string': 'a', 'new_string': 'b'}, True),
                        ('Grep', {'pattern': '김', 'path': str(desk), 'output_mode': 'content'}, True), ('Grep', {'pattern': '김', 'output_mode': 'content', 'glob': '*.csv'}, True), ('Grep', {'pattern': '김', 'output_mode': 'content', 'glob': '!*.{csv,txt}'}, False), ('Grep', {'pattern': '김', 'output_mode': 'content', 'glob': '*.py'}, False), ('Grep', {'pattern': '김'}, False), ('Grep', {'pattern': '김', 'path': f('성적.csv')}, True),
-                       ('mcp__excel__read_sheet', {'file': f('명렬표.xlsx')}, True), ('mcp__fs__read', {'paths': [f('메모.txt'), f('성적.csv')]}, True), ('mcp__fs__read', {'path': f('메모.txt')}, False), ('mcp__plugin_school-privacy-guard_table__view', {'path': f('명렬표.xlsx')}, False), ('Monitor', {'command': 'tail -f 성적.csv'}, True)):
+                       ('mcp__excel__read_sheet', {'file': f('명렬표.xlsx')}, True), ('mcp__fs__read', {'paths': [f('메모.txt'), f('성적.csv')]}, True), ('mcp__fs__read', {'path': f('메모.txt')}, False), ('mcp__plugin_korean-privacy-guard_table__view', {'path': f('명렬표.xlsx')}, False), ('Monitor', {'command': 'tail -f 성적.csv'}, True)):
         assert hook(t, i, desk)[0] is want, (t, i)
 
 def test_own_cli_is_allowed_but_not_chained(desk):

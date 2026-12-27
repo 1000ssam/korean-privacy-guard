@@ -4,7 +4,7 @@ import shapes as S
 from conftest import PLUGIN
 from test_hook import BLOCK, PASS, desk
 HOOK = PLUGIN / 'adapters' / 'antigravity_hook.py'
-OWN = 'school-privacy-guard_table'
+OWN = 'korean-privacy-guard_table'
 
 def event(tool, args, cwd): return {'conversationId': 'c', 'cwd': str(cwd), 'hookEventName': 'PreToolUse', 'lastUserInput': '정리해 줘', 'modelName': 'm', 'rootConversationId': 'c', 'stepIdx': 2, 'toolCall': {'id': 'call_1', 'name': tool, 'args': args}, 'workspacePaths': [str(cwd)]}
 def raw(payload): return subprocess.run([sys.executable, str(HOOK)], input=payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False).encode(), capture_output=True, timeout=90)
@@ -39,7 +39,7 @@ def test_broken_input_is_denied(bad): p = raw(bad); assert p.returncode == 0 and
 
 def test_missing_uv_is_denied(tmp_path):
     """uv가 없으면 hooks.json의 명령이 deny.json을 내보낸다. 안티그래비티는 Windows에서 cmd, 그 밖에서는 sh로 돌린다."""
-    cmd = json.loads((PLUGIN / 'hooks.json').read_text(encoding='utf-8'))['school-privacy-guard']['PreToolUse'][0]['hooks'][0]['command']; assert cmd.startswith('uv ')
+    cmd = json.loads((PLUGIN / 'hooks.json').read_text(encoding='utf-8'))['korean-privacy-guard']['PreToolUse'][0]['hooks'][0]['command']; assert cmd.startswith('uv ')
     env = {k: v for k, v in os.environ.items() if k.upper() != 'PATH'}; env['PATH'] = os.path.join(os.environ['SystemRoot'], 'System32') if os.name == 'nt' else str(tmp_path)
     if os.name != 'nt': os.symlink(shutil.which('cat'), tmp_path / 'cat')
     p = subprocess.run(cmd if os.name == 'nt' else ['/bin/sh', '-c', cmd], shell=os.name == 'nt', cwd=PLUGIN, env=env, input=b'{}', capture_output=True, timeout=60)

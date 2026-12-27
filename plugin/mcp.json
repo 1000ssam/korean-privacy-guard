@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "privacy_table": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "tool",
+        "run",
+        "--no-config",
+        "--quiet",
+        "--managed-python",
+        "--python",
+        "3.12",
+        "python",
+        "${PLUGIN_ROOT}/server.py"
+      ],
+      "env": {
+        "STG_STATE_DIR": "${PLUGIN_DATA}"
+      }
+    }
+  }
+}

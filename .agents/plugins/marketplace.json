@@ -1,14 +1,14 @@
 {
-  "name": "school-privacy-guard-codex",
+  "name": "korean-privacy-guard",
   "interface": {
-    "displayName": "학교 개인정보 보호기 (시험판)"
+    "displayName": "AI 개인정보 보호기"
   },
   "plugins": [
     {
-      "name": "school-privacy-guard",
+      "name": "korean-privacy-guard",
       "source": {
         "source": "local",
-        "path": "./codex/plugin"
+        "path": "./plugin"
       },
       "policy": {
         "installation": "AVAILABLE",

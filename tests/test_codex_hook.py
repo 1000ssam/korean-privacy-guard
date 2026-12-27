@@ -31,7 +31,7 @@ def test_bash_block(cmd, desk):
 def test_bash_pass(cmd, desk): assert hook('Bash', {'command': cmd}, desk) == (False, ''), cmd
 
 def test_reason_names_codex_tools(desk):
-    t = hook('Bash', {'command': 'cat 성적.csv'}, desk)[1]; assert all('school_privacy의 ' + k in t for k in ('schema', 'view', 'run', 'write'))
+    t = hook('Bash', {'command': 'cat 성적.csv'}, desk)[1]; assert all('privacy_table의 ' + k in t for k in ('schema', 'view', 'run', 'write'))
 
 def both(cmd, cwd):
     """Windows의 Codex: 도구 이름은 Bash인데 명령은 PowerShell일 수 있어 두 문법으로 본다."""
@@ -65,8 +65,8 @@ def test_apply_patch_inside_shell(desk):
 
 def test_mcp_names(desk):
     f = lambda n: str(desk / n)
-    for tool, inp, want in (('mcp__school_privacy__view', {'path': f('명렬표.xlsx')}, False), ('mcp__school_privacy__run', {'paths': [f('성적.csv')], 'code': 'x'}, False), ('mcp__school-privacy-guard_school_privacy__schema', {'path': f('명렬표.xlsx')}, False),
-                            ('mcp__school_privacy__delete', {'path': f('명렬표.xlsx')}, True), ('mcp__fs__view', {'path': f('명렬표.xlsx')}, True), ('mcp__fs__write', {'path': f('성적.csv')}, True), ('mcp__filesystem__read_file', {'path': '성적.csv'}, True), ('mcp__fs__read', {'paths': [f('메모.txt'), f('성적.csv')]}, True), ('mcp__fs__read', {'path': f('메모.txt')}, False), ('mcp__docs__search', {'query': '생활기록부'}, False)):
+    for tool, inp, want in (('mcp__privacy_table__view', {'path': f('명렬표.xlsx')}, False), ('mcp__privacy_table__run', {'paths': [f('성적.csv')], 'code': 'x'}, False), ('mcp__korean-privacy-guard_privacy_table__schema', {'path': f('명렬표.xlsx')}, False),
+                            ('mcp__privacy_table__delete', {'path': f('명렬표.xlsx')}, True), ('mcp__fs__view', {'path': f('명렬표.xlsx')}, True), ('mcp__fs__write', {'path': f('성적.csv')}, True), ('mcp__filesystem__read_file', {'path': '성적.csv'}, True), ('mcp__fs__read', {'paths': [f('메모.txt'), f('성적.csv')]}, True), ('mcp__fs__read', {'path': f('메모.txt')}, False), ('mcp__docs__search', {'query': '생활기록부'}, False)):
         assert hook(tool, inp, desk)[0] is want, (tool, inp)
 
 def test_other_local_tools_are_left_alone(desk):

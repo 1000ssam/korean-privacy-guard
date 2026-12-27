@@ -51,7 +51,7 @@ def test_claude_keeps_shape_and_allows(box):
     sheet = [{'type': 'text', 'text': json.dumps({'values': ROWS}, ensure_ascii=False)}]; name = 'mcp__claude_ai_Google_Sheets__get_values'
     o = claude(name, {}, sheet); assert o[0]['type'] == 'text'; clean(json.dumps(o, ensure_ascii=False))
     b = claude('Bash', {'command': 'curl https://a/b.csv'}, {'stdout': '\n'.join(','.join(r) for r in ROWS), 'stderr': '', 'interrupted': False, 'isImage': False}); assert set(b) == {'stdout', 'stderr', 'interrupted', 'isImage'}; clean(b['stdout'])
-    assert claude('Bash', {'command': 'ls'}, {'stdout': ','.join(S.NAMES), 'stderr': ''}) is None and claude('mcp__plugin_school-privacy-guard_table__view', {}, sheet) is None
+    assert claude('Bash', {'command': 'ls'}, {'stdout': ','.join(S.NAMES), 'stderr': ''}) is None and claude('mcp__plugin_korean-privacy-guard_table__view', {}, sheet) is None
     raw_hook({'hook_event_name': 'UserPromptSubmit', 'prompt': '원본 허용 클라우드\n보여 줘', 'session_id': 's', 'cwd': str(box)}); assert claude(name, {}, sheet) is None and claude(name, {}, sheet, 'other')
 
 def test_antigravity_and_codex(box, tmp_path):

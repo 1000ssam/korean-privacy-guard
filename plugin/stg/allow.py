@@ -43,11 +43,14 @@ def decide(prompt, cwd):
         else: notes.append('%s: %s' % (n, why))
     return ok, notes
 
-FILE, KEEP = 'allow.json', 200
+def _file(session): return 'allow-%s.json' % hashlib.sha256(str(session).encode('utf-8', 'surrogatepass')).hexdigest()[:24]   # 대화마다 따로 둔다. 한 파일에 모으면 동시에 시작한 대화끼리 덮어쓴다
 def remember(session, paths):
-    all_ = g._load(FILE); one = {k: v for k, v in all_.get(session, {}).items()} if isinstance(all_.get(session), dict) else {}
-    one.update({key(p): int(time.time()) for p in paths}); g._save(FILE, {session: one}, KEEP)
+    g._save(_file(session), {key(p): int(time.time()) for p in paths}, 200)
+    try:                                                           # 한 달 지난 기록은 지운다
+        d = g._state()
+        for n in os.listdir(d):
+            if n == 'allow.json' or n.startswith('allow-') and time.time() - os.path.getmtime(os.path.join(d, n)) > 30 * 86400: os.unlink(os.path.join(d, n))
+    except OSError: pass
 
 def recall(session):
-    one = g._load(FILE).get(session) if session else None
-    g.ALLOWED.clear(); g.ALLOWED.update(one if isinstance(one, dict) else {})
+    g.ALLOWED.clear(); g.ALLOWED.update(g._load(_file(session)) if session else {})

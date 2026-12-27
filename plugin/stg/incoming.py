@@ -157,11 +157,11 @@ def _bad(kind, x):
     v, why = judge(Book('가져온 표', 'csv', [Sheet('csv', rows)], ''))
     return why if v != '통과' else None
 
-HOME = os.path.join('~', '학교 개인정보 보호기', '가져온 표')
+HOME = os.path.join('~', 'AI 개인정보 보호기', '가져온 표')
 def keep(items):
     """개인정보가 든 표를 내 컴퓨터에 저장한다. 폴더에는 보호 표시를 둔다."""
     d = os.path.expanduser(HOME); os.makedirs(d, exist_ok=True); out = []
-    with open(os.path.join(d, MARK), 'w', encoding='utf-8') as f: f.write('이 폴더의 파일은 학교 개인정보 보호기가 보호합니다. 지우면 보호가 풀립니다.\n')
+    with open(os.path.join(d, MARK), 'w', encoding='utf-8') as f: f.write('이 폴더의 파일은 AI 개인정보 보호기가 보호합니다. 지우면 보호가 풀립니다.\n')
     for kind, x in items[:8]:
         stem = time.strftime('가져온표_%m%d_%H%M%S')
         if kind == 'file':
@@ -185,7 +185,7 @@ def check(value):
         seen.add(k); why = _bad(kind, x)
         if why: hits.append((kind, x)); kinds += why
     if not hits: return None
-    s = '[학교 개인정보 보호기] 가져온 표에 사람을 알아볼 수 있는 정보(%s)가 있어 내용을 AI에게 넘기지 않았습니다.\n' % ', '.join(list(dict.fromkeys(kinds))[:5])
+    s = '[AI 개인정보 보호기] 가져온 표에 사람을 알아볼 수 있는 정보(%s)가 있어 내용을 AI에게 넘기지 않았습니다.\n' % ', '.join(list(dict.fromkeys(kinds))[:5])
     try: files = keep(hits)
     except OSError: return s + '내 컴퓨터에 저장하지 못했습니다. 사용자에게 엑셀(xlsx)로 내려받아 달라고 하고, 그 파일을 schema와 view로 다루세요. 같은 내용을 다른 방법으로 다시 가져오지 마세요.'
     return s + ('대신 내 컴퓨터에 저장했습니다:\n%s\n이 파일을 schema와 view로 열면 이름 등을 뺀 내용으로 이어서 일할 수 있습니다. 가져온 만큼만 저장되므로 빠진 줄이 없는지 줄 수를 확인하세요. '

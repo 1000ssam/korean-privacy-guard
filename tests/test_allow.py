@@ -46,3 +46,12 @@ def test_antigravity_reads_only_what_people_typed(desk, tmp_path):
 
 def test_block_message_tells_how(desk):
     t = hook('Read', {'file_path': str(desk / '성적.csv')}, desk)[1]; assert allow.SAY in t and '권하지 마세요' in t
+
+def test_two_conversations_at_once_do_not_overwrite(box, monkeypatch):
+    """동시에 시작한 두 대화가 서로의 허용을 지우지 않는다."""
+    from stg import allow, guard as G
+    real = G._load; monkeypatch.setattr(G, '_load', lambda n: (allow_b() if n == allow._file('가') and not done else None, real(n))[1]); done = []
+    def allow_b(): done.append(1); allow.remember('나', [str(box / 'b.csv')])
+    allow.remember('가', [str(box / 'a.csv')]); monkeypatch.setattr(G, '_load', real)
+    for s, f in (('가', 'a.csv'), ('나', 'b.csv')): allow.recall(s); assert allow.key(str(box / f)) in G.ALLOWED
+    allow.recall('다'); assert not G.ALLOWED

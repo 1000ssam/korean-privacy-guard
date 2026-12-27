@@ -13,7 +13,7 @@ def answer(m):
     if i is None: return None
     if k == 'initialize':
         v = (m.get('params') or {}).get('protocolVersion')
-        r = {'protocolVersion': v if v in PROTOCOLS else PROTOCOLS[0], 'capabilities': {'tools': {}}, 'serverInfo': {'name': 'school-privacy-guard', 'version': VERSION},
+        r = {'protocolVersion': v if v in PROTOCOLS else PROTOCOLS[0], 'capabilities': {'tools': {}}, 'serverInfo': {'name': 'korean-privacy-guard', 'version': VERSION},
              'instructions': '개인정보가 든 엑셀·한셀·CSV는 직접 읽지 말고 schema → view → (run) → write 차례로 다룹니다. 결과는 새 파일로 남기고, 사용자가 원본에 저장하라고 한 때에만 save_original을 씁니다.'}
     elif k == 'ping': r = {}
     elif k == 'tools/list': r = {'tools': SPEC}

@@ -4,7 +4,7 @@ import glob as G, hashlib, json, os, re, time, unicodedata
 from . import RULES, VERSION
 from .reader import MAYBE, RAW, TABLE, TEXT, ext, printable, sniff
 from .tables import judge_path
-from .tools import MARK, OLD_MARK, _state, local
+from .tools import MARK, OLD_MARKS, _state, local
 
 EXT = r'\.(?:xlsx|xlsm|xltx|xltm|xlsb|xls|csv|tsv|tab|ods|cell|numbers|nxl|hcdt)(?![A-Za-z0-9])'
 HAS = re.compile(EXT, re.I)
@@ -103,7 +103,7 @@ def judged(path, new=None):
 def in_results(path):
     d = os.path.dirname(os.path.realpath(path))
     for _ in range(12):
-        if any(os.path.isfile(os.path.join(d, m)) for m in (MARK, OLD_MARK)): return True     # 같은 이름의 폴더(상태 폴더)는 표시가 아니다
+        if any(os.path.isfile(os.path.join(d, m)) for m in (MARK, *OLD_MARKS)): return True     # 같은 이름의 폴더(상태 폴더)는 표시가 아니다
         n = os.path.dirname(d)
         if n == d: break
         d = n
@@ -115,7 +115,7 @@ def _saved_result(path):
     from . import allow, incoming
     if allow.CLOUD in ALLOWED or os.path.getsize(path) > 50_000_000: return None
     try: raw = open(path, 'rb').read(); t = incoming.check(next((raw.decode(c) for c in ('utf-8-sig', 'cp949') if incoming._ok(raw, c)), raw.decode('utf-8', 'replace')))
-    except Exception as x: t = '[학교 개인정보 보호기] 저장된 결과를 살피다가 오류(%s)가 나서 막았습니다. 범위를 줄여 다시 가져오세요.' % type(x).__name__
+    except Exception as x: t = '[AI 개인정보 보호기] 저장된 결과를 살피다가 오류(%s)가 나서 막았습니다. 범위를 줄여 다시 가져오세요.' % type(x).__name__
     return Decision(True, t, hint='saved') if t else None
 
 def check_file(path, new=None):
@@ -127,7 +127,7 @@ def check_file(path, new=None):
         d = _saved_result(path)
         if d: return d
     if e not in TABLE + MAYBE:
-        return Decision(True, '개인정보가 든 표로 만든 결과 폴더의 파일입니다', hint='result') if in_results(path) and os.path.basename(path) not in (MARK, OLD_MARK) else Decision()
+        return Decision(True, '개인정보가 든 표로 만든 결과 폴더의 파일입니다', hint='result') if in_results(path) and os.path.basename(path) not in (MARK, *OLD_MARKS) else Decision()
     v, why = judged(path, new)
     if v == '통과' and e in MAYBE and in_results(path): return Decision(True, '개인정보가 든 표로 만든 결과 폴더의 파일입니다', hint='result')
     if v == '통과': return Decision()
@@ -853,7 +853,7 @@ def explain(d, names, allow=False):
     """에이전트에게 보여 줄 안내문. names는 도구 이름 {schema, view, run, write, save_original}."""
     if d.hint == 'saved': return d.why
     k = '' if not d.kinds else ' (%s)' % ', '.join(d.kinds[:5])
-    s = '[학교 개인정보 보호기] %s%s. 그래서 직접 읽는 것을 막았습니다.\n' % (d.why, k)
+    s = '[AI 개인정보 보호기] %s%s. 그래서 직접 읽는 것을 막았습니다.\n' % (d.why, k)
     if d.hint == 'search': return s + '개인정보가 없는 곳에서 찾는 중이라면 CSV와 xls를 빼고 다시 찾으세요. 예: 검색 도구 glob에 "!*.{csv,xls}", rg는 -g "!*.csv" -g "!*.xls", grep은 --exclude="*.csv" --exclude="*.xls", git diff는 -- . ":!*.csv" ":!*.xls". 확장자가 대문자이거나 tsv·cell이면 그것도 같은 방법으로 빼고, 찾을 폴더나 파일을 좁혀 적어도 됩니다.'
     if d.hint == 'more': s += '검사한 결과는 기억해 두므로 같은 명령을 다시 시도하면 이어서 검사합니다. '
     if d.hint in ('many', 'more'): return s + '파일이나 폴더를 좁혀서 정확한 이름으로 몇 개씩 나누어 다시 시도하세요. 검색이라면 CSV를 빼고 찾으세요(rg는 -g "!*.csv", grep은 --exclude="*.csv"). 파일 이름만 볼 때는 ls나 find를 쓰면 됩니다.'

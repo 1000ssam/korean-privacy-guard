@@ -5,9 +5,9 @@ from . import words as W
 from .reader import Unreadable, LEGACY, XLSX, TEXT, col_index, col_name, digest, ext, read, read_xlsx, read_csv, sniff
 from .tables import find_table, safe_label, scrub, judge_path, mixed_names, _swap
 
-OLD_MARK = '.student-table-guard'                                  # 2026-12-26에 이름을 바꾸기 전 판이 만든 결과 폴더도 계속 보호한다
-MARK = '.school-privacy-guard'                                      # 이 파일이 있는 폴더의 결과물은 훅이 보호한다
-STATE = '.school-privacy-guard-state'                               # 판정 기억과 사본 기록을 두는 폴더. 보호 표시 파일과 이름이 달라야 한다
+OLD_MARKS = ('.student-table-guard', '.school-privacy-guard')       # 이름을 바꾸기 전 판이 만든 결과 폴더도 계속 보호한다
+MARK = '.korean-privacy-guard'                                      # 이 파일이 있는 폴더의 결과물은 훅이 보호한다
+STATE = '.korean-privacy-guard-state'                               # 판정 기억과 사본 기록을 두는 폴더. 보호 표시 파일과 이름이 달라야 한다
 PAGE = 15000                                                       # 한 번에 돌려주는 글자 수
 
 class Stop(Exception):

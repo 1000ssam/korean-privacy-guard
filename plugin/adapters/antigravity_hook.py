@@ -5,7 +5,7 @@ import json, os, re, sys, threading
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.dont_write_bytecode = True           # 설치된 플러그인 폴더는 읽기 전용이다
 LIMIT = 45                                                         # 초. hooks.json의 timeout(60)보다 먼저 스스로 막는다
-SERVER = 'school-privacy-guard_table'                               # 플러그인 이름_서버 이름
+SERVER = 'korean-privacy-guard_table'                               # 플러그인 이름_서버 이름
 TOOLS = ('schema', 'view', 'run', 'write', 'save_original')
 NAMES = {k: 'MCP 서버 %s의 %s' % (SERVER, k) for k in TOOLS}
 # 파일 이름이 글 속에 나올 뿐 표를 읽지 않는 도구
@@ -62,7 +62,7 @@ def opened(d):
     return bool(g.ALLOWED), notes
 
 def late():
-    if deny('[학교 개인정보 보호기] 파일 검사가 너무 오래 걸려 안전하게 막았습니다. 파일 이름을 하나씩 적어 명령을 나누어 다시 시도하고, 계속되면 사용자에게 알리세요.'): os._exit(0)
+    if deny('[AI 개인정보 보호기] 파일 검사가 너무 오래 걸려 안전하게 막았습니다. 파일 이름을 하나씩 적어 명령을 나누어 다시 시도하고, 계속되면 사용자에게 알리세요.'): os._exit(0)
 
 def after(d):
     """도구가 돌아온 뒤: 인터넷이나 데이터베이스에서 가져온 표에 개인정보가 있으면 바꿔 끼울 글을 돌려준다."""
@@ -72,7 +72,7 @@ def after(d):
     name = '%s %s' % (inp.get('ServerName', ''), inp.get('ToolName', '')) if tool == 'call_mcp_tool' else tool
     if not incoming.wanted(name, str(inp.get('CommandLine') or '') if tool == 'run_command' else None): return None
     try: text = incoming.check(d.get('result') or '')
-    except Exception as e: return '[학교 개인정보 보호기] 가져온 결과를 검사하다가 오류(%s)가 나서 내용을 넘기지 않았습니다. 사용자에게 엑셀로 내려받아 달라고 하거나, 범위를 줄여 다시 시도하세요.' % type(e).__name__
+    except Exception as e: return '[AI 개인정보 보호기] 가져온 결과를 검사하다가 오류(%s)가 나서 내용을 넘기지 않았습니다. 사용자에게 엑셀로 내려받아 달라고 하거나, 범위를 줄여 다시 시도하세요.' % type(e).__name__
     if not text: return None
     from stg import allow, guard as g
     opened(d); return None if allow.CLOUD in g.ALLOWED else text
@@ -95,7 +95,7 @@ def main():
         from stg.guard import explain
         deny(explain(r, NAMES, allow=True) + (' 사용자가 허용한 파일 가운데 열지 못한 것: %s. 사용자에게 알리세요.' % ' / '.join(notes) if notes else '') + (' 이 파일을 직접 고치지 말고 write로 새 사본에 쓰세요.' if getattr(r, 'edit', False) else ''))
     except BaseException as e:
-        deny('[학교 개인정보 보호기] 파일을 검사하다가 오류(%s)가 나서 안전하게 막았습니다. 개인정보와 관계없는 작업이라면 명령을 짧게 나누어 다시 시도하고, 계속되면 사용자에게 알리세요.' % type(e).__name__)
+        deny('[AI 개인정보 보호기] 파일을 검사하다가 오류(%s)가 나서 안전하게 막았습니다. 개인정보와 관계없는 작업이라면 명령을 짧게 나누어 다시 시도하고, 계속되면 사용자에게 알리세요.' % type(e).__name__)
     finally: t.cancel()
 
 if __name__ == '__main__':

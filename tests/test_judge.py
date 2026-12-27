@@ -12,7 +12,7 @@ def verdict(d, rows, kind=0):
 
 COLS = {'점수': lambda R: R.randint(40, 100), '1차': lambda R: R.randint(1, 20), '기록': lambda R: R.choice(['발표함', '토론에 참여함']), '출결': lambda R: R.choice(['출석', '지각']), '희망 과목': lambda R: R.choice(['물리', '화학']), '번호': lambda R: R.randint(1, 30), '반': lambda R: R.randint(1, 9), '동아리': lambda R: '방송부', '제출': lambda R: R.choice('OX')}
 @pytest.mark.parametrize('n', [1, 2, 3, 8])
-def test_school_privacys_with_unusual_names(tmp_path, n):
+def test_privacy_tables_with_unusual_names(tmp_path, n):
     for seed in range(150):
         R = random.Random(seed * 10 + n); head = R.choice(['이름', '학생', '학생 이름', '성명', '이름', '학생명']); more = R.sample(list(COLS), R.randint(1, 3)); names = R.sample(FR, n)
         rows = [[head] + more] + [[x] + [COLS[c](R) for c in more] for x in names]

@@ -1,11 +1,9 @@
-"""같은 코드(plugin/stg)로 세 가지 판을 묶는다. plugin/, codex/package/, skill/을 고친 뒤 돌리고, 바뀐 결과를 함께 커밋한다.
+"""플러그인(plugin/)은 Claude Code, Codex, 안티그래비티가 함께 쓴다. 이 프로그램은 스킬판과 zip을 묶는다. plugin/이나 skill/을 고친 뒤 돌리고, 바뀐 결과를 함께 커밋한다.
   uv run --no-project --python 3.12 build.py
-만드는 것: codex/plugin/(저장소 주소로 설치하는 Codex용), .agents/plugins/marketplace.json, skill/school-privacy-guard/scripts/, downloads/*.zip"""
-import json, os, shutil, sys, tempfile, zipfile
+만드는 것: skill/korean-privacy-guard/scripts/, downloads/*.zip"""
+import os, shutil, sys, tempfile, zipfile
 from pathlib import Path
-ROOT = Path(__file__).resolve().parent; SRC = ROOT / 'plugin'; NAME = 'school-privacy-guard'; SKIP = shutil.ignore_patterns('__pycache__', '*.pyc')
-sys.path.insert(0, str(ROOT / 'codex'))
-import make_plugin
+ROOT = Path(__file__).resolve().parent; SRC = ROOT / 'plugin'; NAME = 'korean-privacy-guard'; SKIP = shutil.ignore_patterns('__pycache__', '*.pyc')
 
 def core(d):
     """도구 코드만: stg, cli.py, tools.json"""
@@ -21,15 +19,14 @@ def pack(folder, out):
 
 def build(root=ROOT):
     root = Path(root)
-    for d in (root / 'codex' / 'plugin', root / 'skill' / NAME / 'scripts', root / 'downloads'): shutil.rmtree(d, ignore_errors=True)
-    make_plugin.plugin(root / 'codex' / 'plugin'); core(root / 'skill' / NAME / 'scripts'); shutil.copy(SRC / 'LICENSE', root / 'skill' / NAME / 'LICENSE')
-    m = json.loads((ROOT / 'codex' / 'marketplace.json').read_text(encoding='utf-8')); m['plugins'][0]['source']['path'] = './codex/plugin'
-    a = root / '.agents' / 'plugins'; a.mkdir(parents=True, exist_ok=True); (a / 'marketplace.json').write_text(json.dumps(m, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    for d in (root / 'skill' / NAME / 'scripts', root / 'downloads'): shutil.rmtree(d, ignore_errors=True)
+    core(root / 'skill' / NAME / 'scripts'); shutil.copy(SRC / 'LICENSE', root / 'skill' / NAME / 'LICENSE')
     dl = root / 'downloads'; dl.mkdir()
     with tempfile.TemporaryDirectory() as t:
-        t = Path(t); p = t / 'school-privacy-guard-plugin'; shutil.copytree(SRC, p / 'plugin', ignore=SKIP); shutil.copytree(ROOT / '.claude-plugin', p / '.claude-plugin'); shutil.copytree(ROOT / 'samples', p / 'samples'); pack(p, dl / 'school-privacy-guard-plugin.zip')
-        c = t / 'school-privacy-guard-codex'; make_plugin.make(c); pack(c, dl / 'school-privacy-guard-codex.zip')
-        s = t / NAME; shutil.copytree(ROOT / 'skill' / NAME, s, ignore=shutil.ignore_patterns('scripts', '__pycache__')); core(s / 'scripts'); shutil.copy(SRC / 'LICENSE', s / 'LICENSE'); pack(s, dl / 'school-privacy-guard-skill.zip')
+        t = Path(t); p = t / NAME
+        for d in ('plugin', '.claude-plugin', '.agents', 'samples'): shutil.copytree(ROOT / d, p / d, ignore=SKIP)
+        shutil.copy(ROOT / 'INSTALL.md', p); pack(p, dl / (NAME + '.zip'))
+        s = t / 'skill' / NAME; shutil.copytree(ROOT / 'skill' / NAME, s, ignore=shutil.ignore_patterns('scripts', '__pycache__')); core(s / 'scripts'); shutil.copy(SRC / 'LICENSE', s / 'LICENSE'); pack(s, dl / (NAME + '-skill.zip'))
     return dl
 
 if __name__ == '__main__':

@@ -6,6 +6,7 @@ from . import titles
 
 SUR = set('김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민나진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용예경봉사부')
 SUR2 = ('남궁', '황보', '제갈', '선우', '독고', '사공', '서문', '동방')
+SUR_ALL = SUR | set('라' '가간갈감강개견경계고곡곤골공곽관교구국군굴궁궉권근금기길김나난낙남낭내노뇌누다단담당대도돈동두등류마막만매맹명모목묘묵문미민박반방배백범변보복봉부분비빈빙사삼상새색서석선설섭성소손송수숙순승시신심십아안애야양어언엄여연염엽영예오옥온옹왕요용우운웅원위유육윤은음이인임자장저전점정제조존종좌주준증지진차창채척천초총최추춘쾌탁탄태파판팽편평포표풍피필하학한함해허헌현형호홍화환황후훈흥')   # 가나다순 한국 성씨 목록의 한 글자 성 전체. 흔한 낱말의 첫 글자이기도 해서 사람 표 안에서만 쓴다
 G1 = set('가강건경관광교규근금기길나남다단담대도동두라래려령로리마명모무문미민범별병보봄빈사상새서석선설성세소솔송수숙순슬승시신아안애양언여연영예오온용우운원유윤율은의이인일자재정제종주준중지진찬창채천철청초춘충치태하학한해향혁현형혜호홍화환효훈휘희')
 G2 = set('강건결겸경곤관광교구국권규균근금기길나남녀늘단담덕도돈동두라란람랑래량련령록루룬름리린림만명모무문미민배범별병복봄빈빛산삼상서석선설섭성세솔수숙순슬승식신실아안애양언연열영예오옥온완용우욱운웅원월유윤율은을음의이인일임자재전정제조종주준중지직진찬창채천철춘출태택특필하학한해향헌혁현형혜호홍화환회효훈휘흠희')
 NOT = set('''이동식 정수기 한국사 세계사 이차시 정보실 전자제 주제명 이용자 신청자 담당자 지도자 강의실 정규직 방송부 도서부 축구부 유리창 고정비 조리실 양호실 전시회 연구부 교무부 기획부 정보부 학생부 진로부 인문부 과학부 예체능 이수증 방학식 개학식 입학식 졸업식 성취도 만족도 선택형 서술형 주관식 객관식 한국어 이해도
@@ -18,14 +19,17 @@ _SP = re.compile(r'^([가-힣]{1,2})\s+([가-힣]{1,3})$')
 
 def name_grade(s):
     """'김종민(원고)'처럼 뒤에 괄호가 붙은 것은 괄호 앞만 본다."""
-    return _name_grade(re.sub(r'\s*\([^()]{1,12}\)\s*$', '', s.strip()) or s)
+    s = s.strip(); m = re.fullmatch(r'([^()]{1,20}?)\s*\(([^()]{1,30})\)', s)
+    if m: return _name_grade(m[1])                                 # '윤가람(원고)', '윤가람(NH20731)'
+    return _name_grade(re.sub(r'(?<=[가-힣]{3})\s+[A-Z]$', '', s))                                      # '윤가람 T'
 def _name_grade(s):
     """0: 이름 아님, 1: 이름일 수 있음, 2: 이름 꼴이 뚜렷함. '김하양'처럼 끝 글자가 이름의 일부일 수 있어 떼기 전후를 모두 본다."""
-    s = _LEAD.sub('', _JOBS.sub('', _JOBS.sub('', _NUM.sub('', s.strip()).strip())).strip()); cut = _END.sub('', s).strip()
+    s = _LEAD.sub('', _ROLE.sub('', s.strip())); s = _LEAD.sub('', _JOBS.sub('', _JOBS.sub('', _NUM.sub('', s.strip()).strip())).strip()); cut = _END.sub('', s).strip()
     return max(_grade(s), _grade(cut)) if cut != s else _grade(s)
 
 # 이름 앞뒤의 직함과 도장 표시: '반정환 실장', '교장 나재윤', '표민서 (인)'
 _JOB = r'(?:대표이사|대표|이사장|이사|본부장|부장|차장|과장|실장|팀장|계장|대리|주임|사원|매니저|소장|원장|관장|점장|교장|교감|교사|교수|강사|주무관|선생님|선생|씨|님|귀하)'
+_ROLE = re.compile(r'^(?:담당|확인|접수|작성|처리|검토|결재|승인|점검|상담)\s*[:：]?\s+(?=[가-힣]{3}$)')   # '담당 윤가람'
 _LEAD = re.compile(r'^(?:%s)\s+(?=[가-힣]{2,4}$)' % '|'.join(sorted(titles.ALL, key=len, reverse=True)))   # '소방교 윤가람', '사무관 조은별'
 _JOBS = re.compile(r'^%s\s+|\s+%s$|(?<=[가-힣]{3})(?:선생님|님|씨)$|\s*\(인\)$' % (_JOB, _JOB))
 def _grade(s):
@@ -44,6 +48,7 @@ def _grade(s):
 _ROMAN = re.compile(r"^[A-Z][a-z]+(?:[ -][A-Z]?[a-z]+){1,3}$")
 ROSUR = set('kim lee park choi jung jeong kang cho yoon jang lim im han oh seo shin kwon hwang ahn song ryu jeon hong ko moon yang son bae baek heo yoo nam shim noh nguyen tran wang li zhang chen'.split())
 def roman_name(s):
+    s = re.sub(r'\s+(?:MR|MS|MRS|MISS|MSTR)\.?$', '', s.strip(), flags=re.I).replace('/', ' ')      # 항공권식 표기: HONG/SEOJIN MR
     if s.isupper(): s = s.title()                                  # KIM YOUNGSU
     return bool(_ROMAN.match(s)) and any(w.lower() in ROSUR for w in re.split(r'[ -]', s))
 
@@ -59,7 +64,7 @@ def person_word(n):
 def person_number(n):
     """'직원번호', '수급자 관리번호', '사번'처럼 사람마다 다른 번호인지."""
     m = re.fullmatch(r'(.+?)(?:관리|식별|일련|등록|고유)?(?:번호|코드|no|id|아이디)', n)
-    return bool(re.fullmatch(r'사번|군번|교번|(?:employee|member|customer|patient|user)(?:id|no)', n)) or bool(m) and (m[1] in ('고객', '사원', '공무원', '교원', '학생') or bool(re.search(r'(?<![발재위후고인])생$', m[1])) or any(m[1][i:] in PEOPLE for i in range(len(m[1]) - 1)))
+    return bool(re.search(r'(?:사번|직번|군번|교번)$', n)) or bool(re.fullmatch(r'(?:employee|member|customer|patient|user)(?:id|no)', n)) or bool(m) and (m[1] in ('고객', '사원', '공무원', '교원', '학생') or bool(re.search(r'(?<![발재위후고인])생$', m[1])) or any(m[1][i:] in PEOPLE for i in range(len(m[1]) - 1)))
 L_SNS = re.compile(r'^(?:인스타|인스타그램|카톡|카카오톡|디스코드|트위터|페이스북|페북|텔레그램|sns|sns계정|instagram|discord|telegram)$')
 L_STAFF = re.compile(r'담당|교사|선생|강사|교직원|직원|부장|결재|관리자|책임자|인솔|감독|위원|대표자|사회자|점검자|확인자|기안|teacher|담임|교감|교장|업체|주무관|작성자|처리자|등록자')
 L_PUBLIC = re.compile(r'^(?:인물|인물명|위인|작가|저자|왕|왕명|화가|음악가|작곡가|과학자|배우|가수|독립운동가|선수)$')
@@ -86,7 +91,7 @@ LIC = re.compile(r'(?<![\d-])(?:1[1-9]|2[0-8])-\d{2}-\d{6}-\d{2}(?![\d-])')   # 
 LIC2 = re.compile(r'(?P<k>면허\s?(?:증|번호|증\s?번호)?[^\w\n]{0,4}(?:[가-힣]{2}[\s-]?)?)\d{2}[\s-]?(?:\d{2}[\s-]?)?\d{6}[\s-]?\d{2}(?!\d)')
 ACCNO = re.compile(r'\d{2,6}-\d{2,7}-\d{2,8}(?:-\d{1,3})?')
 TEL0 = re.compile(r'0(?:2|[3-6][1-5]|70)\d{7,8}')   # 붙여 쓴 집전화
-OFFICE = re.compile(r'^(?:info|admin|help|contact|school|office|webmaster|sales|support|cs|master)', re.I)
+OFFICE = re.compile(r'^(?:info|admin|help|contact|school|office|webmaster|sales|support|cs|master|marketing|abuse|noc|security|postmaster|hostmaster|service|care|customer|hello|press|recruit)(?![a-z])|^(?:webmaster|admin|help|support|office|school)', re.I)   # RFC 2142의 기관 메일 이름과 흔한 창구 이름
 HOME = re.compile(r'(?:로|길|동|리)\s*\d+[^\n]{0,15}(?:\d+\s*동\s*\d+\s*호|\d+호|아파트|빌라|주택|맨션)|(?:아파트|빌라|맨션)\s*\d+')
 ADDR = re.compile(r'[가-힣]+(?:시|도|군|구)\s+[가-힣0-9]+(?:구|군|읍|면|동|로|길)')
 GCN = re.compile(r'(?:[1-3]\s*학년\s*\d{1,2}\s*반|[1-3]\s*-\s*\d{1,2}|[1-3]\d{4}|\d{1,2}\s*반)(?:\s*\d{1,2}\s*번)?[\s(,.:_\-]*([가-힣]{2,4})(?![가-힣])')

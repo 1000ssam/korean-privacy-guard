@@ -1,8 +1,8 @@
 """시트에서 표의 짜임(제목 줄, 열 이름 줄, 자료 줄)을 찾고 열마다 학생 식별 열인지 정한다. 확실하지 않으면 추측하지 않고 까닭을 적어 멈춘다."""
 import itertools, os, re, time
 from collections import Counter
-from . import words as W
-from .people import COMMON
+from . import titles, words as W
+from .people import COMMON, DAILY
 from .reader import col_name, read, read_csv, ext, Unreadable, TABLE, MAYBE
 
 # ---------- 열 이름을 원문 그대로 보여 줘도 되는 낱말 ----------
@@ -67,6 +67,7 @@ def _header_kind(label):
     if re.search(r'^(?:id|아이디|계정|비밀번호|비번|password|pw)$|계정$|아이디$|(?:카톡|카카오|인스타|라인|줌|게임)\w*id$|사용자이름|username', n): return '계정'
     if re.search(r'보호자|학부모|^부$|^모$|^부모$|어머니|아버지|모친|부친|^형제', n) and not OPINION.search(n): return '보호자'
     if re.search(r'인적사항|학생명|학생성명|(?<![속독특])성명|성함', n): return '성명'
+    if re.fullmatch(r'(?:passenger|guest|customer|employee|member|patient|student|user|client|attendee|applicant|staff|contact|holder|owner|traveler|visitor|participant|passport|full|english|korean)s?names?', n): return '성명'
     if re.search(r'이름', n) and not THING.search(n): return '성명?' if n in ('이름', '이름성별') else '성명'
     if W.L_NAME.match(n) or re.search(r'(?:대상|학생|평가자|발표자|신청자|제출자|응답자|수상자|참가자|참여자|내담자|피해자|가해자|대여자|조장|팀장|모둠장)$', n) and not OPINION.search(n.replace('참여자', '').replace('상담', '')): return '성명?'
     if W.L_AUTHOR.match(n): return '저자'
@@ -97,6 +98,7 @@ def _person_like(v):
 def _surnamed(v):
     """성씨로 시작하는 세 글자이고 아는 낱말이 아닌 값. 하나로는 알 수 없지만 한 열이 거의 모두 이러면 이름 열이다."""
     v = v.strip(); return bool(re.fullmatch(r'[가-힣]{3}', v)) and v[0] in W.SUR and v not in VOC and v not in W.NOT and v[2] not in W.TAIL_BAD and not re.search(r'[시군구읍면동리역산강천섬도]$', v) or W.name_grade(v) == 2
+_ROAD = re.compile(r'^(?:[가-힣]{2,7}(?:특별시|광역시|특별자치시|특별자치도|시|도|군|구)?\s+){1,3}(?:[가-힣]{1,6}(?:읍|면|동)\s+)?[가-힣0-9]{1,12}(?:대로|로|길)(?:\s?\d+번?길)?\s*\d{1,4}(?:-\d{1,4})?(?!\d)')   # 도로명 주소: 시·군·구 + 도로 이름 + 건물 번호
 def value_kind(vals):
     """칸 값의 꼴만 보고 식별 열 종류를 정한다. 줄글 열은 이름을 살피지 않는다."""
     n = len(vals)
@@ -110,6 +112,7 @@ def value_kind(vals):
     if n >= 2 and sum(bool(W.TEL0.fullmatch(v)) for v in vals) >= .8 * n and len(set(vals)) >= .5 * n: return '전화번호'
     short = [v for v in vals if len(v) <= W.SHORT]
     if sum(bool(W.HOME.search(v) or re.search(r'\d+동\s*\d+호', v)) for v in short) >= max(2, .2 * n): return '주소'
+    if not prose and sum(bool(_ROAD.search(v)) for v in vals) >= max(2, .6 * n): return '주소'
     if sum(map(len, vals)) / n > 25: return None                   # 줄글
     joined = sum(any(W.name_grade(m[1]) == 2 for m in list(W.GCN.finditer(v)) + list(W.NGC.finditer(v)) + list(W.LAB.finditer(v))) for v in short)
     if joined >= max(1, .3 * n): return '이름이 든 칸'
@@ -345,9 +348,16 @@ def find_table(sh):
         if k and not k.endswith('?') and k != '저자': x.kind = k
         elif k == '성명?' and vals and sum(map(_person_like, vals)) >= .3 * len(vals): x.kind = '성명'
         elif _each_person(n, vals): x.kind = '개인별 번호'
+    for x in t.columns:                                            # 사람 표에서 성씨로 시작하는 세 글자가 줄지은 열('차주', '캐디명')과 동·호수
+        vals = [rows[r][x.c] for r in t.data if x.c in rows[r]]; n = W.N(x.raw.split(' / ')[-1])
+        if not person or x.kind or len(vals) < 3 or header_kind(x.raw) == '저자' or THING.search(n): continue
+        if sum(bool(re.fullmatch(r'[가-힣]{3}', v)) and v[0] in W.SUR_ALL and v[2] not in W.TAIL_BAD and v not in VOC and v not in W.NOT and v not in DAILY and v not in titles.ALL and not re.search(r'[시군구읍면동리역산강천섬도]$', v) for v in vals) >= .6 * len(vals) and len(set(vals)) >= .5 * len(vals) and Counter(v[-1] for v in vals).most_common(1)[0][1] < .6 * len(vals): x.kind = '이름으로 보이는 값'
+        elif sum(W.name_grade(m[1]) == 2 for m in (re.fullmatch(r'[^()]{1,10}\(([가-힣]{3})\)', v) for v in vals) if m) >= .7 * len(vals) and len(set(vals)) >= .8 * len(vals): x.kind = '이름이 든 칸'      # '별이(윤가람)'. 같은 과목이 되풀이되는 시간표는 아니다
+        elif re.search(r'동호|세대|호수|호실', n) and sum(bool(re.fullmatch(r'\d{3,4}\s?(?:동|-)\s?\d{3,4}\s?호?', v)) for v in vals) >= .7 * len(vals): x.kind = '주소'
     for x in t.columns:                                            # 사람 명단에서 줄마다 다른 '신도번호', '차트번호' 같은 열은 그 사람의 번호로 본다
         vals = [rows[r][x.c] for r in t.data if x.c in rows[r]]; n = W.N(re.sub(r'\([^)]*\)', '', x.raw.split(' / ')[-1]))
         if person and not x.kind and _each_person(n, vals): x.kind = '개인별 번호'
+        if person and not x.kind and re.search(r'.(?:id|아이디|계정)$', n) and not _THING_ID.search(n) and len(vals) >= 2 and len(set(vals)) >= .8 * len(vals) and sum(bool(re.fullmatch(r'@?[A-Za-z][\w.\-]{2,30}', v)) for v in vals) >= .6 * len(vals): x.kind = '계정'   # 사람 표의 '블로그 ID'. 사람 열이 없는 표의 '센서 ID'는 보지 않는다
     labs = {W.N(x.raw.split(' / ')[-1]) for x in t.columns}; seat = bool(labs & {'반', '학급', '학년반'}) and bool(labs & {'번호', '번'})   # 반과 번호가 함께 있으면 학생을 짚을 수 있다
     for x in t.columns:
         if x.kind == '번호?': x.kind = '출석번호' if person or seat and W.N(x.raw.split(' / ')[-1]) in ('번호', '번') else None

@@ -23,3 +23,20 @@ def test_fixed_numbers_stay_closed_even_when_allowed(head, val, box):
     v, bad = call('view', {'path': str(p)}); assert not bad and '확인함' in str(v) and (val % (10, 10)) not in str(v)
 def test_product_numbers_are_not_passports(box):
     p = S.book(box / 'a.xlsx', {'표': [['제품번호', '수량', '규격']] + [['M123456%02d' % i, i, '중형'] for i in range(10, 18)]}); assert not G.check_file(str(p)).block
+
+@pytest.mark.parametrize('head, vals', [('직번', ['F2003-11%d' % i for i in range(10, 15)]), ('모임 ID', ['ga_ram7', 'eunbyul.c', '@doyoon', 'jian_s', 'taeo99']), ('Passenger Name', ['YOON/GARAM', 'TANAKA/HARU MR', 'CHO/EUNBYEOL', 'HAN/DOYUN', 'SEO/JIAN']),
+    ('점검한 쪽', ['담당 윤가람', '담당 조은별', '담당 한도윤', '담당 서지안', '담당 배수아']), ('타는 곳', ['경기 가상시 나래구 하늘로 %d 정문' % i for i in range(11, 16)])])
+def test_less_common_columns_are_dropped(head, vals, box):
+    rows = [['성명', head, '구역']] + [[n, v, '가-%d' % i] for i, (n, v) in enumerate(zip(['윤가람', '조은별', '한도윤', '서지안', '배수아'], vals))]
+    v, bad = call('view', {'path': str(S.book(box / 'a.xlsx', {'표': rows}))}); assert not bad and not [x for x in vals if x in str(v)] and '가-1' in str(v)
+@pytest.mark.parametrize('rows', [[['센서 ID', '값']] + [['temp_%d' % i, i] for i in range(6)], [['장비명', '서버 ID', '용량']] + [['저장장치%d' % i, 'node-%d' % i, i] for i in range(6)], [['점검 상태', '수량']] + [['확인 완료', i] for i in range(6)], [['시설', '주소']] + [['가상도서관%d' % i, '경기 가상시 나래구 하늘로 %d' % i] for i in range(10, 16)]])
+def test_tables_about_things_stay_open(rows, box): assert not G.check_file(str(S.book(box / 'a.xlsx', {'표': rows}))).block
+
+@pytest.mark.parametrize('head, vals', [('차주', ['가순옥', '라은비', '형준기', '감동혁', '두예지']), ('별칭(실명)', ['별이(윤가람)', '콩이(조은별)', '토리(한도윤)', '달이(서지안)', '솔이(배수아)']), ('맡은 직원 사번', ['S20417', 'S20417', 'S20418', 'S20418', 'S20417']), ('세대 동호', ['201-1203', '202-0504', '203-1701', '201-0302', '202-1105']), ('맡은 이', ['윤가람 T', '조은별 T', '한도윤 T', '서지안 T', '배수아 T'])])
+def test_name_shaped_columns_in_people_tables(head, vals, box):
+    rows = [['성명', '연락처', head, '구역']] + [[n, '010-0000-%d' % (1300 + i), v, '가-%d' % i] for i, (n, v) in enumerate(zip(['윤서진', '조하늘', '한보람', '서유림', '배나래'], vals))]
+    v, bad = call('view', {'path': str(S.book(box / 'a.xlsx', {'표': rows}))}); assert not bad and not [x for x in vals if x in str(v)] and '가-1' in str(v)
+@pytest.mark.parametrize('head, vals', [('세목', ['양도세', '상속세', '증여세', '취득세', '재산세']), ('직급', ['소방경', '소방위', '소방장', '소방교', '소방경'])])
+def test_other_three_letter_columns_stay(head, vals, box):
+    rows = [['성명', '연락처', head]] + [[n, '010-0000-%d' % (1300 + i), v] for i, (n, v) in enumerate(zip(['윤서진', '조하늘', '한보람', '서유림', '배나래'], vals))]
+    v, bad = call('view', {'path': str(S.book(box / 'a.xlsx', {'표': rows}))}); assert not bad and vals[0] in str(v['자료'])

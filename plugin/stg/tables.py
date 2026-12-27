@@ -466,6 +466,9 @@ def judge(book):
         seen = {_roster(sh, t) for sh, t in found}
         if '막음' in seen: why.append('성명')
         elif '모름' in seen: amb['이름 열'] += 1
+    if not why:
+        from .known import told                                    # known이 이 파일을 쓰므로 여기서 부른다
+        if any(told(sh, t) for sh, t in found): why.append('글 속의 사람 이름')
     if why: return '막음', why
     if amb: return '모름', [k for k, _ in amb.most_common()]
     return '통과', []

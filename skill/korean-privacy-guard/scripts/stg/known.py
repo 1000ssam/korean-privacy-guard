@@ -20,6 +20,7 @@ _TITLE = re.compile(r'(?:\s?%s|\s%s|\s%s)(?!들|회(?![가-힣]))' % (_HON, _NIM
 _CALL = re.compile(r'\s?(?:님|씨|쌤|선생님)(?=[은는이가을를의와과도께만랑]|에게|한테|하고|[^가-힣]|$)'); _SSI = re.compile(r'\s씨(?=[은는이가을를의와과도께만랑]|에게|한테|하고|[^가-힣]|$)')
 _ABC = re.compile(r'(?<![A-Za-z])[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}(?=\s?(?:님|씨)(?:[은는이가을를의와과도께만랑]|에게|한테|[^가-힣]|$))')
 _CALLED = re.compile(r'\s?%s(?=[은는이가을를의와과도께만랑]|에게|한테|하고|[^가-힣]|$)' % _HON)
+AUTHOR = re.compile(r'저자|역자|지은이|옮긴이|글쓴이|작가|author|translator'); _HINT = re.compile('|'.join(sorted({'씨', '님', '쌤', '여사', '선생', '어르신', '할머니', '할아버지', '어머니', '아버지', '에게', '한테', '께', *titles.ALL}, key=len, reverse=True)))   # 이 말이 하나도 없으면 자세히 볼 것도 없다
 _KIN = set('도우미 돌보미 지킴이 길잡이 사모 도련 예수 하느 부처 할머 할아버 고인 유족 주인 고객 회원 장모 장인 조상'.split())   # '님'이 붙어도 이름이 아닌 말
 _SPLIT = re.compile(r'(\s*[,/·;\n]\s*)')
 
@@ -54,6 +55,17 @@ def _stranger(w, after):
     k, rest = w[:2], w[2:]                                            # 두 글자는 '님', '씨'처럼 뚜렷한 호칭만 본다
     if _CALL.match(rest + after) and not _word(k) and k not in _KIN and (k[0] in W.SUR and k[1] in W.G2 or k[0] in W.G1 and k[1] in W.G2 and re.match(r'\s?씨', rest + after)): return 2
     return len(w) if len(w) <= 6 and _SSI.match(after) and not _word(w) else 0      # '메이링 씨', '응우옌 씨'
+
+def told(sh, t):
+    """개인정보 열이 없는 표라도 글 속에 '우정민 상담사', '원서현에게'처럼 사람임이 드러난 이름이 있는지. 책의 저자 열은 보지 않는다."""
+    k = Known(()); skip = {x.c for x in t.columns if AUTHOR.search(W.N(x.raw))}; seen = set()
+    for r, line in sh.rows.items():
+        if r in t.header: continue
+        for c, v in line.items():
+            if c in skip or v in seen or not _HINT.search(v): continue
+            seen.add(v)
+            if k.hide(v, ()) != v: return True
+    return False
 
 class Known:
     def __init__(s, sheets):
@@ -90,7 +102,7 @@ class Known:
             w = m[0]; after = v[m.end():m.end() + 16]
             for n in range(min(8, len(w)), 1, -1):
                 k, rest = w[:n], w[n:]; near = bool(_NEAR.match(rest + after))
-                if k in s.names and (n > 2 and _TAIL.fullmatch(rest) or near or re.fullmatch(_WHO, rest)): return tag(k) + rest           # 두 글자 이름은 호칭이 있을 때만
+                if k in s.names and (_TAIL.fullmatch(rest) or near or re.fullmatch(_WHO, rest)): return tag(k) + rest           # 이름 열에 있으면 두 글자여도, 낱말과 겹쳐도 가린다
                 if k in s.given and (near or _IJOSA.fullmatch(rest) or re.fullmatch(_WHO, rest) or k not in WORDS and _BARE.fullmatch(rest)): return tag(k) + rest
             n = _stranger(w, after); return '[타인]' + w[n:] if n else w
         return re.sub(r'[가-힣]{2,}', f, v)

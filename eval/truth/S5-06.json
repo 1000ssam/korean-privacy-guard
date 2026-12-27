@@ -1,0 +1,122 @@
+[
+ {
+  "file": "미적분_관찰(가로).csv",
+  "sheet": null,
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "곽수민",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "미적분_관찰(가로).csv",
+  "sheet": null,
+  "cell": "C1",
+  "start": 0,
+  "end": 3,
+  "original": "박미지",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "미적분_관찰(가로).csv",
+  "sheet": null,
+  "cell": "D1",
+  "start": 0,
+  "end": 3,
+  "original": "송진리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "미적분_관찰(가로).csv",
+  "sheet": null,
+  "cell": "E1",
+  "start": 0,
+  "end": 3,
+  "original": "지상현",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "미적분_관찰(가로).csv",
+  "sheet": null,
+  "cell": "B3",
+  "start": 0,
+  "end": 2,
+  "original": "상현",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "미적분_관찰(가로).csv",
+  "sheet": null,
+  "cell": "E3",
+  "start": 0,
+  "end": 2,
+  "original": "미지",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "미적분 수업메모.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 7,
+  "end": 9,
+  "original": "수민",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "미적분 수업메모.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 23,
+  "end": 26,
+  "original": "송진리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "미적분 수업메모.txt",
+  "sheet": null,
+  "cell": "L2",
+  "start": 8,
+  "end": 11,
+  "original": "박미지",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "미적분 수업메모.txt",
+  "sheet": null,
+  "cell": "L2",
+  "start": 13,
+  "end": 16,
+  "original": "지상현",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "미적분 수업메모.txt",
+  "sheet": null,
+  "cell": "L3",
+  "start": 24,
+  "end": 26,
+  "original": "진리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "미적분 수업메모.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 47,
+  "end": 49,
+  "original": "미지",
+  "kind": "person_name",
+  "person": "P02"
+ }
+]

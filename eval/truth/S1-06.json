@@ -1,0 +1,192 @@
+[
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A2",
+  "start": 0,
+  "end": 3,
+  "original": "기도윤",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A3",
+  "start": 0,
+  "end": 3,
+  "original": "김수정",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A4",
+  "start": 0,
+  "end": 3,
+  "original": "민서율",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A5",
+  "start": 0,
+  "end": 3,
+  "original": "소이안",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A6",
+  "start": 0,
+  "end": 3,
+  "original": "엄하준",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "D6",
+  "start": 16,
+  "end": 18,
+  "original": "노을",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A7",
+  "start": 0,
+  "end": 3,
+  "original": "이채원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A8",
+  "start": 0,
+  "end": 2,
+  "original": "조윤",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "D8",
+  "start": 49,
+  "end": 52,
+  "original": "이채원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A9",
+  "start": 0,
+  "end": 3,
+  "original": "천노을",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "중1 미술 작품기록.xlsx",
+  "sheet": "작품기록",
+  "cell": "A10",
+  "start": 0,
+  "end": 3,
+  "original": "황보라",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "감상수업_메모.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 0,
+  "end": 2,
+  "original": "서율",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "감상수업_메모.txt",
+  "sheet": null,
+  "cell": "L5",
+  "start": 0,
+  "end": 2,
+  "original": "도윤",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "감상수업_메모.txt",
+  "sheet": null,
+  "cell": "L5",
+  "start": 4,
+  "end": 6,
+  "original": "하준",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "감상수업_메모.txt",
+  "sheet": null,
+  "cell": "L6",
+  "start": 0,
+  "end": 2,
+  "original": "보라",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "감상수업_메모.txt",
+  "sheet": null,
+  "cell": "L7",
+  "start": 0,
+  "end": 2,
+  "original": "이안",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "감상수업_메모.txt",
+  "sheet": null,
+  "cell": "L8",
+  "start": 0,
+  "end": 2,
+  "original": "조윤",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "감상수업_메모.txt",
+  "sheet": null,
+  "cell": "L9",
+  "start": 0,
+  "end": 2,
+  "original": "수정",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "감상수업_메모.txt",
+  "sheet": null,
+  "cell": "L9",
+  "start": 5,
+  "end": 7,
+  "original": "채원",
+  "kind": "person_name",
+  "person": "P06"
+ }
+]

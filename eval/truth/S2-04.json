@@ -1,0 +1,422 @@
+[
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "A2",
+  "start": 0,
+  "end": 5,
+  "original": "20403",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "김지우",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "A3",
+  "start": 0,
+  "end": 5,
+  "original": "20404",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "김지우",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "A4",
+  "start": 0,
+  "end": 5,
+  "original": "20409",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "문해솔",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "A5",
+  "start": 0,
+  "end": 5,
+  "original": "20413",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "박지우",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "A6",
+  "start": 0,
+  "end": 5,
+  "original": "20418",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "서도윤",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "A7",
+  "start": 0,
+  "end": 5,
+  "original": "20425",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "명렬",
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "임채은",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A2",
+  "start": 0,
+  "end": 5,
+  "original": "20403",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "김지우",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A3",
+  "start": 0,
+  "end": 5,
+  "original": "20404",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "김지우",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A4",
+  "start": 0,
+  "end": 5,
+  "original": "20409",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "문해솔",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "C4",
+  "start": 46,
+  "end": 48,
+  "original": "도윤",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A5",
+  "start": 0,
+  "end": 5,
+  "original": "20413",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "박지우",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A6",
+  "start": 0,
+  "end": 5,
+  "original": "20418",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "서도윤",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A7",
+  "start": 0,
+  "end": 5,
+  "original": "20425",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "임채은",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A8",
+  "start": 0,
+  "end": 5,
+  "original": "20403",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "김지우",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "C8",
+  "start": 37,
+  "end": 40,
+  "original": "박지우",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A9",
+  "start": 0,
+  "end": 5,
+  "original": "20404",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "김지우",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "C9",
+  "start": 37,
+  "end": 39,
+  "original": "채은",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A10",
+  "start": 0,
+  "end": 5,
+  "original": "20409",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B10",
+  "start": 0,
+  "end": 3,
+  "original": "문해솔",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A11",
+  "start": 0,
+  "end": 5,
+  "original": "20413",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B11",
+  "start": 0,
+  "end": 3,
+  "original": "박지우",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "C11",
+  "start": 35,
+  "end": 38,
+  "original": "김지우",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A12",
+  "start": 0,
+  "end": 5,
+  "original": "20418",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B12",
+  "start": 0,
+  "end": 3,
+  "original": "서도윤",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "C12",
+  "start": 54,
+  "end": 56,
+  "original": "채은",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "A13",
+  "start": 0,
+  "end": 5,
+  "original": "20425",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "B13",
+  "start": 0,
+  "end": 3,
+  "original": "임채은",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "생명과학1_누가기록_2026.xlsx",
+  "sheet": "기록",
+  "cell": "C13",
+  "start": 0,
+  "end": 2,
+  "original": "해솔",
+  "kind": "person_name",
+  "person": "P03"
+ }
+]

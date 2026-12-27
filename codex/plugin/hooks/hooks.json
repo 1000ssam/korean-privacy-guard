@@ -1,0 +1,45 @@
+{
+  "description": "개인 식별 열이 든 표를 에이전트가 직접 읽지 못하게 막습니다.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv tool run --no-config --quiet --managed-python --python 3.12 python \"${PLUGIN_ROOT}/adapters/codex_hook.py\" || { echo '[학교 개인정보 보호기] 검사 프로그램을 실행하지 못해 안전하게 막았습니다. 사용자에게 설치 안내 1단계(uv 설치)를 확인하도록 알리세요.' >&2; exit 2; }",
+            "timeout": 60,
+            "statusMessage": "개인정보가 든 표인지 확인하는 중",
+            "commandWindows": "try { uv tool run --no-config --quiet --managed-python --python 3.12 python \"${PLUGIN_ROOT}/adapters/codex_hook.py\"; if ($LASTEXITCODE -ne 0) { throw 'failed' }; exit 0 } catch { [Console]::Error.WriteLine('[school-privacy-guard] The check could not run, so this was blocked. Tell the user to install uv first (README step 1).'); exit 2 }"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv tool run --no-config --quiet --managed-python --python 3.12 python \"${PLUGIN_ROOT}/adapters/codex_hook.py\"",
+            "timeout": 30,
+            "commandWindows": "try { uv tool run --no-config --quiet --managed-python --python 3.12 python \"${PLUGIN_ROOT}/adapters/codex_hook.py\" } catch { }; exit 0"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv tool run --no-config --quiet --managed-python --python 3.12 python \"${PLUGIN_ROOT}/adapters/codex_hook.py\"",
+            "timeout": 60,
+            "statusMessage": "가져온 표를 확인하는 중",
+            "commandWindows": "try { uv tool run --no-config --quiet --managed-python --python 3.12 python \"${PLUGIN_ROOT}/adapters/codex_hook.py\"; if ($LASTEXITCODE -ne 0) { throw 'failed' }; exit 0 } catch { [Console]::Error.WriteLine('[school-privacy-guard] The check could not run, so this was blocked. Tell the user to install uv first (README step 1).'); exit 2 }"
+          }
+        ]
+      }
+    ]
+  }
+}

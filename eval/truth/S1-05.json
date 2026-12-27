@@ -1,0 +1,292 @@
+[
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "A2",
+  "start": 0,
+  "end": 5,
+  "original": "10302",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "곽진서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "A3",
+  "start": 0,
+  "end": 5,
+  "original": "10305",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "김민주",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "A4",
+  "start": 0,
+  "end": 5,
+  "original": "10308",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "노아름",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "A5",
+  "start": 0,
+  "end": 5,
+  "original": "10311",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "배한결",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "C5",
+  "start": 46,
+  "end": 48,
+  "original": "진우",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "A6",
+  "start": 0,
+  "end": 5,
+  "original": "10314",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "심재윤",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "A7",
+  "start": 0,
+  "end": 5,
+  "original": "10319",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "전주원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "A8",
+  "start": 0,
+  "end": 5,
+  "original": "10322",
+  "kind": "student_id",
+  "person": "P07"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "조대한",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "C8",
+  "start": 34,
+  "end": 36,
+  "original": "민주",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "C8",
+  "start": 38,
+  "end": 40,
+  "original": "주원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "A9",
+  "start": 0,
+  "end": 5,
+  "original": "10327",
+  "kind": "student_id",
+  "person": "P08"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "3반",
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "허진우",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "C2",
+  "start": 0,
+  "end": 2,
+  "original": "진서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "C2",
+  "start": 11,
+  "end": 13,
+  "original": "아름",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "B3",
+  "start": 4,
+  "end": 6,
+  "original": "한결",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "B3",
+  "start": 8,
+  "end": 10,
+  "original": "재윤",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "B3",
+  "start": 12,
+  "end": 14,
+  "original": "진우",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "C3",
+  "start": 0,
+  "end": 3,
+  "original": "배한결",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "C3",
+  "start": 5,
+  "end": 7,
+  "original": "재윤",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "C4",
+  "start": 0,
+  "end": 2,
+  "original": "민주",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "C5",
+  "start": 0,
+  "end": 2,
+  "original": "대한",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "1학년 한국사 세특자료(3반).xlsx",
+  "sheet": "모둠 관찰",
+  "cell": "C5",
+  "start": 4,
+  "end": 7,
+  "original": "허진우",
+  "kind": "person_name",
+  "person": "P08"
+ }
+]

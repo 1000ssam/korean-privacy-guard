@@ -1,0 +1,162 @@
+[
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 24,
+  "end": 27,
+  "original": "이한결",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 42,
+  "end": 44,
+  "original": "서윤",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L6",
+  "start": 17,
+  "end": 20,
+  "original": "조유리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L7",
+  "start": 0,
+  "end": 2,
+  "original": "동하",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L9",
+  "start": 44,
+  "end": 47,
+  "original": "윤서윤",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L10",
+  "start": 0,
+  "end": 2,
+  "original": "한결",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L12",
+  "start": 8,
+  "end": 11,
+  "original": "차민재",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L12",
+  "start": 48,
+  "end": 50,
+  "original": "유리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L14",
+  "start": 6,
+  "end": 9,
+  "original": "오동하",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L16",
+  "start": 19,
+  "end": 21,
+  "original": "민재",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L16",
+  "start": 45,
+  "end": 47,
+  "original": "민재",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L17",
+  "start": 0,
+  "end": 2,
+  "original": "서윤",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L17",
+  "start": 3,
+  "end": 5,
+  "original": "유리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L17",
+  "start": 6,
+  "end": 8,
+  "original": "동하",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L19",
+  "start": 7,
+  "end": 10,
+  "original": "이한결",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2026 국어 수업일지.txt",
+  "sheet": null,
+  "cell": "L19",
+  "start": 25,
+  "end": 28,
+  "original": "차민재",
+  "kind": "person_name",
+  "person": "P05"
+ }
+]

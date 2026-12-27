@@ -1,0 +1,212 @@
+[
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "강이슬",
+  "cell": "@sheetname",
+  "start": 0,
+  "end": 3,
+  "original": "강이슬",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "강이슬",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "강이슬",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "강이슬",
+  "cell": "D1",
+  "start": 0,
+  "end": 5,
+  "original": "20502",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "강이슬",
+  "cell": "C5",
+  "start": 0,
+  "end": 2,
+  "original": "태오",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "민준서",
+  "cell": "@sheetname",
+  "start": 0,
+  "end": 3,
+  "original": "민준서",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "민준서",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "민준서",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "민준서",
+  "cell": "D1",
+  "start": 0,
+  "end": 5,
+  "original": "20507",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "민준서",
+  "cell": "C5",
+  "start": 48,
+  "end": 50,
+  "original": "이슬",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "윤태오",
+  "cell": "@sheetname",
+  "start": 0,
+  "end": 3,
+  "original": "윤태오",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "윤태오",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "윤태오",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "윤태오",
+  "cell": "D1",
+  "start": 0,
+  "end": 5,
+  "original": "20513",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "윤태오",
+  "cell": "C5",
+  "start": 31,
+  "end": 34,
+  "original": "사공민",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "윤태오",
+  "cell": "C5",
+  "start": 36,
+  "end": 38,
+  "original": "예원",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "사공민",
+  "cell": "@sheetname",
+  "start": 0,
+  "end": 3,
+  "original": "사공민",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "사공민",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "사공민",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "사공민",
+  "cell": "D1",
+  "start": 0,
+  "end": 5,
+  "original": "20518",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "사공민",
+  "cell": "C6",
+  "start": 30,
+  "end": 32,
+  "original": "준서",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "탁예원",
+  "cell": "@sheetname",
+  "start": 0,
+  "end": 3,
+  "original": "탁예원",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "탁예원",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "탁예원",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "탁예원",
+  "cell": "D1",
+  "start": 0,
+  "end": 5,
+  "original": "20526",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "독서 개인별 기록카드.xlsx",
+  "sheet": "탁예원",
+  "cell": "C5",
+  "start": 0,
+  "end": 1,
+  "original": "민",
+  "kind": "person_name",
+  "person": "P04"
+ }
+]

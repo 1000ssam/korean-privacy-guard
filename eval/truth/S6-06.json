@@ -1,0 +1,192 @@
+[
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C2",
+  "start": 13,
+  "end": 15,
+  "original": "온새",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C3",
+  "start": 0,
+  "end": 3,
+  "original": "여진규",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C4",
+  "start": 14,
+  "end": 16,
+  "original": "기쁨",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C5",
+  "start": 8,
+  "end": 10,
+  "original": "한결",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C6",
+  "start": 0,
+  "end": 2,
+  "original": "로이",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C7",
+  "start": 6,
+  "end": 8,
+  "original": "진규",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C7",
+  "start": 10,
+  "end": 13,
+  "original": "탁한결",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C7",
+  "start": 48,
+  "end": 51,
+  "original": "방온새",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C8",
+  "start": 22,
+  "end": 25,
+  "original": "민기쁨",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C9",
+  "start": 0,
+  "end": 5,
+  "original": "로이 구룽",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C9",
+  "start": 48,
+  "end": 50,
+  "original": "한결",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C9",
+  "start": 53,
+  "end": 55,
+  "original": "온새",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C10",
+  "start": 0,
+  "end": 2,
+  "original": "한결",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C11",
+  "start": 0,
+  "end": 2,
+  "original": "온새",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C11",
+  "start": 4,
+  "end": 6,
+  "original": "기쁨",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C11",
+  "start": 8,
+  "end": 10,
+  "original": "로이",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C12",
+  "start": 7,
+  "end": 10,
+  "original": "여진규",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C13",
+  "start": 14,
+  "end": 16,
+  "original": "기쁨",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "체육_수업관찰.csv",
+  "sheet": null,
+  "cell": "C13",
+  "start": 31,
+  "end": 33,
+  "original": "진규",
+  "kind": "person_name",
+  "person": "P02"
+ }
+]

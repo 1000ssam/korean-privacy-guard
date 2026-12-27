@@ -1,0 +1,372 @@
+[
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "국민서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "D4",
+  "start": 0,
+  "end": 2,
+  "original": "이슬",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "김보배",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "D5",
+  "start": 0,
+  "end": 3,
+  "original": "정우석",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "노경민",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "D6",
+  "start": 0,
+  "end": 3,
+  "original": "차민서",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "B7",
+  "start": 0,
+  "end": 2,
+  "original": "박솔",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "D7",
+  "start": 0,
+  "end": 3,
+  "original": "표지현",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "석다빈",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "D8",
+  "start": 0,
+  "end": 3,
+  "original": "현승민",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "안도현",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "기술가정_명렬.xlsx",
+  "sheet": "Sheet1",
+  "cell": "D9",
+  "start": 0,
+  "end": 3,
+  "original": "황도담",
+  "kind": "person_name",
+  "person": "P12"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C2",
+  "start": 0,
+  "end": 2,
+  "original": "보배",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C2",
+  "start": 13,
+  "end": 15,
+  "original": "이슬",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C3",
+  "start": 0,
+  "end": 2,
+  "original": "우석",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C4",
+  "start": 0,
+  "end": 3,
+  "original": "국민서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C4",
+  "start": 15,
+  "end": 18,
+  "original": "차민서",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C5",
+  "start": 0,
+  "end": 2,
+  "original": "도담",
+  "kind": "person_name",
+  "person": "P12"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C6",
+  "start": 0,
+  "end": 2,
+  "original": "경민",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C7",
+  "start": 0,
+  "end": 2,
+  "original": "다빈",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C7",
+  "start": 3,
+  "end": 5,
+  "original": "지현",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C8",
+  "start": 0,
+  "end": 2,
+  "original": "승민",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C9",
+  "start": 0,
+  "end": 1,
+  "original": "솔",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "실습일지_의식주.csv",
+  "sheet": null,
+  "cell": "C10",
+  "start": 0,
+  "end": 2,
+  "original": "도현",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C2",
+  "start": 0,
+  "end": 2,
+  "original": "박솔",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C3",
+  "start": 0,
+  "end": 2,
+  "original": "이슬",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C4",
+  "start": 0,
+  "end": 3,
+  "original": "정우석",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C4",
+  "start": 4,
+  "end": 7,
+  "original": "황도담",
+  "kind": "person_name",
+  "person": "P12"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C5",
+  "start": 0,
+  "end": 2,
+  "original": "민서",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C6",
+  "start": 0,
+  "end": 3,
+  "original": "표지현",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C7",
+  "start": 0,
+  "end": 2,
+  "original": "민서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C8",
+  "start": 0,
+  "end": 2,
+  "original": "보배",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C8",
+  "start": 3,
+  "end": 5,
+  "original": "경민",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C8",
+  "start": 6,
+  "end": 8,
+  "original": "다빈",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C9",
+  "start": 0,
+  "end": 3,
+  "original": "안도현",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C9",
+  "start": 14,
+  "end": 17,
+  "original": "현승민",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "실습일지_기술.csv",
+  "sheet": null,
+  "cell": "C10",
+  "start": 0,
+  "end": 2,
+  "original": "도담",
+  "kind": "person_name",
+  "person": "P12"
+ }
+]

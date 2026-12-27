@@ -1,0 +1,232 @@
+[
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "강다은",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "E2",
+  "start": 59,
+  "end": 61,
+  "original": "도현",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "김유정",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "박서준",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "서문경",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "오은유",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "이도현",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "E7",
+  "start": 0,
+  "end": 2,
+  "original": "은유",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "정하람",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "최서연",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "E9",
+  "start": 35,
+  "end": 37,
+  "original": "하람",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B10",
+  "start": 0,
+  "end": 3,
+  "original": "강다은",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B11",
+  "start": 0,
+  "end": 3,
+  "original": "김유정",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B12",
+  "start": 0,
+  "end": 3,
+  "original": "박서준",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "E12",
+  "start": 51,
+  "end": 54,
+  "original": "서문경",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B13",
+  "start": 0,
+  "end": 3,
+  "original": "서문경",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B14",
+  "start": 0,
+  "end": 3,
+  "original": "오은유",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "E14",
+  "start": 37,
+  "end": 39,
+  "original": "다은",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "E14",
+  "start": 41,
+  "end": 43,
+  "original": "서연",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B15",
+  "start": 0,
+  "end": 3,
+  "original": "이도현",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B16",
+  "start": 0,
+  "end": 3,
+  "original": "정하람",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "B17",
+  "start": 0,
+  "end": 3,
+  "original": "최서연",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "2-4 문학 누가기록.xlsx",
+  "sheet": "1학기",
+  "cell": "E17",
+  "start": 29,
+  "end": 31,
+  "original": "서준",
+  "kind": "person_name",
+  "person": "P03"
+ }
+]

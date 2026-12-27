@@ -1,0 +1,222 @@
+[
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "경나린",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "C1",
+  "start": 0,
+  "end": 3,
+  "original": "김동해",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "D1",
+  "start": 0,
+  "end": 3,
+  "original": "소지완",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "E1",
+  "start": 0,
+  "end": 3,
+  "original": "엄유주",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "우태희",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "C2",
+  "start": 0,
+  "end": 3,
+  "original": "이의주",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "D2",
+  "start": 0,
+  "end": 3,
+  "original": "정하온",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "E2",
+  "start": 0,
+  "end": 3,
+  "original": "편도영",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B5",
+  "start": 29,
+  "end": 31,
+  "original": "동해",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B6",
+  "start": 0,
+  "end": 2,
+  "original": "유주",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B6",
+  "start": 34,
+  "end": 36,
+  "original": "나린",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B7",
+  "start": 45,
+  "end": 48,
+  "original": "소지완",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B8",
+  "start": 46,
+  "end": 49,
+  "original": "경나린",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B8",
+  "start": 51,
+  "end": 54,
+  "original": "엄유주",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B9",
+  "start": 38,
+  "end": 40,
+  "original": "지완",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B12",
+  "start": 31,
+  "end": 33,
+  "original": "의주",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B13",
+  "start": 28,
+  "end": 30,
+  "original": "도영",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B13",
+  "start": 46,
+  "end": 48,
+  "original": "하온",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B14",
+  "start": 0,
+  "end": 3,
+  "original": "우태희",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B15",
+  "start": 25,
+  "end": 28,
+  "original": "정하온",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B16",
+  "start": 0,
+  "end": 3,
+  "original": "이의주",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "한국지리_모둠탐구.xlsx",
+  "sheet": "모둠배치",
+  "cell": "B16",
+  "start": 5,
+  "end": 8,
+  "original": "편도영",
+  "kind": "person_name",
+  "person": "P08"
+ }
+]

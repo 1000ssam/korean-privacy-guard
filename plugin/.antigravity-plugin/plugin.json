@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "school-privacy-guard",
+  "displayName": "학교 개인정보 보호기",
+  "version": "0.1.0",
+  "description": "엑셀·한셀·CSV의 개인 식별 열(성명, 학번, 연락처 등)이 AI에게 실수로 넘어가는 양을 줄입니다.",
+  "author": {
+    "name": "school-privacy-guard contributors"
+  },
+  "keywords": [
+    "education",
+    "privacy",
+    "excel",
+    "csv",
+    "korean"
+  ],
+  "license": "MIT"
+}

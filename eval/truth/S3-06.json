@@ -1,0 +1,452 @@
+[
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "A2",
+  "start": 0,
+  "end": 5,
+  "original": "10904",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "기세찬",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "C2",
+  "start": 0,
+  "end": 3,
+  "original": "기영호",
+  "kind": "person_name",
+  "person": "G01"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "D2",
+  "start": 0,
+  "end": 13,
+  "original": "010-0713-2285",
+  "kind": "phone",
+  "person": "G01"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "A3",
+  "start": 0,
+  "end": 5,
+  "original": "10906",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "김대한",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "C3",
+  "start": 0,
+  "end": 3,
+  "original": "박수정",
+  "kind": "person_name",
+  "person": "G02"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "D3",
+  "start": 0,
+  "end": 13,
+  "original": "010-0934-5506",
+  "kind": "phone",
+  "person": "G02"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "A4",
+  "start": 0,
+  "end": 5,
+  "original": "10911",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "도민국",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "C4",
+  "start": 0,
+  "end": 3,
+  "original": "도재필",
+  "kind": "person_name",
+  "person": "G03"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "D4",
+  "start": 0,
+  "end": 13,
+  "original": "010-1157-8829",
+  "kind": "phone",
+  "person": "G03"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "A5",
+  "start": 0,
+  "end": 5,
+  "original": "10915",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "변예린",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "C5",
+  "start": 0,
+  "end": 3,
+  "original": "임선미",
+  "kind": "person_name",
+  "person": "G04"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "D5",
+  "start": 0,
+  "end": 13,
+  "original": "010-1346-0174",
+  "kind": "phone",
+  "person": "G04"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "A6",
+  "start": 0,
+  "end": 5,
+  "original": "10920",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "이 현",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "C6",
+  "start": 0,
+  "end": 3,
+  "original": "이종근",
+  "kind": "person_name",
+  "person": "G05"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "D6",
+  "start": 0,
+  "end": 13,
+  "original": "010-1420-9963",
+  "kind": "phone",
+  "person": "G05"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "A7",
+  "start": 0,
+  "end": 5,
+  "original": "10928",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "탁이정",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "C7",
+  "start": 0,
+  "end": 3,
+  "original": "최윤희",
+  "kind": "person_name",
+  "person": "G06"
+ },
+ {
+  "file": "1-9_명렬표.csv",
+  "sheet": null,
+  "cell": "D7",
+  "start": 0,
+  "end": 13,
+  "original": "010-0588-3417",
+  "kind": "phone",
+  "person": "G06"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 18,
+  "end": 21,
+  "original": "정은숙",
+  "kind": "person_name",
+  "person": "T01"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 2,
+  "end": 4,
+  "original": "세찬",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L5",
+  "start": 2,
+  "end": 4,
+  "original": "예린",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L6",
+  "start": 2,
+  "end": 4,
+  "original": "이현",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L9",
+  "start": 2,
+  "end": 4,
+  "original": "대한",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L10",
+  "start": 2,
+  "end": 4,
+  "original": "이정",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L11",
+  "start": 2,
+  "end": 5,
+  "original": "도민국",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L14",
+  "start": 2,
+  "end": 5,
+  "original": "기세찬",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L14",
+  "start": 12,
+  "end": 15,
+  "original": "변예린",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L15",
+  "start": 2,
+  "end": 3,
+  "original": "현",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L16",
+  "start": 2,
+  "end": 5,
+  "original": "김대한",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L19",
+  "start": 2,
+  "end": 4,
+  "original": "민국",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L20",
+  "start": 2,
+  "end": 5,
+  "original": "탁이정",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L20",
+  "start": 32,
+  "end": 34,
+  "original": "민국",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L21",
+  "start": 6,
+  "end": 9,
+  "original": "임선미",
+  "kind": "person_name",
+  "person": "G04"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L21",
+  "start": 48,
+  "end": 61,
+  "original": "010-1346-0174",
+  "kind": "phone",
+  "person": "G04"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L24",
+  "start": 2,
+  "end": 4,
+  "original": "대한",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L24",
+  "start": 6,
+  "end": 8,
+  "original": "민국",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L25",
+  "start": 2,
+  "end": 4,
+  "original": "예린",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L26",
+  "start": 2,
+  "end": 4,
+  "original": "세찬",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "한국사 수업 누가기록.txt",
+  "sheet": null,
+  "cell": "L26",
+  "start": 6,
+  "end": 8,
+  "original": "이현",
+  "kind": "person_name",
+  "person": "P05"
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "school-privacy-guard-dev",
+  "owner": {
+    "name": "school-privacy-guard contributors"
+  },
+  "plugins": [
+    {
+      "name": "school-privacy-guard",
+      "source": "./plugin",
+      "description": "엑셀·한셀·CSV의 개인정보 열이 AI에게 실수로 넘어가는 양을 줄입니다."
+    }
+  ]
+}

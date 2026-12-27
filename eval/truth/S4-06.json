@@ -1,0 +1,122 @@
+[
+ {
+  "file": "윤리와사상_기나현.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 6,
+  "end": 9,
+  "original": "기나현",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "윤리와사상_기나현.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 4,
+  "end": 7,
+  "original": "기나현",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "윤리와사상_기나현.txt",
+  "sheet": null,
+  "cell": "L3",
+  "start": 37,
+  "end": 39,
+  "original": "최산",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "윤리와사상_목이성.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 6,
+  "end": 9,
+  "original": "목이성",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "윤리와사상_목이성.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 4,
+  "end": 7,
+  "original": "목이성",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "윤리와사상_목이성.txt",
+  "sheet": null,
+  "cell": "L3",
+  "start": 26,
+  "end": 28,
+  "original": "우솔",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "윤리와사상_반우솔.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 6,
+  "end": 9,
+  "original": "반우솔",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "윤리와사상_반우솔.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 4,
+  "end": 7,
+  "original": "반우솔",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "윤리와사상_반우솔.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 8,
+  "end": 10,
+  "original": "나현",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "윤리와사상_최산.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 6,
+  "end": 8,
+  "original": "최산",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "윤리와사상_최산.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 4,
+  "end": 6,
+  "original": "최산",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "윤리와사상_최산.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 46,
+  "end": 48,
+  "original": "이성",
+  "kind": "person_name",
+  "person": "P02"
+ }
+]

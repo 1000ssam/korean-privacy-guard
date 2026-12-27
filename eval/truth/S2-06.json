@@ -1,0 +1,372 @@
+[
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "김선율",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "C2",
+  "start": 0,
+  "end": 14,
+  "original": "120314-3817264",
+  "kind": "rrn",
+  "person": "P01"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "D2",
+  "start": 0,
+  "end": 22,
+  "original": "sunyul0314@example.com",
+  "kind": "email",
+  "person": "P01"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "독고진",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "C3",
+  "start": 0,
+  "end": 14,
+  "original": "121102-3650918",
+  "kind": "rrn",
+  "person": "P02"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "D3",
+  "start": 0,
+  "end": 18,
+  "original": "dg.jin@example.com",
+  "kind": "email",
+  "person": "P02"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "박소리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "C4",
+  "start": 0,
+  "end": 14,
+  "original": "120725-4928153",
+  "kind": "rrn",
+  "person": "P03"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "D4",
+  "start": 0,
+  "end": 18,
+  "original": "sori_p@example.net",
+  "kind": "email",
+  "person": "P03"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "안재현",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "C5",
+  "start": 0,
+  "end": 14,
+  "original": "120209-3746582",
+  "kind": "rrn",
+  "person": "P04"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "D5",
+  "start": 0,
+  "end": 19,
+  "original": "ajh1209@example.com",
+  "kind": "email",
+  "person": "P04"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "원하린",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "C6",
+  "start": 0,
+  "end": 14,
+  "original": "121218-4573906",
+  "kind": "rrn",
+  "person": "P05"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "D6",
+  "start": 0,
+  "end": 21,
+  "original": "harin.won@example.org",
+  "kind": "email",
+  "person": "P05"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "지유진",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "C7",
+  "start": 0,
+  "end": 14,
+  "original": "120530-4869217",
+  "kind": "rrn",
+  "person": "P06"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "명부(대외비)",
+  "cell": "D7",
+  "start": 0,
+  "end": 20,
+  "original": "yujin530@example.com",
+  "kind": "email",
+  "person": "P06"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B2",
+  "start": 0,
+  "end": 2,
+  "original": "선율",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "독고진",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B4",
+  "start": 0,
+  "end": 2,
+  "original": "소리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B5",
+  "start": 14,
+  "end": 16,
+  "original": "재현",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B5",
+  "start": 19,
+  "end": 21,
+  "original": "하린",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "지유진",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B7",
+  "start": 8,
+  "end": 10,
+  "original": "하린",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B7",
+  "start": 38,
+  "end": 40,
+  "original": "선율",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B8",
+  "start": 14,
+  "end": 15,
+  "original": "진",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "안재현",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B10",
+  "start": 7,
+  "end": 10,
+  "original": "박소리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B10",
+  "start": 11,
+  "end": 14,
+  "original": "지유진",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B10",
+  "start": 15,
+  "end": 18,
+  "original": "독고진",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B11",
+  "start": 0,
+  "end": 2,
+  "original": "유진",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B11",
+  "start": 20,
+  "end": 22,
+  "original": "소리",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B12",
+  "start": 28,
+  "end": 30,
+  "original": "하린",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B13",
+  "start": 7,
+  "end": 26,
+  "original": "ajh1209@example.com",
+  "kind": "email",
+  "person": "P04"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B14",
+  "start": 8,
+  "end": 10,
+  "original": "선율",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "2학년 음악_기악수행.xlsx",
+  "sheet": "연습 누가기록",
+  "cell": "B15",
+  "start": 0,
+  "end": 3,
+  "original": "독고진",
+  "kind": "person_name",
+  "person": "P02"
+ }
+]

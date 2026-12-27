@@ -1,0 +1,332 @@
+[
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "권태웅",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "김가온",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C3",
+  "start": 18,
+  "end": 20,
+  "original": "태웅",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "도예린",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B5",
+  "start": 0,
+  "end": 2,
+  "original": "박건",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C5",
+  "start": 16,
+  "end": 18,
+  "original": "주연",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "성민규",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C6",
+  "start": 22,
+  "end": 35,
+  "original": "010-1482-0637",
+  "kind": "phone",
+  "person": "G01"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "안주원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "양서진",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "유다인",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C9",
+  "start": 21,
+  "end": 23,
+  "original": "다인",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B10",
+  "start": 0,
+  "end": 3,
+  "original": "조주연",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B11",
+  "start": 0,
+  "end": 3,
+  "original": "추민성",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C11",
+  "start": 18,
+  "end": 20,
+  "original": "서진",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C11",
+  "start": 21,
+  "end": 23,
+  "original": "주원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B12",
+  "start": 0,
+  "end": 3,
+  "original": "하지웅",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B13",
+  "start": 0,
+  "end": 3,
+  "original": "권태웅",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B14",
+  "start": 0,
+  "end": 2,
+  "original": "박건",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C14",
+  "start": 14,
+  "end": 15,
+  "original": "건",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C14",
+  "start": 28,
+  "end": 30,
+  "original": "지웅",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B15",
+  "start": 0,
+  "end": 3,
+  "original": "도예린",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B16",
+  "start": 0,
+  "end": 3,
+  "original": "성민규",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C16",
+  "start": 13,
+  "end": 16,
+  "original": "최은정",
+  "kind": "person_name",
+  "person": "G01"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B17",
+  "start": 0,
+  "end": 3,
+  "original": "조주연",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C17",
+  "start": 20,
+  "end": 22,
+  "original": "다인",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B18",
+  "start": 0,
+  "end": 3,
+  "original": "김가온",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B19",
+  "start": 0,
+  "end": 3,
+  "original": "추민성",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B20",
+  "start": 0,
+  "end": 3,
+  "original": "안주원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C20",
+  "start": 8,
+  "end": 10,
+  "original": "예린",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C20",
+  "start": 11,
+  "end": 13,
+  "original": "다인",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "C20",
+  "start": 14,
+  "end": 16,
+  "original": "지웅",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "3학년체육_메모.csv",
+  "sheet": null,
+  "cell": "B21",
+  "start": 0,
+  "end": 3,
+  "original": "양서진",
+  "kind": "person_name",
+  "person": "P07"
+ }
+]

@@ -1,0 +1,152 @@
+[
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L3",
+  "start": 0,
+  "end": 2,
+  "original": "승연",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 0,
+  "end": 2,
+  "original": "지안",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L5",
+  "start": 0,
+  "end": 2,
+  "original": "다온",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L6",
+  "start": 0,
+  "end": 2,
+  "original": "미소",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L7",
+  "start": 0,
+  "end": 2,
+  "original": "재하",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L8",
+  "start": 0,
+  "end": 3,
+  "original": "알리나",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L11",
+  "start": 0,
+  "end": 2,
+  "original": "재하",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L12",
+  "start": 0,
+  "end": 2,
+  "original": "지안",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L12",
+  "start": 4,
+  "end": 6,
+  "original": "승연",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L13",
+  "start": 0,
+  "end": 3,
+  "original": "구미소",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L13",
+  "start": 13,
+  "end": 26,
+  "original": "010-0692-7718",
+  "kind": "phone",
+  "person": "G01"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L14",
+  "start": 0,
+  "end": 2,
+  "original": "다온",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L14",
+  "start": 3,
+  "end": 6,
+  "original": "알리나",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L15",
+  "start": 0,
+  "end": 3,
+  "original": "하승연",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "영어_수행평가 메모(급함).txt",
+  "sheet": null,
+  "cell": "L16",
+  "start": 7,
+  "end": 10,
+  "original": "국선희",
+  "kind": "person_name",
+  "person": "T01"
+ }
+]

@@ -1,0 +1,152 @@
+[
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "강시우",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "김나라",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "류지안",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "명세빈",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "박온유",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "손예준",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "임주아",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "조성빈",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "명렬표",
+  "cell": "B10",
+  "start": 0,
+  "end": 3,
+  "original": "한지안",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "누가기록",
+  "cell": "C3",
+  "start": 31,
+  "end": 34,
+  "original": "한지안",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "누가기록",
+  "cell": "C5",
+  "start": 28,
+  "end": 30,
+  "original": "주아",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "누가기록",
+  "cell": "C7",
+  "start": 15,
+  "end": 17,
+  "original": "세빈",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "누가기록",
+  "cell": "C11",
+  "start": 33,
+  "end": 35,
+  "original": "예준",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "누가기록",
+  "cell": "C11",
+  "start": 37,
+  "end": 39,
+  "original": "성빈",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "공통영어_1학년5반.xlsx",
+  "sheet": "누가기록",
+  "cell": "C13",
+  "start": 29,
+  "end": 32,
+  "original": "류지안",
+  "kind": "person_name",
+  "person": "P03"
+ }
+]

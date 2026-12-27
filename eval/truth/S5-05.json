@@ -1,0 +1,312 @@
+[
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A1",
+  "start": 0,
+  "end": 5,
+  "original": "30104",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A1",
+  "start": 6,
+  "end": 9,
+  "original": "기준영",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A2",
+  "start": 0,
+  "end": 5,
+  "original": "30108",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A2",
+  "start": 6,
+  "end": 9,
+  "original": "김도형",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A3",
+  "start": 0,
+  "end": 5,
+  "original": "30110",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A3",
+  "start": 6,
+  "end": 9,
+  "original": "나하진",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A4",
+  "start": 0,
+  "end": 5,
+  "original": "30117",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A4",
+  "start": 6,
+  "end": 9,
+  "original": "선우율",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A5",
+  "start": 0,
+  "end": 5,
+  "original": "30123",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A5",
+  "start": 6,
+  "end": 8,
+  "original": "신비",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A6",
+  "start": 0,
+  "end": 5,
+  "original": "30129",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A6",
+  "start": 6,
+  "end": 11,
+  "original": "엘레나 김",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A7",
+  "start": 0,
+  "end": 5,
+  "original": "30104",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A7",
+  "start": 6,
+  "end": 9,
+  "original": "기준영",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "C7",
+  "start": 0,
+  "end": 2,
+  "original": "하진",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A8",
+  "start": 0,
+  "end": 5,
+  "original": "30108",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A8",
+  "start": 6,
+  "end": 9,
+  "original": "김도형",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "C8",
+  "start": 0,
+  "end": 2,
+  "original": "신비",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A9",
+  "start": 0,
+  "end": 5,
+  "original": "30110",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A9",
+  "start": 6,
+  "end": 9,
+  "original": "나하진",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "C9",
+  "start": 32,
+  "end": 35,
+  "original": "엘레나",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A10",
+  "start": 0,
+  "end": 5,
+  "original": "30117",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A10",
+  "start": 6,
+  "end": 9,
+  "original": "선우율",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "C10",
+  "start": 6,
+  "end": 10,
+  "original": "선 우율",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "C10",
+  "start": 40,
+  "end": 42,
+  "original": "준영",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A11",
+  "start": 0,
+  "end": 5,
+  "original": "30123",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A11",
+  "start": 6,
+  "end": 8,
+  "original": "신비",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "C11",
+  "start": 32,
+  "end": 34,
+  "original": "도형",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A12",
+  "start": 0,
+  "end": 5,
+  "original": "30129",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "A12",
+  "start": 6,
+  "end": 11,
+  "original": "엘레나 김",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "정보과학_프로젝트.xlsx",
+  "sheet": "Sheet1",
+  "cell": "C12",
+  "start": 0,
+  "end": 2,
+  "original": "우율",
+  "kind": "person_name",
+  "person": "P04"
+ }
+]

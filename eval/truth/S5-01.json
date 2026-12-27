@@ -1,0 +1,102 @@
+[
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "고예림",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "C1",
+  "start": 0,
+  "end": 3,
+  "original": "김바다",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "D1",
+  "start": 0,
+  "end": 3,
+  "original": "문서호",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "E1",
+  "start": 0,
+  "end": 3,
+  "original": "양지훈",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "F1",
+  "start": 0,
+  "end": 3,
+  "original": "이재경",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "D2",
+  "start": 8,
+  "end": 10,
+  "original": "예림",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "B3",
+  "start": 0,
+  "end": 2,
+  "original": "서호",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "E3",
+  "start": 0,
+  "end": 2,
+  "original": "바다",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "E4",
+  "start": 0,
+  "end": 2,
+  "original": "재경",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "국어 토론 관찰표.xlsx",
+  "sheet": "관찰",
+  "cell": "F4",
+  "start": 9,
+  "end": 11,
+  "original": "지훈",
+  "kind": "person_name",
+  "person": "P04"
+ }
+]

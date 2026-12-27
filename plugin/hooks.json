@@ -1,0 +1,28 @@
+{
+  "school-privacy-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv tool run --no-config --quiet --managed-python --python 3.12 python adapters/antigravity_hook.py || cat adapters/deny.json || type adapters\\deny.json",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "run_command|call_mcp_tool|mcp_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv tool run --no-config --quiet --managed-python --python 3.12 python adapters/antigravity_hook.py",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

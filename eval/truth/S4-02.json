@@ -1,0 +1,202 @@
+[
+ {
+  "file": "10103_권하율.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 0,
+  "end": 5,
+  "original": "10103",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "10103_권하율.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 6,
+  "end": 9,
+  "original": "권하율",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "10103_권하율.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 0,
+  "end": 5,
+  "original": "10103",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "10103_권하율.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 6,
+  "end": 9,
+  "original": "권하율",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "10103_권하율.txt",
+  "sheet": null,
+  "cell": "L3",
+  "start": 8,
+  "end": 11,
+  "original": "서지수",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "10109_마도현.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 0,
+  "end": 5,
+  "original": "10109",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "10109_마도현.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 6,
+  "end": 9,
+  "original": "마도현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "10109_마도현.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 0,
+  "end": 5,
+  "original": "10109",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "10109_마도현.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 6,
+  "end": 9,
+  "original": "마도현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "10109_마도현.txt",
+  "sheet": null,
+  "cell": "L3",
+  "start": 45,
+  "end": 46,
+  "original": "온",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "10114_서지수.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 0,
+  "end": 5,
+  "original": "10114",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "10114_서지수.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 6,
+  "end": 9,
+  "original": "서지수",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "10114_서지수.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 0,
+  "end": 5,
+  "original": "10114",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "10114_서지수.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 6,
+  "end": 9,
+  "original": "서지수",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "10114_서지수.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 7,
+  "end": 9,
+  "original": "하율",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "10120_정온.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 0,
+  "end": 5,
+  "original": "10120",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "10120_정온.txt",
+  "sheet": null,
+  "cell": "@filename",
+  "start": 6,
+  "end": 8,
+  "original": "정온",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "10120_정온.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 0,
+  "end": 5,
+  "original": "10120",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "10120_정온.txt",
+  "sheet": null,
+  "cell": "L1",
+  "start": 6,
+  "end": 8,
+  "original": "정온",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "10120_정온.txt",
+  "sheet": null,
+  "cell": "L3",
+  "start": 31,
+  "end": 33,
+  "original": "도현",
+  "kind": "person_name",
+  "person": "P02"
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "03 김단비",
+  "cell": "@sheetname",
+  "start": 3,
+  "end": 6,
+  "original": "김단비",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "03 김단비",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "김단비",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "03 김단비",
+  "cell": "B6",
+  "start": 12,
+  "end": 14,
+  "original": "도경",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "08 맹하린",
+  "cell": "@sheetname",
+  "start": 3,
+  "end": 6,
+  "original": "맹하린",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "08 맹하린",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "맹하린",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "08 맹하린",
+  "cell": "B7",
+  "start": 19,
+  "end": 20,
+  "original": "진",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "12 설도경",
+  "cell": "@sheetname",
+  "start": 3,
+  "end": 6,
+  "original": "설도경",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "12 설도경",
+  "cell": "B1",
+  "start": 0,
+  "end": 3,
+  "original": "설도경",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "12 설도경",
+  "cell": "B7",
+  "start": 0,
+  "end": 2,
+  "original": "단비",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "15 채진",
+  "cell": "@sheetname",
+  "start": 3,
+  "end": 5,
+  "original": "채진",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "15 채진",
+  "cell": "B1",
+  "start": 0,
+  "end": 2,
+  "original": "채진",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "미술창작_개별관찰.xlsx",
+  "sheet": "15 채진",
+  "cell": "B6",
+  "start": 29,
+  "end": 31,
+  "original": "하린",
+  "kind": "person_name",
+  "person": "P02"
+ }
+]

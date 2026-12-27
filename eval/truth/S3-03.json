@@ -1,0 +1,322 @@
+[
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "B2",
+  "start": 0,
+  "end": 5,
+  "original": "30102",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "C2",
+  "start": 0,
+  "end": 3,
+  "original": "감우석",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "D2",
+  "start": 0,
+  "end": 21,
+  "original": "wooseok.k@example.com",
+  "kind": "email",
+  "person": "P01"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "B3",
+  "start": 0,
+  "end": 5,
+  "original": "30115",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "C3",
+  "start": 0,
+  "end": 3,
+  "original": "김소비",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "D3",
+  "start": 0,
+  "end": 18,
+  "original": "sobi15@example.com",
+  "kind": "email",
+  "person": "P02"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "B4",
+  "start": 0,
+  "end": 5,
+  "original": "30204",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "C4",
+  "start": 0,
+  "end": 3,
+  "original": "신뢰아",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "D4",
+  "start": 0,
+  "end": 17,
+  "original": "roeah@example.net",
+  "kind": "email",
+  "person": "P03"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "B5",
+  "start": 0,
+  "end": 5,
+  "original": "30219",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "C5",
+  "start": 0,
+  "end": 3,
+  "original": "옥서아",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "D5",
+  "start": 0,
+  "end": 19,
+  "original": "seoa_ok@example.com",
+  "kind": "email",
+  "person": "P04"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "B6",
+  "start": 0,
+  "end": 5,
+  "original": "30311",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "C6",
+  "start": 0,
+  "end": 3,
+  "original": "장미래",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "경제반_명렬.csv",
+  "sheet": null,
+  "cell": "D6",
+  "start": 0,
+  "end": 20,
+  "original": "mirae311@example.org",
+  "kind": "email",
+  "person": "P05"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L4",
+  "start": 0,
+  "end": 2,
+  "original": "우석",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L5",
+  "start": 0,
+  "end": 2,
+  "original": "소비",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L6",
+  "start": 0,
+  "end": 2,
+  "original": "서아",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L9",
+  "start": 10,
+  "end": 13,
+  "original": "장미래",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L10",
+  "start": 0,
+  "end": 2,
+  "original": "뢰아",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L10",
+  "start": 55,
+  "end": 57,
+  "original": "소비",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L11",
+  "start": 0,
+  "end": 2,
+  "original": "우석",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L11",
+  "start": 4,
+  "end": 6,
+  "original": "서아",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L14",
+  "start": 29,
+  "end": 31,
+  "original": "미래",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L14",
+  "start": 40,
+  "end": 42,
+  "original": "소비",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L15",
+  "start": 0,
+  "end": 3,
+  "original": "신뢰아",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L15",
+  "start": 36,
+  "end": 39,
+  "original": "김소비",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L16",
+  "start": 0,
+  "end": 3,
+  "original": "옥서아",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L19",
+  "start": 19,
+  "end": 22,
+  "original": "감우석",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L20",
+  "start": 0,
+  "end": 2,
+  "original": "미래",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L21",
+  "start": 0,
+  "end": 2,
+  "original": "뢰아",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "경제수업_관찰메모.txt",
+  "sheet": null,
+  "cell": "L22",
+  "start": 7,
+  "end": 24,
+  "original": "roeah@example.net",
+  "kind": "email",
+  "person": "P03"
+ }
+]

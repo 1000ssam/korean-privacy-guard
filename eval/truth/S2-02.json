@@ -1,0 +1,572 @@
+[
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "A2",
+  "start": 0,
+  "end": 5,
+  "original": "10801",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "공서현",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "C2",
+  "start": 0,
+  "end": 13,
+  "original": "010-1375-2204",
+  "kind": "phone",
+  "person": "P01"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "D2",
+  "start": 0,
+  "end": 3,
+  "original": "공인호",
+  "kind": "person_name",
+  "person": "G01"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "E2",
+  "start": 0,
+  "end": 13,
+  "original": "010-0418-6632",
+  "kind": "phone",
+  "person": "G01"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "A3",
+  "start": 0,
+  "end": 5,
+  "original": "10804",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "김경주",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "C3",
+  "start": 0,
+  "end": 13,
+  "original": "010-1529-8817",
+  "kind": "phone",
+  "person": "P02"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "D3",
+  "start": 0,
+  "end": 3,
+  "original": "윤미란",
+  "kind": "person_name",
+  "person": "G02"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "E3",
+  "start": 0,
+  "end": 13,
+  "original": "010-0275-1949",
+  "kind": "phone",
+  "person": "G02"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "A4",
+  "start": 0,
+  "end": 5,
+  "original": "10809",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "민정의",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "C4",
+  "start": 0,
+  "end": 13,
+  "original": "010-1643-0058",
+  "kind": "phone",
+  "person": "P03"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "D4",
+  "start": 0,
+  "end": 3,
+  "original": "민병철",
+  "kind": "person_name",
+  "person": "G03"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "E4",
+  "start": 0,
+  "end": 13,
+  "original": "010-0983-7120",
+  "kind": "phone",
+  "person": "G03"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "A5",
+  "start": 0,
+  "end": 5,
+  "original": "10812",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "박하준",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "C5",
+  "start": 0,
+  "end": 13,
+  "original": "010-1711-4406",
+  "kind": "phone",
+  "person": "P04"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "D5",
+  "start": 0,
+  "end": 3,
+  "original": "서혜진",
+  "kind": "person_name",
+  "person": "G04"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "E5",
+  "start": 0,
+  "end": 13,
+  "original": "010-0336-5581",
+  "kind": "phone",
+  "person": "G04"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "A6",
+  "start": 0,
+  "end": 5,
+  "original": "10817",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "오민지",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "C6",
+  "start": 0,
+  "end": 13,
+  "original": "010-1862-3395",
+  "kind": "phone",
+  "person": "P05"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "D6",
+  "start": 0,
+  "end": 3,
+  "original": "오창석",
+  "kind": "person_name",
+  "person": "G05"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "E6",
+  "start": 0,
+  "end": 13,
+  "original": "010-0547-2016",
+  "kind": "phone",
+  "person": "G05"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "A7",
+  "start": 0,
+  "end": 5,
+  "original": "10823",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "탁현우",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "C7",
+  "start": 0,
+  "end": 13,
+  "original": "010-1094-7762",
+  "kind": "phone",
+  "person": "P06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "D7",
+  "start": 0,
+  "end": 3,
+  "original": "이순영",
+  "kind": "person_name",
+  "person": "G06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "E7",
+  "start": 0,
+  "end": 13,
+  "original": "010-0761-8843",
+  "kind": "phone",
+  "person": "G06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "A8",
+  "start": 0,
+  "end": 5,
+  "original": "10826",
+  "kind": "student_id",
+  "person": "P07"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "홍가람",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "C8",
+  "start": 0,
+  "end": 13,
+  "original": "010-1238-5170",
+  "kind": "phone",
+  "person": "P07"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "D8",
+  "start": 0,
+  "end": 3,
+  "original": "홍태식",
+  "kind": "person_name",
+  "person": "G07"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "학생명단",
+  "cell": "E8",
+  "start": 0,
+  "end": 13,
+  "original": "010-0629-3307",
+  "kind": "phone",
+  "person": "G07"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A2",
+  "start": 0,
+  "end": 5,
+  "original": "10801",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A3",
+  "start": 0,
+  "end": 5,
+  "original": "10804",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A4",
+  "start": 0,
+  "end": 5,
+  "original": "10809",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "C4",
+  "start": 31,
+  "end": 33,
+  "original": "민지",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A5",
+  "start": 0,
+  "end": 5,
+  "original": "10812",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A6",
+  "start": 0,
+  "end": 5,
+  "original": "10817",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A7",
+  "start": 0,
+  "end": 5,
+  "original": "10823",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "C7",
+  "start": 0,
+  "end": 2,
+  "original": "하준",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "C7",
+  "start": 45,
+  "end": 48,
+  "original": "탁현우",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A8",
+  "start": 0,
+  "end": 5,
+  "original": "10826",
+  "kind": "student_id",
+  "person": "P07"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A9",
+  "start": 0,
+  "end": 5,
+  "original": "10801",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "C9",
+  "start": 0,
+  "end": 2,
+  "original": "경주",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A10",
+  "start": 0,
+  "end": 5,
+  "original": "10809",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A11",
+  "start": 0,
+  "end": 5,
+  "original": "10817",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "C11",
+  "start": 9,
+  "end": 11,
+  "original": "정의",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A12",
+  "start": 0,
+  "end": 5,
+  "original": "10812",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A13",
+  "start": 0,
+  "end": 5,
+  "original": "10823",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "C13",
+  "start": 37,
+  "end": 39,
+  "original": "가람",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A14",
+  "start": 0,
+  "end": 5,
+  "original": "10826",
+  "kind": "student_id",
+  "person": "P07"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "C14",
+  "start": 8,
+  "end": 10,
+  "original": "현우",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "A15",
+  "start": 0,
+  "end": 5,
+  "original": "10804",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "통합사회 1-8 기록부.xlsx",
+  "sheet": "수업 누가기록",
+  "cell": "C15",
+  "start": 4,
+  "end": 7,
+  "original": "윤미란",
+  "kind": "person_name",
+  "person": "G02"
+ }
+]

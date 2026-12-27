@@ -1,0 +1,122 @@
+[
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "A1",
+  "start": 17,
+  "end": 20,
+  "original": "배진석",
+  "kind": "person_name",
+  "person": "T01"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "강성실",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "C2",
+  "start": 0,
+  "end": 3,
+  "original": "구은찬",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "D2",
+  "start": 0,
+  "end": 3,
+  "original": "김하루",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "E2",
+  "start": 0,
+  "end": 3,
+  "original": "노태경",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "F2",
+  "start": 0,
+  "end": 3,
+  "original": "방예담",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "G2",
+  "start": 0,
+  "end": 3,
+  "original": "현지우",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "G4",
+  "start": 0,
+  "end": 2,
+  "original": "태경",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "B5",
+  "start": 0,
+  "end": 2,
+  "original": "지우",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "C6",
+  "start": 0,
+  "end": 2,
+  "original": "성실",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "D6",
+  "start": 9,
+  "end": 11,
+  "original": "예담",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "체육 수행_가로표.xlsx",
+  "sheet": "2-7",
+  "cell": "E7",
+  "start": 0,
+  "end": 2,
+  "original": "은찬",
+  "kind": "person_name",
+  "person": "P02"
+ }
+]

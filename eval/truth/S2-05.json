@@ -1,0 +1,162 @@
+[
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "학급명렬",
+  "cell": "B2",
+  "start": 0,
+  "end": 5,
+  "original": "김알렉세이",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "학급명렬",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "남세종",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "학급명렬",
+  "cell": "B4",
+  "start": 0,
+  "end": 9,
+  "original": "바트바야르 테무진",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "학급명렬",
+  "cell": "B5",
+  "start": 0,
+  "end": 5,
+  "original": "사토 유나",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "학급명렬",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "왕리나",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "학급명렬",
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "이로운",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "학급명렬",
+  "cell": "B8",
+  "start": 0,
+  "end": 8,
+  "original": "응우옌 티 마이",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "학급명렬",
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "천서진",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "활동기록",
+  "cell": "C5",
+  "start": 52,
+  "end": 54,
+  "original": "서진",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "활동기록",
+  "cell": "C6",
+  "start": 50,
+  "end": 52,
+  "original": "로운",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "활동기록",
+  "cell": "C10",
+  "start": 41,
+  "end": 44,
+  "original": "테무진",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "활동기록",
+  "cell": "C10",
+  "start": 46,
+  "end": 48,
+  "original": "마이",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "활동기록",
+  "cell": "C12",
+  "start": 42,
+  "end": 44,
+  "original": "리나",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "활동기록",
+  "cell": "C12",
+  "start": 46,
+  "end": 48,
+  "original": "마이",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "활동기록",
+  "cell": "C14",
+  "start": 0,
+  "end": 4,
+  "original": "알렉세이",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "세계사 2-1 활동기록.xlsx",
+  "sheet": "활동기록",
+  "cell": "C16",
+  "start": 0,
+  "end": 2,
+  "original": "세종",
+  "kind": "person_name",
+  "person": "P02"
+ }
+]

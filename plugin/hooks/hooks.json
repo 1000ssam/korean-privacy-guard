@@ -1,0 +1,100 @@
+{
+  "description": "개인 식별 열이 든 표를 에이전트가 직접 읽지 못하게 막습니다.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|NotebookEdit|Grep|Bash|PowerShell|Monitor|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "tool",
+              "run",
+              "--no-config",
+              "--quiet",
+              "--managed-python",
+              "--python",
+              "3.12",
+              "python",
+              "${CLAUDE_PLUGIN_ROOT}/adapters/claude_hook.py"
+            ],
+            "timeout": 60,
+            "onFailure": "block",
+            "statusMessage": "개인정보가 든 표인지 확인하는 중"
+          }
+        ]
+      }
+    ],
+    "PreSkillShellCommand": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "tool",
+              "run",
+              "--no-config",
+              "--quiet",
+              "--managed-python",
+              "--python",
+              "3.12",
+              "python",
+              "${CLAUDE_PLUGIN_ROOT}/adapters/claude_hook.py"
+            ],
+            "timeout": 60,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "tool",
+              "run",
+              "--no-config",
+              "--quiet",
+              "--managed-python",
+              "--python",
+              "3.12",
+              "python",
+              "${CLAUDE_PLUGIN_ROOT}/adapters/claude_hook.py"
+            ],
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv",
+            "args": [
+              "tool",
+              "run",
+              "--no-config",
+              "--quiet",
+              "--managed-python",
+              "--python",
+              "3.12",
+              "python",
+              "${CLAUDE_PLUGIN_ROOT}/adapters/claude_hook.py"
+            ],
+            "timeout": 60,
+            "statusMessage": "가져온 표를 확인하는 중"
+          }
+        ]
+      }
+    ]
+  }
+}

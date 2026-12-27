@@ -1,0 +1,432 @@
+[
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A2",
+  "start": 0,
+  "end": 5,
+  "original": "20101",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "강하늘",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A3",
+  "start": 0,
+  "end": 5,
+  "original": "20102",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "고은별",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A4",
+  "start": 0,
+  "end": 5,
+  "original": "20104",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "김민재",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A5",
+  "start": 0,
+  "end": 5,
+  "original": "20107",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "문태양",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D5",
+  "start": 0,
+  "end": 2,
+  "original": "민재",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A6",
+  "start": 0,
+  "end": 5,
+  "original": "20109",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "박지민",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D6",
+  "start": 43,
+  "end": 45,
+  "original": "서아",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A7",
+  "start": 0,
+  "end": 5,
+  "original": "20112",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B7",
+  "start": 0,
+  "end": 3,
+  "original": "신우주",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A8",
+  "start": 0,
+  "end": 5,
+  "original": "20115",
+  "kind": "student_id",
+  "person": "P07"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "윤서아",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A9",
+  "start": 0,
+  "end": 5,
+  "original": "20118",
+  "kind": "student_id",
+  "person": "P08"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "장민재",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D9",
+  "start": 0,
+  "end": 2,
+  "original": "서아",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D9",
+  "start": 53,
+  "end": 55,
+  "original": "서아",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D9",
+  "start": 57,
+  "end": 59,
+  "original": "민재",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A10",
+  "start": 0,
+  "end": 5,
+  "original": "20121",
+  "kind": "student_id",
+  "person": "P09"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B10",
+  "start": 0,
+  "end": 3,
+  "original": "차은하",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A11",
+  "start": 0,
+  "end": 5,
+  "original": "20101",
+  "kind": "student_id",
+  "person": "P01"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B11",
+  "start": 0,
+  "end": 3,
+  "original": "강하늘",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D11",
+  "start": 0,
+  "end": 2,
+  "original": "은하",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A12",
+  "start": 0,
+  "end": 5,
+  "original": "20102",
+  "kind": "student_id",
+  "person": "P02"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B12",
+  "start": 0,
+  "end": 3,
+  "original": "고은별",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D12",
+  "start": 25,
+  "end": 27,
+  "original": "하늘",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D12",
+  "start": 30,
+  "end": 32,
+  "original": "우주",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A13",
+  "start": 0,
+  "end": 5,
+  "original": "20104",
+  "kind": "student_id",
+  "person": "P03"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B13",
+  "start": 0,
+  "end": 3,
+  "original": "김민재",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A14",
+  "start": 0,
+  "end": 5,
+  "original": "20107",
+  "kind": "student_id",
+  "person": "P04"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B14",
+  "start": 0,
+  "end": 3,
+  "original": "문태양",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A15",
+  "start": 0,
+  "end": 5,
+  "original": "20109",
+  "kind": "student_id",
+  "person": "P05"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B15",
+  "start": 0,
+  "end": 3,
+  "original": "박지민",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A16",
+  "start": 0,
+  "end": 5,
+  "original": "20112",
+  "kind": "student_id",
+  "person": "P06"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B16",
+  "start": 0,
+  "end": 3,
+  "original": "신우주",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A17",
+  "start": 0,
+  "end": 5,
+  "original": "20118",
+  "kind": "student_id",
+  "person": "P08"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B17",
+  "start": 0,
+  "end": 3,
+  "original": "장민재",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "D17",
+  "start": 33,
+  "end": 36,
+  "original": "김민재",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "A18",
+  "start": 0,
+  "end": 5,
+  "original": "20121",
+  "kind": "student_id",
+  "person": "P09"
+ },
+ {
+  "file": "과학2_관찰누가기록.csv",
+  "sheet": null,
+  "cell": "B18",
+  "start": 0,
+  "end": 3,
+  "original": "차은하",
+  "kind": "person_name",
+  "person": "P09"
+ }
+]

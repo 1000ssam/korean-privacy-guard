@@ -1,0 +1,562 @@
+[
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "고준서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "D2",
+  "start": 0,
+  "end": 3,
+  "original": "박시원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "F2",
+  "start": 0,
+  "end": 3,
+  "original": "우지호",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "B3",
+  "start": 0,
+  "end": 3,
+  "original": "금동현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "D3",
+  "start": 0,
+  "end": 3,
+  "original": "변재희",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "F3",
+  "start": 0,
+  "end": 3,
+  "original": "이가을",
+  "kind": "person_name",
+  "person": "P12"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "B4",
+  "start": 0,
+  "end": 3,
+  "original": "김하진",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "D4",
+  "start": 0,
+  "end": 3,
+  "original": "성유찬",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "F4",
+  "start": 0,
+  "end": 3,
+  "original": "이상민",
+  "kind": "person_name",
+  "person": "P13"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "나예원",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "D5",
+  "start": 0,
+  "end": 3,
+  "original": "송다솜",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "F5",
+  "start": 0,
+  "end": 3,
+  "original": "전소율",
+  "kind": "person_name",
+  "person": "P14"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "맹주호",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "D6",
+  "start": 0,
+  "end": 3,
+  "original": "양승아",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "명단",
+  "cell": "F6",
+  "start": 0,
+  "end": 3,
+  "original": "최정음",
+  "kind": "person_name",
+  "person": "P15"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B2",
+  "start": 0,
+  "end": 2,
+  "original": "준서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B3",
+  "start": 0,
+  "end": 2,
+  "original": "예원",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B3",
+  "start": 3,
+  "end": 5,
+  "original": "다솜",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B4",
+  "start": 0,
+  "end": 2,
+  "original": "상민",
+  "kind": "person_name",
+  "person": "P13"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B5",
+  "start": 0,
+  "end": 2,
+  "original": "동현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B6",
+  "start": 0,
+  "end": 2,
+  "original": "시원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B6",
+  "start": 16,
+  "end": 18,
+  "original": "재희",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B7",
+  "start": 0,
+  "end": 2,
+  "original": "지호",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B7",
+  "start": 14,
+  "end": 16,
+  "original": "승아",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B8",
+  "start": 5,
+  "end": 7,
+  "original": "하진",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B9",
+  "start": 0,
+  "end": 2,
+  "original": "유찬",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B10",
+  "start": 0,
+  "end": 2,
+  "original": "가을",
+  "kind": "person_name",
+  "person": "P12"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B11",
+  "start": 0,
+  "end": 2,
+  "original": "주호",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B12",
+  "start": 0,
+  "end": 2,
+  "original": "소율",
+  "kind": "person_name",
+  "person": "P14"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B12",
+  "start": 28,
+  "end": 30,
+  "original": "소율",
+  "kind": "person_name",
+  "person": "P14"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B13",
+  "start": 0,
+  "end": 2,
+  "original": "정음",
+  "kind": "person_name",
+  "person": "P15"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B14",
+  "start": 5,
+  "end": 7,
+  "original": "다솜",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B15",
+  "start": 0,
+  "end": 2,
+  "original": "준서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B15",
+  "start": 4,
+  "end": 6,
+  "original": "동현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B16",
+  "start": 0,
+  "end": 2,
+  "original": "승아",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B17",
+  "start": 7,
+  "end": 9,
+  "original": "예원",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B18",
+  "start": 0,
+  "end": 2,
+  "original": "재희",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B19",
+  "start": 0,
+  "end": 3,
+  "original": "이상민",
+  "kind": "person_name",
+  "person": "P13"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B20",
+  "start": 0,
+  "end": 3,
+  "original": "이가을",
+  "kind": "person_name",
+  "person": "P12"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B20",
+  "start": 5,
+  "end": 8,
+  "original": "전소율",
+  "kind": "person_name",
+  "person": "P14"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B20",
+  "start": 10,
+  "end": 13,
+  "original": "최정음",
+  "kind": "person_name",
+  "person": "P15"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B21",
+  "start": 0,
+  "end": 3,
+  "original": "박시원",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B22",
+  "start": 0,
+  "end": 2,
+  "original": "지호",
+  "kind": "person_name",
+  "person": "P11"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B23",
+  "start": 0,
+  "end": 2,
+  "original": "유찬",
+  "kind": "person_name",
+  "person": "P08"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B23",
+  "start": 3,
+  "end": 5,
+  "original": "하진",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B24",
+  "start": 0,
+  "end": 3,
+  "original": "맹주호",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B25",
+  "start": 0,
+  "end": 3,
+  "original": "금동현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B26",
+  "start": 7,
+  "end": 9,
+  "original": "정음",
+  "kind": "person_name",
+  "person": "P15"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B27",
+  "start": 0,
+  "end": 2,
+  "original": "승아",
+  "kind": "person_name",
+  "person": "P10"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B27",
+  "start": 3,
+  "end": 5,
+  "original": "준서",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B27",
+  "start": 6,
+  "end": 8,
+  "original": "재희",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B28",
+  "start": 0,
+  "end": 2,
+  "original": "다솜",
+  "kind": "person_name",
+  "person": "P09"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B28",
+  "start": 15,
+  "end": 17,
+  "original": "상민",
+  "kind": "person_name",
+  "person": "P13"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B29",
+  "start": 20,
+  "end": 22,
+  "original": "소율",
+  "kind": "person_name",
+  "person": "P14"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B30",
+  "start": 0,
+  "end": 2,
+  "original": "가을",
+  "kind": "person_name",
+  "person": "P12"
+ },
+ {
+  "file": "정보_파이썬수업_메모.xlsx",
+  "sheet": "메모",
+  "cell": "B31",
+  "start": 0,
+  "end": 2,
+  "original": "예원",
+  "kind": "person_name",
+  "person": "P04"
+ }
+]

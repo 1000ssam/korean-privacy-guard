@@ -1,0 +1,213 @@
+[
+ {
+  "name": "schema",
+  "title": "표 짜임 보기",
+  "description": "이름·연락처 등 개인정보가 든 엑셀(xlsx·xls)·한셀(cell)·CSV의 시트, 열 이름, 자료형만 봅니다. 칸 값은 돌려주지 않습니다. 개인정보가 든 표를 다룰 때 가장 먼저 부르세요.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "표 파일의 전체 경로 (xlsx, xlsm, xls, cell, csv, tsv)"
+    }
+   },
+   "required": [
+    "path"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "view",
+  "title": "식별 열을 뺀 내용 보기",
+  "description": "성명·연락처·사번·학번 같은 식별 열을 뺀 나머지 열과 줄 번호를 봅니다. link_path/link_sheet에 기준 명단을 적으면 기록 표의 각 줄이 명단의 몇 번째 줄 사람인지 줄 번호로 알려 줍니다. 줄글 열은 남기되, 개인정보 열에 있는 이름·번호와 같은 값은 [본인], [타인]으로 바꿉니다.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "표 파일의 전체 경로 (xlsx, xlsm, xls, cell, csv, tsv)"
+    },
+    "sheet": {
+     "type": "integer",
+     "description": "schema가 알려 준 시트 번호. 자료가 든 시트가 하나면 생략"
+    },
+    "start_row": {
+     "type": "integer",
+     "description": "이어서 볼 줄 번호"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "볼 열 글자만 고르기. 예: [\"C\",\"E\"]"
+    },
+    "link_path": {
+     "type": "string",
+     "description": "기준 표(명단) 파일 경로. 같은 파일이면 생략하고 link_sheet만"
+    },
+    "link_sheet": {
+     "type": "integer",
+     "description": "기준 표의 시트 번호"
+    },
+    "fill_down": {
+     "type": "boolean",
+     "description": "식별 칸이 빈 줄을 바로 위 사람의 기록으로 봄. 사용자가 확인한 경우에만 true"
+    },
+    "person_column": {
+     "type": "string",
+     "description": "이름 열이 둘 이상일 때(예: 신청인과 담당자, 평가자와 평가 대상) 기준으로 삼을 사람의 열 글자. 짐작하지 말고 사용자에게 물어보고 적으세요"
+    },
+    "link_person_column": {
+     "type": "string",
+     "description": "기준 표에서 사람으로 볼 열 글자. 기준 표에 이름 열이 둘 이상일 때만"
+    },
+    "ignore_number": {
+     "type": "boolean",
+     "description": "번호 열이 출석번호가 아니라 줄 순서라고 사용자가 확인한 경우에만 true"
+    }
+   },
+   "required": [
+    "path"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": true,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "run",
+  "title": "원본에 코드 돌리기",
+  "description": "파이썬 코드를 원본의 사본에 돌립니다. 코드에서 INPUTS[0], INPUTS[1]…이 paths의 파일이고, 결과는 현재 폴더에 상대 경로로 저장합니다(pandas, openpyxl 사용 가능). 끝나면 파일은 원본 옆의 '원본이름_결과' 폴더로 옮겨지며, 정확한 위치는 결과의 \"결과 폴더\"에 나옵니다. CSV는 schema의 \"run에서 읽는 법\"을 그대로 쓰세요(한국 엑셀의 CSV는 CP949가 많습니다). xls·cell은 xlsx로 바꾼 사본이 INPUTS로 넘어가므로 pd.read_excel(INPUTS[0])로 읽습니다. 화면 출력과 오류 원문은 돌려주지 않고 성공 여부, 오류 종류, 코드 줄 번호만 알려 줍니다. 결과 파일 이름에 사람 이름을 넣지 마세요. pandas는 첫 줄을 열 이름으로 여깁니다. 열 이름이 없는 표는 header=None으로 읽고, 제목 줄이 있으면 schema의 \"열 이름 줄\"에 맞춰 header를 정하세요(열 이름 줄이 3이면 header=2). 그러지 않으면 사람이 조용히 빠집니다.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "paths": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "표 파일 경로들"
+    },
+    "timeout": {
+     "type": "integer",
+     "description": "초. 기본 180, 최대 900"
+    }
+   },
+   "required": [
+    "code",
+    "paths"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "write",
+  "title": "줄 번호별 글 넣기",
+  "description": "줄 번호별 글이나 값을 원본의 새 사본에 넣습니다. 원본은 고치지 않습니다. 사용자가 원본에 저장하라고 했으면 사본을 만든 뒤 save_original을 부르세요. 한셀(cell)은 cell 사본, xls는 새 xlsx 사본이 되며 빠지는 것은 결과의 알림에 나옵니다. version에는 view가 준 판본을 적습니다. 여러 번에 나눠 쓰려면 두 번째부터 append_to에 첫 번째 사본 경로를 적으세요.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "표 파일의 전체 경로 (xlsx, xlsm, xls, cell, csv, tsv)"
+    },
+    "sheet": {
+     "type": "integer",
+     "description": "schema가 알려 준 시트 번호. 자료가 든 시트가 하나면 생략"
+    },
+    "version": {
+     "type": "string",
+     "description": "view 또는 schema가 준 판본"
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "row": {
+        "type": "integer"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "row",
+       "text"
+      ]
+     }
+    },
+    "column": {
+     "type": "string",
+     "description": "글을 넣을 기존 열 글자. 예: F"
+    },
+    "new_column": {
+     "type": "string",
+     "description": "새 열을 만들 때 열 이름. 예: 의견"
+    },
+    "append_to": {
+     "type": "string"
+    },
+    "overwrite": {
+     "type": "boolean",
+     "description": "이미 글이 있는 칸을 바꿀 때만 true"
+    }
+   },
+   "required": [
+    "path",
+    "version",
+    "items"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
+ },
+ {
+  "name": "save_original",
+  "title": "원본에 저장",
+  "description": "write나 run이 만든 결과로 원본 파일을 바꿉니다. 바꾸기 전 원본은 같은 폴더에 백업으로 남깁니다. 기본은 새 사본이므로, 사용자가 \"원본에 저장해\", \"원본을 고쳐 줘\"처럼 분명히 말했을 때만 부르세요. 원본의 시트·수식·서식·차트 등이 결과에서 빠졌거나 그 사이 원본이 바뀌었으면 저장하지 않고 까닭을 알려 줍니다. run으로 고칠 때는 다른 시트와 서식이 남도록 openpyxl의 load_workbook(INPUTS[0])으로 열어 바꿀 칸만 고치세요. 옛 엑셀(xls)에는 저장할 수 없고, 한셀(cell)은 write의 결과만 저장할 수 있습니다.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "바꿀 원본의 전체 경로"
+    },
+    "version": {
+     "type": "string",
+     "description": "결과를 만들 때 쓴 원본의 판본(schema나 view가 준 값)"
+    },
+    "result": {
+     "type": "string",
+     "description": "write가 준 사본 경로, 또는 run의 결과 폴더에 있는 파일의 전체 경로. 되돌릴 때는 백업 경로"
+    }
+   },
+   "required": [
+    "path",
+    "version",
+    "result"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "openWorldHint": false
+  }
+ }
+]

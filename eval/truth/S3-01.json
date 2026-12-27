@@ -1,0 +1,272 @@
+[
+ {
+  "file": "3학년2반 명렬표.xlsx",
+  "sheet": "명렬표",
+  "cell": "B2",
+  "start": 0,
+  "end": 3,
+  "original": "오수경",
+  "kind": "person_name",
+  "person": "T01"
+ },
+ {
+  "file": "3학년2반 명렬표.xlsx",
+  "sheet": "명렬표",
+  "cell": "B5",
+  "start": 0,
+  "end": 3,
+  "original": "김다온",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "3학년2반 명렬표.xlsx",
+  "sheet": "명렬표",
+  "cell": "B6",
+  "start": 0,
+  "end": 3,
+  "original": "마승현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "3학년2반 명렬표.xlsx",
+  "sheet": "명렬표",
+  "cell": "B7",
+  "start": 0,
+  "end": 2,
+  "original": "서정",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "3학년2반 명렬표.xlsx",
+  "sheet": "명렬표",
+  "cell": "B8",
+  "start": 0,
+  "end": 3,
+  "original": "여지훈",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "3학년2반 명렬표.xlsx",
+  "sheet": "명렬표",
+  "cell": "B9",
+  "start": 0,
+  "end": 3,
+  "original": "이서정",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "3학년2반 명렬표.xlsx",
+  "sheet": "명렬표",
+  "cell": "B10",
+  "start": 0,
+  "end": 3,
+  "original": "진하윤",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "3학년2반 명렬표.xlsx",
+  "sheet": "명렬표",
+  "cell": "B11",
+  "start": 0,
+  "end": 2,
+  "original": "한강",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C2",
+  "start": 0,
+  "end": 2,
+  "original": "한강",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C3",
+  "start": 0,
+  "end": 2,
+  "original": "지훈",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C4",
+  "start": 0,
+  "end": 2,
+  "original": "서정",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C5",
+  "start": 0,
+  "end": 3,
+  "original": "이서정",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C5",
+  "start": 5,
+  "end": 7,
+  "original": "서정",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C6",
+  "start": 15,
+  "end": 17,
+  "original": "승현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C7",
+  "start": 0,
+  "end": 2,
+  "original": "다온",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C8",
+  "start": 26,
+  "end": 28,
+  "original": "하윤",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C8",
+  "start": 30,
+  "end": 31,
+  "original": "강",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C9",
+  "start": 0,
+  "end": 3,
+  "original": "여지훈",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C10",
+  "start": 20,
+  "end": 23,
+  "original": "진하윤",
+  "kind": "person_name",
+  "person": "P06"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C11",
+  "start": 0,
+  "end": 2,
+  "original": "서정",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C11",
+  "start": 18,
+  "end": 20,
+  "original": "승현",
+  "kind": "person_name",
+  "person": "P02"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C12",
+  "start": 16,
+  "end": 18,
+  "original": "다온",
+  "kind": "person_name",
+  "person": "P01"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C13",
+  "start": 0,
+  "end": 2,
+  "original": "서정",
+  "kind": "person_name",
+  "person": "P03"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C14",
+  "start": 0,
+  "end": 2,
+  "original": "한강",
+  "kind": "person_name",
+  "person": "P07"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C15",
+  "start": 8,
+  "end": 10,
+  "original": "지훈",
+  "kind": "person_name",
+  "person": "P04"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C15",
+  "start": 12,
+  "end": 14,
+  "original": "서정",
+  "kind": "person_name",
+  "person": "P05"
+ },
+ {
+  "file": "화법과작문_문학 관찰기록.csv",
+  "sheet": null,
+  "cell": "C15",
+  "start": 16,
+  "end": 18,
+  "original": "하윤",
+  "kind": "person_name",
+  "person": "P06"
+ }
+]

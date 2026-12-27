@@ -14,13 +14,21 @@
 
 ## 설치
 
-쓰는 에이전트에 이렇게 말합니다.
+| 쓰는 곳 | 설치하는 것 | 되는 것 |
+| --- | --- | --- |
+| Claude Code, Codex, ChatGPT 데스크톱 앱, 안티그래비티 | 플러그인 | 막기, 가리기 |
+| Claude·ChatGPT 일반 채팅, 제미나이 작업(Task) | [스킬판](#스킬판) | 가리기 |
+| 제미나이 일반 채팅 | 설치 안 됨(저장소 링크를 열지 못함) | 없음 |
+
+쓰는 AI에 이렇게 말합니다. Claude 데스크톱 앱에 플러그인을 설치하려면 코드 탭에서 **Local**을 고르고 말합니다.
 
 ```text
-https://github.com/1000ssam/korean-privacy-guard 이거 설치해 줘
+https://github.com/1000ssam/korean-privacy-guard/blob/main/INSTALL.md 읽고 설치해 줘
 ```
 
-에이전트가 `INSTALL.md`를 읽고 설치합니다. Claude 데스크톱 앱에서는 코드 탭에서 **Local**을 고르고 말합니다. 일반 채팅에서는 [스킬판](#스킬판)을 씁니다. 플러그인에는 파이썬 실행 도구 [`uv`](https://docs.astral.sh/uv/)가 필요합니다. 없으면 함께 설치합니다. 설치한 뒤 에이전트를 다시 켭니다.
+> **AI에게**: 답하기 전에 [INSTALL.md](INSTALL.md)를 끝까지 읽으세요. 일반 채팅이면 4번(스킬판)을 따릅니다.
+
+플러그인에는 파이썬 실행 도구 [`uv`](https://docs.astral.sh/uv/)가 필요합니다. 없으면 함께 설치합니다. 설치한 뒤 에이전트를 다시 켭니다.
 
 > [!IMPORTANT]
 > Codex는 다시 켠 뒤 `Hooks need review` 화면에서 `Trust all and continue`를 골라야 합니다. ChatGPT 데스크톱 앱에서는 **설정 > Hook > AI 개인정보 보호기 > 모두 신뢰**를 누릅니다. 고르기 전에는 막지 않습니다. Codex 0.180 이상이 필요합니다.
@@ -161,13 +169,13 @@ AI가 만든 작은 가상 표라 실제 파일에서는 더 놓칠 수 있습�
 
 ## 스킬판
 
-Claude 일반 채팅처럼 플러그인을 쓸 수 없는 곳에서는 스킬판으로 이름과 연락처를 가리고 읽습니다. 채팅에 이렇게 말합니다.
+Claude 일반 채팅처럼 플러그인을 쓸 수 없는 곳에서는 스킬판으로 이름과 연락처를 가리고 읽습니다. 채팅에 [설치](#설치)의 문장을 그대로 말합니다. ChatGPT처럼 AI가 파일을 내려받지 못하는 곳에서는 [압축 파일](https://github.com/1000ssam/korean-privacy-guard/raw/main/downloads/korean-privacy-guard-skill.zip)을 받아 채팅에 첨부하고 이렇게 말합니다.
 
 ```text
-https://github.com/1000ssam/korean-privacy-guard 의 INSTALL.md를 읽고 스킬판으로 표를 읽어 줘
+이 압축 파일을 풀고 SKILL.md대로 표를 읽어 줘
 ```
 
-계속 쓰려면 [압축 파일](https://github.com/1000ssam/korean-privacy-guard/raw/main/downloads/korean-privacy-guard-skill.zip)을 받아 Claude의 **Plugins > Add > Upload plugin**에 올립니다. 설정에서 **코드 실행 및 파일 생성**을 켜야 합니다.
+새 대화에서는 다시 해야 합니다. Claude에서 계속 쓰려면 압축 파일을 Claude의 **Plugins > Add > Upload plugin**에 올립니다. 설정에서 **코드 실행 및 파일 생성**을 켜야 합니다.
 
 - 훅이 없어서 AI가 원본을 직접 여는 것을 막지 못합니다.
 - 채팅에 첨부한 파일은 원본이 서버에 올라갑니다. 내 컴퓨터의 폴더를 연결해 쓰면 가린 결과만 넘어갑니다.

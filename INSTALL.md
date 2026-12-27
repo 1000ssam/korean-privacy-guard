@@ -12,7 +12,7 @@
 ## 0. 어디에 설치하는지 확인
 
 - **Claude Code, Codex, 안티그래비티가 우선입니다.** 플러그인(1~3번)을 설치합니다. 막기와 가리기가 모두 됩니다. ChatGPT 데스크톱 앱에서 내 컴퓨터로 작업할 때도 플러그인을 씁니다.
-- **일반 채팅이나 워크 모드에서 설치해 달라고 하면** [skill.zip](https://github.com/1000ssam/korean-privacy-guard/raw/main/downloads/korean-privacy-guard-skill.zip)을 가져와 4번대로 시도하세요. 가리기만 됩니다. 시도하기 전에 "설치할 수 없다"고 답하거나 사용자에게 PowerShell 명령을 넘기지 마세요. 시도해도 안 되면 이유를 알리고 위의 세 곳에서 쓰도록 안내합니다.
+- **일반 채팅이나 워크 모드에서도** 먼저 플러그인 설치를 시도합니다. **막히면**(설치할 수 없거나, 설치해도 이 대화에 적용되지 않으면) [skill.zip](https://github.com/1000ssam/korean-privacy-guard/raw/main/downloads/korean-privacy-guard-skill.zip)을 가져와 4번대로 시도하세요. 스킬판은 가리기만 됩니다. zip까지 시도하기 전에 "설치할 수 없다"고 답하거나 사용자에게 PowerShell 명령을 넘기지 마세요. zip도 안 되면 이유를 알리고 위의 세 곳에서 쓰도록 안내합니다.
 
 **"개인정보를 빼고 작업하겠다"는 약속은 설치가 아닙니다.** 프로그램을 실제로 돌려 가상 명단에서 이름이 빠지는 것을 확인하기 전에는 적용했다고 말하지 마세요.
 

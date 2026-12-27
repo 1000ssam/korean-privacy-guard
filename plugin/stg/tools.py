@@ -392,7 +392,7 @@ def view(path, sheet=None, start_row=None, columns=None, link_path=None, link_sh
     if more: res['다음'] = '아직 남았습니다. start_row=%d로 이어서 부르세요.' % more
     if sh.pending: notes.append('계산된 값이 없는 수식 칸이 있는 열: %s. 비어 보이면 엑셀에서 파일을 열어 저장한 뒤 다시 하세요.' % ', '.join(col_name(c) for c in sorted({c for _, c in sh.pending})))
     for k, v in _left_out(t): notes.append('자료에서 뺀 줄 - %s: %s번째 줄. 명단 자료가 섞였다면 사용자에게 확인하세요.' % (k, _ranges(v)))
-    if known.count: notes.append('이름이나 번호가 이 파일의 개인정보 열에 있는 값과 같은 칸 %d개는 그 부분을 [본인], [타인]으로 바꿔 보여 줍니다. 원본은 그대로입니다. 이 표시를 글에 옮겨 쓰지 마세요.' % known.count)
+    if known.count: notes.append('사람 이름이나 개인정보 열의 번호가 적힌 칸 %d개는 그 부분을 [본인], [타인]으로 바꿔 보여 줍니다. 원본은 그대로입니다. 이 표시를 글에 옮겨 쓰지 마세요.' % known.count)
     if notes: res['알림'] = notes
     return res
 

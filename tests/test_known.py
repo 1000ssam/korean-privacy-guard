@@ -24,3 +24,16 @@ def test_other_words_and_short_numbers_stay(box):
 def test_marks_copied_into_text_are_told(box):
     p = S.book(box / 'a.xlsx', {'명단': ROWS}); v = look(p); o, bad = call('write', {'path': str(p), 'version': v['판본'], 'new_column': '글', 'items': [{'row': 2, 'text': '[타인]과 처리함'}, {'row': 3, 'text': '처리함'}]})
     assert not bad and '가림 표시' in o['알림'] and '(2번째 줄)' in o['알림'] and load_workbook(p).active['D2'].value == ROWS[1][3]
+
+@pytest.mark.parametrize('text, want', [('덕수가 결석함', '[타인]가 결석함'), ('덕수 결석함', '[타인] 결석함'), ('덕수 할아버지 댁', '[타인] 할아버지 댁'), ('덕수씨와 통화', '[타인]씨와 통화'), ('지원이 필요함', None), ('예산 지원은 다음 달', None), ('지원 씨 방문', '[타인] 씨 방문'), ('지원이가 도움', '[타인]이가 도움'),
+                                        ('쩐 반 남 씨 통화', '[타인] 씨 통화'), ('쩐반남이 옴', '[타인]이 옴'), ('쩐 반 남쪽 창고', None), ('리나 님 문의', '[타인] 님 문의'), ('한결 나아짐', None), ('한결 님 문의', '[타인] 님 문의'), ('박태훈 팀장과 협의', '[타인] 팀장과 협의'), ('오현정 사회복지사가 방문', '[타인] 사회복지사가 방문'),
+                                        ('공무원이 확인', None), ('지원금이 들어옴', None), ('지하주차장 문의', None), ('우수 회원들', None), ('나라가 정함', None), ('덕수궁 견학', None), ('예약 변경은 어머니께 확인', None), ('봉사자님과 준비', None), ('우수한 팀장', None)])
+def test_words_after_the_name_decide(box, text, want):
+    rows = [['번호', '성명', '메모'], [1, '윤가람', text]] + [[i + 2, n, '없음'] for i, n in enumerate(['김덕수', '김지원', '쩐 반 남', '리나', '한결', '김나라'])]
+    assert col(look(S.book(box / 'a.xlsx', {'표': rows})), '메모')[0] == (want or text)
+
+def test_own_given_name(box):
+    rows = [['번호', '성명', '메모'], [1, '김덕수', '덕수가 직접 옴. 가람이는 안 옴'], [2, '윤가람', '없음']]; assert col(look(S.book(box / 'a.xlsx', {'표': rows})), '메모')[0] == '[본인]가 직접 옴. [타인]이는 안 옴'
+
+def test_resident_column_is_a_person_column(box):
+    v = look(S.book(box / 'a.xlsx', {'표': [['호실', '거주자명', '메모']] + [[100 + i, n, m] for i, (n, m) in enumerate([('김덕수', '없음'), ('라지브 쿠마르', '덕수씨 문의'), ('박성진', '라지브 쿠마르 이사 예정')])]})); assert col(v, '메모')[1:] == ['[타인]씨 문의', '[타인] 이사 예정']

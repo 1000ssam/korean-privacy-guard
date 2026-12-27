@@ -40,3 +40,8 @@ def test_only_hidden_columns_can_be_asked(isle, box, columns): r, asked = ask(is
 def test_ai_cannot_pass_its_own_answer(isle, box):
     from stg.service import call
     r, bad = call('open_columns', {'path': isle, 'columns': ['섬이름'], 'elicit': 'x'}); assert bad and '열림' not in r
+def test_place_is_told(box, home):
+    from stg import ask as A
+    a = str(S.book(box / '섬.xlsx', {'섬목록': ISLE, '빈 시트': [['메모'], ['없음']]})); p, items, sheet = A.candidates(a, ['섬이름']); assert "요청하신 작업에 섬.xlsx '섬목록' 시트의 아래 열이 필요할 수 있습니다" in A.message(p, sheet) and '시트:' not in items[0][2]
+    other = [['부두이름', '길이', '관리자 연락처']] + [['가온부두%d' % i, i, '010-0000-13%02d' % i] for i in range(10, 15)]; b = str(S.book(box / '둘.xlsx', {'섬목록': ISLE, '부두': other})); p, items, sheet = A.candidates(b, ['섬이름', '부두이름']); assert not sheet and '시트: 섬목록' in items[0][2] and '시트: 부두' in items[1][2] and '둘.xlsx의 아래 열' in A.message(p, sheet)
+    c = box / '섬.csv'; c.write_text('\n'.join(','.join(map(str, r)) for r in ISLE), encoding='utf-8-sig'); p, items, sheet = A.candidates(str(c), ['섬이름']); assert '섬.csv의 아래 열' in A.message(p, sheet) and '시트' not in A.message(p, sheet) + items[0][2]

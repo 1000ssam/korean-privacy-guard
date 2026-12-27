@@ -12,7 +12,7 @@ LIMIT = 45                                                         # 초. hooks.
 SERVER = 'privacy_table'
 NAMES = {k: SERVER + '의 ' + k for k in ('schema', 'view', 'run', 'write', 'save_original')}
 # 문서의 이름 모양은 mcp__서버__도구. 플러그인으로 넣으면 앞에 무엇이 더 붙는지는 문서에 없어 앞부분은 열어 둔다.
-OWN = re.compile(r'mcp__(?:[\w-]+_)?' + SERVER + r'__(?:schema|view|run|write|save_original)')
+OWN = re.compile(r'mcp__(?:[\w-]+_)?' + SERVER + r'__(?:schema|view|run|write|save_original|open_columns)')
 SHELLS = (True, False) if os.name == 'nt' else (False,)            # Windows에서도 도구 이름은 Bash라서 PowerShell 문법으로도 본다
 UPDATE = re.compile(r'^\*\*\* Update File: (.+?)\s*$', re.M)
 HEREDOC = re.compile(r'''(?:^|(?<=[\n;&|]))[ \t]*apply_patch[ \t]+<<-?[ \t]*(["']?)(\w+)\1[^\n]*\n(.*?)\n[ \t]*\2[ \t]*(?=\n|$)''', re.S)
@@ -55,7 +55,7 @@ def decide(d):
     tool, inp, cwd = d['tool_name'], d.get('tool_input'), d.get('cwd') or os.getcwd()
     if OWN.fullmatch(tool):
         from stg import allow
-        allow.grant(allow.columns_of(d.get('session_id') or ''), inp if isinstance(inp, dict) else {}, cwd); return g.Decision()
+        a = inp if isinstance(inp, dict) else {}; who = d.get('session_id') or ''; allow.seen(who, a, cwd); tool.endswith('__open_columns') and allow.asking(who, a, cwd); allow.grant(allow.columns_of(who), a, cwd); return g.Decision()
     if tool in ('Bash', 'apply_patch'):
         c = inp['command']
         if not isinstance(c, str): raise TypeError
@@ -72,7 +72,7 @@ def allowed(d):
         if d.get('agent_id') or not who: return
         ok, notes = allow.decide(d.get('prompt') or '', d.get('cwd') or os.getcwd())
         if ok: allow.remember(who, ok)
-        p, cols, said = allow.decide_columns(d.get('prompt') or '', d.get('cwd') or os.getcwd())
+        p, cols, said = allow.decide_columns(d.get('prompt') or '', d.get('cwd') or os.getcwd(), who)
         if cols: allow.remember_columns(who, p, cols)
         if said and _once.acquire(blocking=False):
             sys.stdout.buffer.write(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': allow.COLUMN_NOTE % ' / '.join(said)}}, ensure_ascii=True).encode('ascii')); sys.stdout.flush(); return

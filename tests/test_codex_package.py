@@ -59,7 +59,7 @@ def test_registered_mcp_server(root, box, tmp_path):
             {'jsonrpc': '2.0', 'id': 3, 'method': 'tools/call', 'params': {'name': 'view', 'arguments': {'path': str(box / '성적.csv')}}}]
     r = subprocess.run([c['command']] + [fill(a) for a in c['args']], input='\n'.join(json.dumps(x, ensure_ascii=False) for x in msgs).encode(), capture_output=True, timeout=120, env={**os.environ, **{k: fill(v) for k, v in c['env'].items()}}, cwd=root)
     a = [json.loads(x)['result'] for x in r.stdout.decode('utf-8').splitlines()]; import codex_hook
-    assert {t['name'] for t in a[1]['tools']} == {'schema', 'view', 'run', 'write', 'save_original'} and all(codex_hook.OWN.fullmatch('mcp__privacy_table__' + t['name']) for t in a[1]['tools'])
+    assert {t['name'] for t in a[1]['tools']} == {'schema', 'view', 'run', 'write', 'save_original', 'open_columns'} and all(codex_hook.OWN.fullmatch('mcp__privacy_table__' + t['name']) for t in a[1]['tools'])
     text = a[2]['content'][0]['text']; assert not a[2]['isError'] and '판본' in text and not any(n in text for n in S.NAMES + S.SID)
 
 def test_windows_command(root):

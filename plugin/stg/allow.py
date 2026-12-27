@@ -56,7 +56,7 @@ def remember(session, paths):
 def recall(session):
     g.ALLOWED.clear(); g.ALLOWED.update(g._load(_file(session)) if session else {})
 
-# ---------- 열 하나만 보기: '열 허용 섬현황.xlsx 섬이름' ----------
+# ---------- 열 하나만 보기: '섬이름 허용' ----------
 # 규칙이 '섬이름'을 사람 이름 열로 잘못 본 경우, AI가 후보를 알리고 사용자가 입력하면 그 열만 view에 나온다. 원본을 직접 여는 것은 그대로 막힌다.
 SAY_COLUMN = '열 허용 파일이름 열이름'
 _COL = re.compile(r'^\s*열\s*허용\s*[:：]?\s+(.+)$')
@@ -67,12 +67,43 @@ def asked_columns(prompt):
     if not f: return '', []
     return (f[1] or f[2] or f[3]).strip(' ,、').lstrip('@'), [x.strip(' "\'') for x in re.split(r'[,、]', m[1][f.end():]) if x.strip(' "\'')]
 
-def decide_columns(prompt, cwd):
+_YES = re.compile(r'허용(?:해|할게|함|합니다|한다|해\s*줘|해\s*주세요|해요|요)?\s*(?=[.,!~]|$)')
+def _short(prompt, recent):
+    """'섬이름 허용'처럼 열 이름만 적은 말: 이 대화에서 방금 연 파일의 가려진 열과 이름이 똑같을 때만 알아듣는다. (경로, [열 이름]) 또는 None"""
+    line = next((x for x in (prompt or '').splitlines() if x.strip()), '').strip(); front = re.match(r'열\s*허용\s*[:：]?\s+(?=\S)', line); m = front or _YES.search(line)
+    if not m or len(line) > 60 or re.search(r'하지|말고|마세|않|안\s*돼|금지|취소', line): return None
+    said = line[m.end():] if front else line[:m.start()]
+    from . import words as W
+    from .reader import read
+    from .tables import find_table
+    want = [W.N(re.sub(r'\s*열?(?:은|는|을|를|도|만)?\s*$', '', x)) for x in re.split(r'[,、]|\s(?:하고|와|과|및)\s', said)]; want = [x for x in want if x]
+    for p in recent:
+        try: hid = {n for sh in read(p).sheets for x in find_table(sh).columns if x.kind for n in (W.N(x.raw), W.N(x.raw.split(' / ')[-1]))}
+        except Exception: continue
+        if want and all(w in hid for w in want): return p, want
+    return None
+
+def _seenfile(session): return _file(session).replace('allow-', 'allow-seen-')
+def seen(session, args, cwd):
+    """이 대화에서 도구로 연 파일을 최근 5개까지 기억한다(내 컴퓨터의 상태 폴더에만)."""
+    if not session: return
+    ps = []
+    for p in (args.get('path'), args.get('link_path')):
+        if isinstance(p, str) and p: p = g.local(p); ps.append(p if os.path.isabs(p) else os.path.join(cwd, p))
+    if ps: g._save(_seenfile(session), {'recent': list(dict.fromkeys(ps + recent(session)))[:5]}, 5)
+def recent(session):
+    r = g._load(_seenfile(session)).get('recent') if session else None
+    return [p for p in r if isinstance(p, str)] if isinstance(r, list) else []
+
+def decide_columns(prompt, cwd, session=''):
     """(경로, [열 이름], [설명]). 문구가 없으면 (None, [], [])."""
     a = asked_columns(prompt)
-    if a is None: return None, [], []
+    if a is None or not a[0]:
+        s = _short(prompt, recent(session))
+        if s: a = (s[0], s[1])
+        elif a is None: return None, [], []
     name, want = a
-    if not name or not want: return None, [], ["'%s'처럼 파일 이름과 열 이름을 모두 적어야 합니다" % '열 허용 섬현황.xlsx 섬이름']
+    if not name or not want: return None, [], ["어느 열인지 찾지 못했습니다. 가려진 열의 이름을 그대로 적어 '%s'처럼 입력해야 합니다" % '섬이름 허용']
     p, why = find(name, cwd)
     if not p: return None, [], ['%s: %s' % (name, why)]
     from . import words as W
@@ -88,9 +119,24 @@ def decide_columns(prompt, cwd):
         else: ok.append(W.N(w)); notes.append("'%s' 열: 이 대화에서 view로 볼 수 있습니다" % w)
     return p, ok, notes
 
-def _colfile(session): return _file(session).replace('allow-', 'allow-col-')
+# 훅과 MCP 도구가 함께 읽고 써야 하므로 에이전트마다 다른 상태 폴더가 아니라 홈 폴더 한곳에 둔다
+def _shared(name): return os.path.join(os.path.expanduser('~'), _STATE, name)
+def _read(name):
+    try: c = json.load(open(_shared(name), encoding='utf-8'))
+    except (OSError, ValueError): c = {}
+    return c if isinstance(c, dict) else {}
+def _write(name, c):
+    f = _shared(name)
+    try:
+        os.makedirs(os.path.dirname(f), exist_ok=True); t = f + '.%d' % os.getpid()
+        with open(t, 'w', encoding='utf-8') as h: json.dump(c, h, ensure_ascii=False)
+        os.replace(t, f); d = os.path.dirname(f)
+        for n in os.listdir(d):                                    # 한 달 지난 기록은 지운다
+            if n.startswith(('col-', 'open-', 'asking-')) and time.time() - os.path.getmtime(os.path.join(d, n)) > 30 * 86400: os.unlink(os.path.join(d, n))
+    except OSError: pass
+def _colfile(session): return 'col-%s.json' % hashlib.sha256(str(session).encode('utf-8', 'surrogatepass')).hexdigest()[:24]
 def remember_columns(session, path, names):
-    old = g._load(_colfile(session)); k = key(path); g._save(_colfile(session), {k: sorted(set(old.get(k, []) + names))}, 200)
+    old = _read(_colfile(session)); k = key(path); old[k] = sorted(set(old.get(k, []) + names)); _write(_colfile(session), old)
 
 def _sources(path):
     """이 파일과, 이 파일을 만든 원본일 수 있는 경로들. 원본의 허용은 '…_작성본'과 '…_결과' 폴더에도 이어진다."""
@@ -99,23 +145,25 @@ def _sources(path):
         if s not in (stem, folder): out += [os.path.join(base, s + e) for e in ('.xlsx', '.xlsm', '.xls', '.cell', '.csv', '.tsv')]
     return out
 
-def _slot(path): return os.path.join(os.path.expanduser('~'), _STATE, 'open-%s.json' % key(path))
+def _full(p, cwd): p = g.local(p); return p if os.path.isabs(p) else os.path.join(cwd, p)
 def grant(columns, args, cwd):
     """훅이 도구 실행 직전에 부른다. 대화를 모르는 MCP 도구에게 이 대화에서 허용한 열을 잠깐(2분) 알려 준다. 허용이 없으면 남은 것을 지운다."""
-    ps = [args.get(k) for k in ('path', 'link_path')] + (args.get('paths') if isinstance(args.get('paths'), list) else [])
-    for p in ps:
+    for p in [args.get(k) for k in ('path', 'link_path')] + (args.get('paths') if isinstance(args.get('paths'), list) else []):
         if not isinstance(p, str) or not p: continue
-        p = g.local(p); p = p if os.path.isabs(p) else os.path.join(cwd, p); names = sorted({n for s in _sources(p) for n in columns.get(key(s), [])}); f = _slot(p)
-        try:
-            if names:
-                os.makedirs(os.path.dirname(f), exist_ok=True); t = f + '.%d' % os.getpid()
-                with open(t, 'w', encoding='utf-8') as h: json.dump({'until': time.time() + 120, 'columns': names}, h, ensure_ascii=False)
-                os.replace(t, f)
-            elif os.path.exists(f): os.unlink(f)
-        except OSError: pass
+        p = _full(p, cwd); names = sorted({n for s in _sources(p) for n in columns.get(key(s), [])}); f = 'open-%s.json' % key(p)
+        if names: _write(f, {'until': time.time() + 120, 'columns': names})
+        elif os.path.exists(_shared(f)):
+            try: os.unlink(_shared(f))
+            except OSError: pass
 def granted(path):
-    try: d = json.load(open(_slot(path), encoding='utf-8'))
-    except (OSError, ValueError): return set()
-    return set(d.get('columns', [])) if isinstance(d, dict) and d.get('until', 0) > time.time() else set()
-def columns_of(session): return g._load(_colfile(session)) if session else {}
+    d = _read('open-%s.json' % key(path)); return set(d.get('columns', [])) if d.get('until', 0) > time.time() else set()
+def columns_of(session): return _read(_colfile(session)) if session else {}
+
+# ---------- 고르는 창: MCP elicitation ----------
+def asking(session, args, cwd):
+    """훅이 open_columns 직전에 부른다. 어느 대화의 요청인지 MCP 도구에게 알려 준다."""
+    p = args.get('path')
+    if session and isinstance(p, str) and p: _write('asking-%s.json' % key(_full(p, cwd)), {'until': time.time() + 1800, 'session': session})
+def asker(path):
+    d = _read('asking-%s.json' % key(path)); return d.get('session') if d.get('until', 0) > time.time() else None
 COLUMN_NOTE = '[AI 개인정보 보호기] 사용자가 열 보기를 허용했습니다. %s. 이 플러그인의 schema와 view로 다시 여세요. 파일을 직접 여는 것은 계속 막힙니다. 허용되지 않은 열이 있으면 사용자에게 까닭을 알리세요.'

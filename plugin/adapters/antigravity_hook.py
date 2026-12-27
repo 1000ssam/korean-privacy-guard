@@ -6,8 +6,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); sys.dont_write_bytecode = True           # 설치된 플러그인 폴더는 읽기 전용이다
 LIMIT = 45                                                         # 초. hooks.json의 timeout(60)보다 먼저 스스로 막는다
 SERVER = 'korean-privacy-guard_table'                               # 플러그인 이름_서버 이름
-TOOLS = ('schema', 'view', 'run', 'write', 'save_original')
-NAMES = {k: 'MCP 서버 %s의 %s' % (SERVER, k) for k in TOOLS}
+TOOLS = ('schema', 'view', 'run', 'write', 'save_original', 'open_columns')
+NAMES = {k: 'MCP 서버 %s의 %s' % (SERVER, k) for k in TOOLS if k != 'open_columns'}
 # 파일 이름이 글 속에 나올 뿐 표를 읽지 않는 도구
 TALK = ('search_web', 'manage_task', 'schedule', 'invoke_subagent', 'define_subagent', 'send_message', 'manage_subagents', 'ask_question', 'list_resources', 'write_file')
 _once = threading.Lock()
@@ -55,11 +55,13 @@ def said(d):
 def columns(d, inp, cwd):
     """사용자가 '열 허용'으로 연 열을 MCP 도구에게 알려 준다."""
     from stg import allow
-    a = inp.get('Arguments', inp); a = json.loads(a) if isinstance(a, str) else a; got = {}
+    a = inp.get('Arguments', inp); a = json.loads(a) if isinstance(a, str) else a; a = a if isinstance(a, dict) else {}; got = {}; who = str(d.get('conversationId') or ''); allow.seen(who, a, cwd)
+    if str(inp.get('ToolName') or d['toolCall']['name']).endswith('open_columns'): allow.asking(who, a, cwd)
     for p in dict.fromkeys(said(d)):
-        path, cols, _ = allow.decide_columns(p, cwd)
+        path, cols, _ = allow.decide_columns(p, cwd, who)
         if cols: got.setdefault(allow.key(path), []).extend(cols)
-    allow.grant(got, a if isinstance(a, dict) else {}, cwd)
+    for k, v in allow.columns_of(who).items(): got.setdefault(k, []).extend(v)
+    allow.grant(got, a, cwd)
 
 def opened(d):
     """사용자가 '원본 허용'으로 연 파일을 반영한다: (하나라도 있는지, 알릴 말)"""

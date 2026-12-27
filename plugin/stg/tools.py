@@ -157,7 +157,7 @@ def schema(path):
         d.update({k: '%s번째 줄' % _ranges(v) for k, v in _left_out(t)})
         if sh.pending: d['계산되지 않은 수식'] = '%s열. 엑셀에서 열어 저장하기 전에는 비어 있거나 0으로 보이고, 줄이 빠질 수 있습니다.' % ', '.join(col_name(c) for c in sorted({c for _, c in sh.pending}))
         out.append(d)
-    return {'판본': book.version, **({'형식': _origin(book)} if _origin(book) else {}), '시트 목록': out, '안내': '□와 "모르는 이름"은 사전에 없는 낱말이라 가린 것입니다. 뜻이 필요하면 사용자에게 물어보세요.' + (" 뺀 열이 이 일에 꼭 필요한데 열 이름으로 보아 사람과 관계없으면(예: 섬이름), 첫 줄에 '열 허용 파일이름 열이름'이라고 입력해 달라고 사용자에게 알리세요." if any('[식별 열: 성명' in c or '[식별 열: 이름' in c for d in out for c in d.get('열', [])) else '')}
+    return {'판본': book.version, **({'형식': _origin(book)} if _origin(book) else {}), '시트 목록': out, '안내': '□와 "모르는 이름"은 사전에 없는 낱말이라 가린 것입니다. 뜻이 필요하면 사용자에게 물어보세요.' + (" 뺀 열이 이 일에 꼭 필요한데 열 이름으로 보아 사람과 관계없으면(예: 섬이름) open_columns로 사용자에게 물어보세요." if any('[식별 열: 성명' in c or '[식별 열: 이름' in c for d in out for c in d.get('열', [])) else '')}
 
 # ---------- 사람 연결 ----------
 # 다른 사람에게 글이 붙는 것이 가장 나쁜 실수다. 확실하지 않으면 연결하지 않고 줄 번호와 까닭만 알린다.

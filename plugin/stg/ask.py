@@ -1,0 +1,43 @@
+"""가려진 열을 볼지 사용자에게 직접 묻는다. 문구는 여기서 정하고 답도 여기서 받는다. AI는 후보 열만 고르고 문구나 답에 끼어들지 못한다."""
+import os
+from . import allow, words as W
+from .tables import FIXED, find_table
+from .tools import Stop, open_book
+
+SURE = ('전화번호', '이메일', '생년월일', '계좌', '주소', '보호자', '학번', '개인별 번호', '계정')
+def candidates(path, columns):
+    """[(보여 줄 열 이름, 다듬은 이름, 설명)]. 가려진 열만 고를 수 있다."""
+    p, book = open_book(path); cols = [x for sh in book.sheets for x in find_table(sh).columns if x.kind]; out = []
+    if not isinstance(columns, list) or not columns: raise Stop('columns에 보려는 열 이름을 목록으로 적으세요.')
+    for c in dict.fromkeys(str(c).strip() for c in columns):
+        hit = [x for x in cols if W.N(c) and W.N(c) in (W.N(x.raw), W.N(x.raw.split(' / ')[-1]))]
+        if not hit: raise Stop("'%s'은 가려진 열이 아닙니다. schema에 나온 열 이름을 그대로 적으세요." % c[:40])
+        if any(x.kind in FIXED for x in hit): raise Stop("'%s' 열에는 주민등록번호나 여권번호, 운전면허번호가 있어 허용할 수 없습니다." % c)
+        real = any(x.kind in SURE for x in hit) or W.person_word(W.N(hit[0].raw)) or W.L_SURE.search(W.N(hit[0].raw))
+        out.append((c, W.N(c), '실제 개인정보일 가능성이 큽니다' if real else '이름 열로 판정했지만 아닐 수 있습니다'))
+    return p, out
+
+def message(path):
+    return ('[AI 개인정보 보호기] %s에서 아래 열은 개인정보일 수 있어 AI에게 가려 두었습니다.\n'
+            '고른 열은 내용 전체가 AI 서비스로 전송됩니다. 사람 이름이나 연락처가 든 열은 고르지 마세요.\n'
+            'AI는 열 이름만 보고 요청했으며 내용은 보지 못했습니다. 확실하지 않으면 파일을 직접 열어 확인하세요.\n'
+            '이 대화에서만 적용됩니다.') % os.path.basename(path)
+
+def form(items):
+    """열마다 켜고 끄는 칸 하나. 처음에는 모두 꺼져 있다."""
+    return {'type': 'object', 'properties': {'column_%d' % i: {'type': 'boolean', 'title': c, 'description': why, 'default': False} for i, (c, _, why) in enumerate(items, 1)}}
+
+def by_hand(items):
+    """고르는 창을 띄울 수 없을 때 AI가 그대로 옮길 말."""
+    return {'열리지 않음': '고르는 창을 띄우지 못했습니다.', '사용자에게 그대로 전할 말': "%s 열은 개인정보일 수 있어 가려져 있습니다. 사람 이름이나 연락처가 아니라면 '%s 허용'이라고 입력해 주세요. 입력하면 그 열의 내용 전체가 AI 서비스로 전송되고, 이 대화에서만 적용됩니다."
+            % (', '.join("'%s'" % c for c, _, _ in items), ', '.join(c for c, _, _ in items))}
+
+def open_columns(path, columns, elicit=None):
+    p, items = candidates(path, columns); r = elicit(message(p), form(items)) if elicit else None
+    if not isinstance(r, dict): return by_hand(items)
+    if r.get('action') != 'accept': return {'열리지 않음': '사용자가 허용하지 않았습니다. 같은 열을 다시 묻지 말고, 가려진 채로 할 수 있는 일을 이어 가세요.'} if r.get('action') == 'decline' else by_hand(items)
+    got = r.get('content') if isinstance(r.get('content'), dict) else {}; yes = [(c, n) for i, (c, n, _) in enumerate(items, 1) if got.get('column_%d' % i) is True]
+    if not yes: return {'열리지 않음': '사용자가 고른 열이 없습니다. 같은 열을 다시 묻지 말고, 가려진 채로 할 수 있는 일을 이어 가세요.'}
+    who = allow.asker(p)
+    if not who: return {'열리지 않음': '어느 대화의 요청인지 확인하지 못해 열지 않았습니다. 훅이 돌고 있는지 확인하도록 사용자에게 알리세요.'}
+    allow.remember_columns(who, p, [n for _, n in yes]); return {'열림': [c for c, _ in yes], '안내': '이 대화에서 view로 볼 수 있습니다. view를 다시 부르세요.'}

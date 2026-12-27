@@ -8,28 +8,55 @@ from stg import VERSION
 from stg.service import SPEC, call
 PROTOCOLS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
 
-def answer(m):
+CLIENT = {}                                                         # 연결한 앱이 알려 준 능력
+def answer(m, elicit=None):
     k, i = m.get('method'), m.get('id')
-    if i is None: return None
+    if i is None or k is None: return None                         # 알림이거나, 이미 포기한 질문에 늦게 온 답
     if k == 'initialize':
-        v = (m.get('params') or {}).get('protocolVersion')
+        v = (m.get('params') or {}).get('protocolVersion'); CLIENT.clear(); CLIENT.update((m.get('params') or {}).get('capabilities') or {})
         r = {'protocolVersion': v if v in PROTOCOLS else PROTOCOLS[0], 'capabilities': {'tools': {}}, 'serverInfo': {'name': 'korean-privacy-guard', 'version': VERSION},
              'instructions': '개인정보가 든 표 파일(xlsx·xls·cell·csv)은 직접 읽지 말고 schema → view → (run) → write 차례로 다룹니다. 결과는 새 파일로 남기고, 사용자가 원본에 저장하라고 한 때에만 save_original을 씁니다.'}
     elif k == 'ping': r = {}
     elif k == 'tools/list': r = {'tools': SPEC}
     elif k == 'tools/call':
-        p = m.get('params') or {}; out, bad = call(p.get('name'), p.get('arguments'))
+        p = m.get('params') or {}; out, bad = call(p.get('name'), p.get('arguments'), elicit)
         r = {'content': [{'type': 'text', 'text': json.dumps(out, ensure_ascii=False)}], 'isError': bad}
     else: return {'jsonrpc': '2.0', 'id': i, 'error': {'code': -32601, 'message': 'method not found'}}
     return {'jsonrpc': '2.0', 'id': i, 'result': r}
 
+class Line:
+    """줄마다 JSON 하나. 도구를 돌리는 중에도 사용자에게 묻고 답을 기다릴 수 있다."""
+    def __init__(s, inp, out): s.inp, s.out, s.n, s.now = inp, out, 0, None
+    def send(s, m): s.out.write((json.dumps(m, ensure_ascii=False) + '\n').encode('utf-8')); s.out.flush()
+    def read(s):
+        """다음 메시지. 끝나면 None, 깨진 줄이면 오류로 답하고 넘어간다."""
+        for line in iter(s.inp.readline, b''):
+            if not line.strip(): continue
+            try: m = json.loads(line.decode('utf-8'))
+            except ValueError: s.send({'jsonrpc': '2.0', 'id': None, 'error': {'code': -32700, 'message': 'parse error'}}); continue
+            if isinstance(m, dict): return m
+            s.send({'jsonrpc': '2.0', 'id': None, 'error': {'code': -32600, 'message': 'invalid request'}})
+        return None
+    def elicit(s, message, schema):
+        """사용자에게 고르는 창을 띄우고 답을 돌려준다. 앱이 이 기능을 모르거나 오류로 답하면 None."""
+        e = CLIENT.get('elicitation')
+        if not isinstance(e, dict) or e and 'form' not in e: return None
+        s.n += 1; ask, mine = 'ask-%d' % s.n, s.now
+        s.send({'jsonrpc': '2.0', 'id': ask, 'method': 'elicitation/create', 'params': {'mode': 'form', 'message': message, 'requestedSchema': schema}})
+        while True:
+            m = s.read()
+            if m is None: return None
+            if m.get('id') == ask and 'method' not in m: return m['result'] if isinstance(m.get('result'), dict) else None
+            if m.get('method') == 'notifications/cancelled' and (m.get('params') or {}).get('requestId') == mine: return {'action': 'cancel'}
+            r = answer(m)                                          # 기다리는 동안 온 다른 요청. 여기서는 또 묻지 않는다
+            if r is not None: s.send(r)
+
 def main():
-    out = sys.stdout.buffer; sys.stdout = sys.stderr                # 실수로 찍은 글이 통신을 깨지 않게 한다
-    for line in sys.stdin.buffer:
-        if not line.strip(): continue
-        try: m = json.loads(line.decode('utf-8'))
-        except ValueError: r = {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32700, 'message': 'parse error'}}
-        else: r = answer(m) if isinstance(m, dict) else {'jsonrpc': '2.0', 'id': None, 'error': {'code': -32600, 'message': 'invalid request'}}
-        if r is not None: out.write((json.dumps(r, ensure_ascii=False) + '\n').encode('utf-8')); out.flush()
+    io = Line(sys.stdin.buffer, sys.stdout.buffer); sys.stdout = sys.stderr      # 실수로 찍은 글이 통신을 깨지 않게 한다
+    while True:
+        m = io.read()
+        if m is None: return
+        io.now = m.get('id'); r = answer(m, io.elicit)
+        if r is not None: io.send(r)
 
 if __name__ == '__main__': main()

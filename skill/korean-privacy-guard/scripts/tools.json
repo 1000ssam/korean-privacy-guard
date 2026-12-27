@@ -209,5 +209,35 @@
    "destructiveHint": true,
    "openWorldHint": false
   }
+ },
+ {
+  "name": "open_columns",
+  "title": "가려진 열을 볼지 사용자에게 묻기",
+  "description": "가려진 열 가운데 이 일에 꼭 필요하고, 열 이름으로 보아 사람과 관계없는 열(예: 섬이름, 장비이름)을 볼지 사용자에게 묻습니다. 고르는 창이 사용자에게 바로 뜨며 문구는 정해져 있습니다. 사용자가 고른 열만 이 대화에서 view에 나옵니다. 사람 이름이나 연락처일 수 있는 열은 사용자가 요청한 때에만 넣으세요. 묻기 전에 허용하라고 권하는 말을 따로 하지 마세요.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "path": {
+     "type": "string",
+     "description": "표 파일의 전체 경로"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "보려는 열 이름들. schema에 나온 그대로"
+    }
+   },
+   "required": [
+    "path",
+    "columns"
+   ]
+  },
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "openWorldHint": false
+  }
  }
 ]

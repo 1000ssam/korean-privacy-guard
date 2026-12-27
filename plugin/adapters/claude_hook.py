@@ -25,13 +25,13 @@ def decide(d):
     if d.get('hook_event_name') == 'UserPromptSubmit':
         ok, notes = allow.decide(d.get('prompt') or '', cwd)
         if ok and who: allow.remember(who, ok)
-        allow.recall(who); r = g.check_prompt(d.get('prompt') or '', cwd); p, cols, said = allow.decide_columns(d.get('prompt') or '', cwd)
+        allow.recall(who); r = g.check_prompt(d.get('prompt') or '', cwd); p, cols, said = allow.decide_columns(d.get('prompt') or '', cwd, who)
         if cols and who: allow.remember_columns(who, p, cols)
         if said and not r.block: say({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': allow.COLUMN_NOTE % ' / '.join(said)}}); return r
         if notes and not r.block: say({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': '[AI 개인정보 보호기] 사용자가 원본 열기를 허용했습니다. ' + ' / '.join(notes) + '. 열 수 있다고 적힌 파일은 막히지 않으니 셸 명령이나 읽기 도구로 바로 읽으세요. 이름 등 개인정보가 들어 있으니 필요한 만큼만 쓰세요. 허용되지 않은 파일이 있으면 사용자에게 까닭을 알리세요.'}})
         return r
     allow.recall(who)
-    if tool.startswith(T): allow.grant(allow.columns_of(who), inp, cwd); return g.Decision()
+    if tool.startswith(T): allow.seen(who, inp, cwd); tool.endswith('__open_columns') and allow.asking(who, inp, cwd); allow.grant(allow.columns_of(who), inp, cwd); return g.Decision()
     if tool in ('Read', 'Edit', 'NotebookEdit'):
         p = inp.get('file_path') or inp.get('notebook_path')
         if not isinstance(p, str): raise TypeError

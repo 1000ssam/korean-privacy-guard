@@ -25,7 +25,7 @@ def test_permission_follows_results_of_the_same_file(isle, box):
     for p, seen in ((q, True), (w, True), (o, False)): allow.grant(allow.columns_of('가'), {'path': p}, str(box)); assert ('은빛도' in see(p)) == seen, p
 def test_expired_grant_is_ignored(isle, box, monkeypatch):
     permit('가', '열 허용 섬현황.xlsx 섬이름', box); allow.grant(allow.columns_of('가'), {'path': isle}, str(box)); now = allow.time.time(); monkeypatch.setattr(allow.time, 'time', lambda: now + 200); assert '은빛도' not in see(isle)
-@pytest.mark.parametrize('say, word', [('열 허용 섬현황.xlsx 없는열', '찾지 못했습니다'), ('열 허용 섬현황.xlsx', '모두 적어야'), ('열 허용 없는파일.xlsx 섬이름', '찾지 못했습니다')])
+@pytest.mark.parametrize('say, word', [('열 허용 섬현황.xlsx 없는열', '찾지 못했습니다'), ('열 허용 섬현황.xlsx', '찾지 못했습니다'), ('열 허용 없는파일.xlsx 섬이름', '찾지 못했습니다')])
 def test_wrong_requests_say_why(isle, box, say, word): cols, notes = permit('가', say, box); assert not cols and word in notes[0]
 def test_phrase_counts_only_on_the_first_line(isle, box): assert allow.decide_columns('정리해 줘\n열 허용 섬현황.xlsx 섬이름', str(box)) == (None, [], [])
 def test_fixed_numbers_never_open(box, home):
@@ -39,3 +39,11 @@ def test_claude_hook_end_to_end(isle, box, tmp_path):
 @pytest.mark.parametrize('head, shown', [('정비등급구분', True), ('아이템코드', True), ('섬이름', True), ('윤가람 관찰', False), ('조은별점수', False), ('010-0000-1234', False), ('Maria Lopez', False)])
 def test_unknown_titles(head, shown, box):
     rows = [['성명', '점수', head, '비고']] + [[n, 70 + i, 'x%d' % i, '확인함'] for i, n in enumerate(['한도윤', '서지안', '문태오', '배수아'])]; t = json.dumps(call('schema', {'path': str(S.book(box / 'a.xlsx', {'표': rows}))})[0], ensure_ascii=False); assert (head in t) == shown
+
+@pytest.mark.parametrize('say, ok', [('섬이름 허용', True), ('섬이름 허용해 줘', True), ('섬이름 열 허용', True), ('열 허용 섬이름', True), ('섬이름은 허용', True), ('섬이름 허용\n면적 순으로 보여 줘', True),
+    ('섬이름 허용하지 마', False), ('섬이름 허용 여부 열을 추가해 줘', False), ('이름 허용', False), ('면적 허용', False), ('허용', False), ('보여 줘\n섬이름 허용', False)])
+def test_short_phrase(isle, box, say, ok):
+    assert allow.decide_columns(say, str(box), '가')[1] == []           # 이 대화에서 연 파일이 없으면 알아듣지 않는다
+    allow.seen('가', {'path': isle}, str(box)); p, cols, _ = allow.decide_columns(say, str(box), '가'); assert bool(cols) == ok and (p == isle if ok else True)
+    assert allow.decide_columns(say, str(box), '나')[1] == []
+def test_short_phrase_opens_two_columns(isle, box): allow.seen('가', {'path': isle}, str(box)); assert len(allow.decide_columns('섬이름, 관리자 연락처 허용', str(box), '가')[1]) == 2

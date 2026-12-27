@@ -12,7 +12,7 @@ def test_official_client(box):
     async def go():
         async with stdio_client(StdioServerParameters(command=sys.executable, args=[str(PLUGIN / 'server.py')], env={**os.environ})) as (r, w):
             async with ClientSession(r, w) as s:
-                await s.initialize(); names = [t.name for t in (await s.list_tools()).tools]; assert names == ['schema', 'view', 'run', 'write', 'save_original']
+                await s.initialize(); names = [t.name for t in (await s.list_tools()).tools]; assert names == ['schema', 'view', 'run', 'write', 'save_original', 'open_columns']
                 a = await s.call_tool('view', {'path': str(p)}); b = await s.call_tool('view', {'path': str(box / '없음.xlsx')}); return a, b
     a, b = asyncio.run(go()); v = json.loads(a.content[0].text); assert not err(a) and len(v['자료']) == 12 and err(b); assert not any(n in a.content[0].text for n in S.NAMES)
 

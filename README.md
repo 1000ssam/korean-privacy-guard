@@ -20,7 +20,7 @@
 https://github.com/1000ssam/korean-privacy-guard 이거 설치해 줘
 ```
 
-에이전트가 `INSTALL.md`를 읽고 설치합니다. `uv`가 필요하며 없으면 함께 설치합니다. 설치한 뒤 에이전트를 다시 켭니다. 지금은 비공개 저장소라 접근 권한이 있는 GitHub 계정이 필요합니다.
+에이전트가 `INSTALL.md`를 읽고 설치합니다. 파이썬 실행 도구인 [`uv`](https://docs.astral.sh/uv/)가 필요하며, 없으면 함께 설치합니다. 설치한 뒤 에이전트를 다시 켭니다.
 
 > [!IMPORTANT]
 > Codex는 다시 켠 뒤 `Hooks need review` 화면에서 `Trust all and continue`를 골라야 합니다. 고르기 전에는 막지 않습니다.

@@ -29,8 +29,8 @@ def after(isle, box, session): allow.grant(allow.columns_of(session), {'path': i
 
 def test_chosen_column_opens_only_here(isle, box):
     r, asked = ask(isle, box, yes(column_1=True, column_2=False), ['섬이름', '관리자 연락처']); assert r['열림'] == ['섬이름']; t = after(isle, box, '가'); assert '은빛도' in t and '010-0000' not in t and '은빛도' not in after(isle, box, '나')
-    q = asked[0]; assert '섬현황.xlsx' in q['message'] and 'AI 서비스로 전송' in q['message'] and '고르지 마세요' in q['message'] and '은빛도' not in json.dumps(q, ensure_ascii=False)
-    f = q['requestedSchema']['properties']; assert [x['title'] for x in f.values()] == ['섬이름', '관리자 연락처'] and all(x['type'] == 'boolean' and x['default'] is False for x in f.values()) and '가능성이 큽니다' in f['column_2']['description'] and '아닐 수' in f['column_1']['description']
+    q = asked[0]; assert '섬현황.xlsx' in q['message'] and 'AI 서비스로 전송' in q['message'] and '보여 줄 열을 골라' in q['message'] and '작업을 이어 갑니다' in q['message'] and '고르지 마세요' in q['message'] and '은빛도' not in json.dumps(q, ensure_ascii=False)
+    f = q['requestedSchema']['properties']; assert [x['title'] for x in f.values()] == ['섬이름', '관리자 연락처'] and all(x['type'] == 'boolean' and x['default'] is False for x in f.values()) and '실제 개인정보로' in f['column_2']['description'] and '아니면 고르세요' in f['column_1']['description']
 @pytest.mark.parametrize('reply', [yes(), yes(column_1=False), yes(column_1='true'), {'result': {'action': 'decline'}}, {'result': {'action': 'cancel'}}, {'error': {'code': -1, 'message': 'x'}}, {'result': {'action': 'accept'}}])
 def test_anything_but_a_choice_keeps_it_closed(isle, box, reply): r, _ = ask(isle, box, reply); assert '열림' not in r and '은빛도' not in after(isle, box, '가')
 def test_app_without_forms_gets_fixed_words(isle, box): r, asked = ask(isle, box, yes(column_1=True), caps={}); assert not asked and "'섬이름 허용'" in r['사용자에게 그대로 전할 말'] and 'AI 서비스로 전송' in r['사용자에게 그대로 전할 말']

@@ -14,14 +14,15 @@ def candidates(path, columns):
         if not hit: raise Stop("'%s'은 가려진 열이 아닙니다. schema에 나온 열 이름을 그대로 적으세요." % c[:40])
         if any(x.kind in FIXED for x in hit): raise Stop("'%s' 열에는 주민등록번호나 여권번호, 운전면허번호가 있어 허용할 수 없습니다." % c)
         real = any(x.kind in SURE for x in hit) or W.person_word(W.N(hit[0].raw)) or W.L_SURE.search(W.N(hit[0].raw))
-        out.append((c, W.N(c), '실제 개인정보일 가능성이 큽니다' if real else '이름 열로 판정했지만 아닐 수 있습니다'))
+        out.append((c, W.N(c), '실제 개인정보로 보입니다. 고르지 않는 것이 좋습니다' if real else '사람 이름이 아니면 고르세요'))
     return p, out
 
 def message(path):
-    return ('[AI 개인정보 보호기] %s에서 아래 열은 개인정보일 수 있어 AI에게 가려 두었습니다.\n'
-            '고른 열은 내용 전체가 AI 서비스로 전송됩니다. 사람 이름이나 연락처가 든 열은 고르지 마세요.\n'
-            'AI는 열 이름만 보고 요청했으며 내용은 보지 못했습니다. 확실하지 않으면 파일을 직접 열어 확인하세요.\n'
-            '이 대화에서만 적용됩니다.') % os.path.basename(path)
+    return ('[AI 개인정보 보호기] AI에게 보여 줄 열을 골라 주세요.\n\n'
+            '%s 작업에 아래 열이 필요하지만, 개인정보일 수 있어 가려 두었습니다.\n'
+            '- 사람 이름이나 연락처가 아니면 고르세요. AI가 그 열을 보고 작업을 이어 갑니다.\n'
+            '- 맞거나 잘 모르겠으면 고르지 마세요. 가린 채로 진행합니다.\n\n'
+            '고른 열의 내용은 AI 서비스로 전송되며, 이 대화에서만 적용됩니다.') % os.path.basename(path)
 
 def form(items):
     """열마다 켜고 끄는 칸 하나. 처음에는 모두 꺼져 있다."""
@@ -29,7 +30,7 @@ def form(items):
 
 def by_hand(items):
     """고르는 창을 띄울 수 없을 때 AI가 그대로 옮길 말."""
-    return {'열리지 않음': '고르는 창을 띄우지 못했습니다.', '사용자에게 그대로 전할 말': "%s 열은 개인정보일 수 있어 가려져 있습니다. 사람 이름이나 연락처가 아니라면 '%s 허용'이라고 입력해 주세요. 입력하면 그 열의 내용 전체가 AI 서비스로 전송되고, 이 대화에서만 적용됩니다."
+    return {'열리지 않음': '고르는 창을 띄우지 못했습니다.', '사용자에게 그대로 전할 말': "이 작업에 %s 열이 필요하지만, 개인정보일 수 있어 가려 두었습니다. 사람 이름이나 연락처가 아니면 '%s 허용'이라고 입력해 주세요. AI가 그 열을 보고 작업을 이어 갑니다. 맞거나 잘 모르겠으면 그대로 두셔도 됩니다. 허용한 열의 내용은 AI 서비스로 전송되며, 이 대화에서만 적용됩니다."
             % (', '.join("'%s'" % c for c, _, _ in items), ', '.join(c for c, _, _ in items))}
 
 def open_columns(path, columns, elicit=None):

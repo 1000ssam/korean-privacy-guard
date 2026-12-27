@@ -140,7 +140,7 @@ AI가 만든 작은 가상 표라 실제 파일에서는 더 놓칠 수 있습�
 ## 문서
 
 - [자세한 사용법](docs/guide.md)
-- [Codex](docs/agents.md)
+- [에이전트별 차이](docs/agents.md)
 - [정확도와 확인한 환경](docs/accuracy.md)
 - [법적 한계](docs/legal.md)
 - [다른 도구와 비교](docs/comparison.md)

@@ -1,0 +1,43 @@
+name: 놓친 열, 잘못 가린 열 제보
+description: 가리지 못한 개인정보 열이나 잘못 가린 열을 알려 주세요.
+title: "[열] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **실제 파일, 실제 이름, 실제 연락처를 올리지 마세요.** 이 글은 누구나 볼 수 있습니다. 화면 캡처에도 실제 자료가 보이지 않는지 확인해 주세요.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 무엇이 문제인가요?
+      options:
+        - 개인정보 열인데 가리지 않음
+        - 개인정보가 아닌데 가림
+        - 기타
+    validations:
+      required: true
+  - type: input
+    id: column
+    attributes:
+      label: 열 이름
+      placeholder: 출산예정일
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 지어낸 예시 값
+      description: 실제 값 대신 모양이 같은 가짜 값을 적어 주세요.
+      placeholder: "2027-01-04"
+  - type: input
+    id: env
+    attributes:
+      label: 쓰는 에이전트와 파일 형식
+      placeholder: Claude Code, xlsx
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: 확인
+      options:
+        - label: 실제 개인정보를 적거나 첨부하지 않았습니다.
+          required: true

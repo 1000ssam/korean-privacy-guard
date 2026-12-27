@@ -15,22 +15,23 @@ def candidates(path, columns):
         if any(x.kind in FIXED for x in hit): raise Stop("'%s' 열에는 주민등록번호나 여권번호, 운전면허번호가 있어 허용할 수 없습니다." % c)
         real = any(x.kind in SURE for x in hit) or W.person_word(W.N(hit[0].raw)) or W.L_SURE.search(W.N(hit[0].raw))
         where.append([] if book.kind == 'csv' else list(dict.fromkeys(s for _, s in got)))
-        out.append((c, W.N(c), '실제 개인정보로 보입니다. 고르지 않는 것이 좋습니다' if real else '사람 이름이 아니면 고르세요'))
+        out.append((c, W.N(c), '실제 개인정보로 보입니다. 계속 가리기를 권합니다' if real else '사람 이름이 아닐 때만 보여 주기를 고르세요'))
     one = where[0][0] if where[0] and all(w == where[0] and len(w) == 1 for w in where) else ''
     if not one: out = [(c, n, why + (' (시트: %s)' % ', '.join(w) if w else '')) for (c, n, why), w in zip(out, where)]
     return p, out, one
 
-def place(path, sheet): return os.path.basename(path) + (" '%s' 시트" % sheet if sheet else '')
+def _short(s, n): return s if len(s) <= n else s[:n - 9] + '…' + s[-8:]
+def place(path, sheet): return _short(os.path.basename(path), 24) + (" '%s' 시트" % _short(sheet, 12) if sheet else '')
 def message(path, sheet=''):
-    return ('[AI 개인정보 보호기] AI에게 보여 줄 열을 골라 주세요.\n\n'
-            '요청하신 작업에 %s의 아래 열이 필요할 수 있습니다. 개인정보일 수 있어 가려 두었습니다.\n'
-            '- 사람 이름이나 연락처가 아니면 고르세요. AI가 그 열을 보고 작업을 이어 갑니다.\n'
-            '- 맞거나 잘 모르겠으면 고르지 마세요. 가린 채로 진행합니다.\n\n'
-            '고른 열의 내용은 AI 서비스로 전송되며, 이 대화에서만 적용됩니다.') % place(path, sheet)
+    """세 줄, 줄마다 80칸 안쪽. Claude Code는 창에서 네 번째 줄부터 접고 긴 줄은 끝을 자른다."""
+    return ('[AI 개인정보 보호기] 가려 둔 열 가운데 AI에게 보여 줄 열을 골라 주세요.\n'
+            '요청하신 작업에 %s의 아래 열이 필요할 수 있습니다.\n'
+            '고른 열의 내용은 AI 서비스로 전송됩니다. 개인정보면 계속 가리기로 두세요.') % place(path, sheet)
 
+PICK = [{'const': 'hide', 'title': '계속 가리기'}, {'const': 'show', 'title': 'AI에게 보여 주기'}]
 def form(items):
-    """열마다 켜고 끄는 칸 하나. 처음에는 모두 꺼져 있다."""
-    return {'type': 'object', 'properties': {'column_%d' % i: {'type': 'boolean', 'title': c, 'description': why, 'default': False} for i, (c, _, why) in enumerate(items, 1)}}
+    """열마다 둘 중 하나를 고르는 칸. 처음에는 모두 '계속 가리기'다. 여러 개를 한꺼번에 고르는 목록은 Codex가 띄우지 못하고, 참·거짓 칸은 Codex에서 True/False로 나와 뜻을 알기 어렵다."""
+    return {'type': 'object', 'properties': {'column_%d' % i: {'type': 'string', 'title': c, 'description': why, 'oneOf': PICK, 'default': 'hide'} for i, (c, _, why) in enumerate(items, 1)}}
 
 def by_hand(items, where=''):
     """고르는 창을 띄울 수 없을 때 AI가 그대로 옮길 말."""
@@ -41,7 +42,7 @@ def open_columns(path, columns, elicit=None):
     p, items, sheet = candidates(path, columns); r = elicit(message(p, sheet), form(items)) if elicit else None
     if not isinstance(r, dict): return by_hand(items, place(p, sheet))
     if r.get('action') != 'accept': return {'열리지 않음': '사용자가 허용하지 않았습니다. 같은 열을 다시 묻지 말고, 가려진 채로 할 수 있는 일을 이어 가세요.'} if r.get('action') == 'decline' else by_hand(items, place(p, sheet))
-    got = r.get('content') if isinstance(r.get('content'), dict) else {}; yes = [(c, n) for i, (c, n, _) in enumerate(items, 1) if got.get('column_%d' % i) is True]
+    got = r.get('content') if isinstance(r.get('content'), dict) else {}; yes = [(c, n) for i, (c, n, _) in enumerate(items, 1) if got.get('column_%d' % i) == 'show']
     if not yes: return {'열리지 않음': '사용자가 고른 열이 없습니다. 같은 열을 다시 묻지 말고, 가려진 채로 할 수 있는 일을 이어 가세요.'}
     who = allow.asker(p)
     if not who: return {'열리지 않음': '어느 대화의 요청인지 확인하지 못해 열지 않았습니다. 훅이 돌고 있는지 확인하도록 사용자에게 알리세요.'}

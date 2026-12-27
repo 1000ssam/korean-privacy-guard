@@ -1,7 +1,7 @@
 """옛 엑셀(.xls), 옛 한셀(.cell), .xls 이름을 단 HTML·XML 표를 읽고, 읽은 내용을 새 xlsx로 옮긴다. 표준 라이브러리만 쓴다.
 훅은 명령마다 돌므로 reader가 이런 파일을 만났을 때만 이 모듈을 부른다.
 구조가 확실하지 않으면 추측하지 않고 Unreadable을 낸다. 일부만 읽고 넘어가면 학생 줄이 조용히 빠지기 때문이다.
-근거: 엑셀은 Microsoft 공개 명세 [MS-CFB]·[MS-XLS], 옛 한셀은 공개 분석 문서와 한셀이 저장한 공개 견본(Untack, https://github.com/LimePencil/untack, MIT)."""
+근거: 엑셀은 Microsoft 공개 명세 [MS-CFB]·[MS-XLS], 옛 한셀은 공개 분석 문서(rcell, https://github.com/yoomin53/rcell, Apache-2.0)와 한셀이 저장한 공개 견본(Untack, https://github.com/LimePencil/untack, MIT)."""
 import datetime, io, re, time
 from struct import Struct, pack, unpack_from
 from .reader import MAX_XML, Book, Sheet, Unreadable, _attr, _date, _tag, col_name, date_code, decode, digest, num, BUILTIN_DATE

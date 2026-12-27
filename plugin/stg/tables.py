@@ -54,7 +54,9 @@ def _header_kind(label):
     n = W.N(label)
     if not n: return None
     if STATE.search(n) and not re.search(r'출생|생년', n): return None
-    if re.search(r'주민(?:등록)?번호|외국인등록|여권번호|운전면허|건강보험증?번호', n): return '주민번호'
+    if re.search(r'여권(?:번호|no)', n): return '여권번호'
+    if re.search(r'운전면허|면허증?번호', n): return '면허번호'
+    if re.search(r'주민(?:등록)?번호|외국인등록|건강보험증?번호', n): return '주민번호'
     if re.search(r'학번|학적번호|수험번호|개인번호|학생번호|학생코드|학생id|studentid|studentno|^sid$', n): return '학번'
     if re.search(r'출석번호|학급번호|반번호|학년반번', n): return '출석번호'
     if W.L_BIRTH.search(n) and not OPINION.search(n): return '생년월일'
@@ -77,10 +79,11 @@ def _header_kind(label):
     if n in ('번호', '번', '순번', '연번', '순', 'no', '일련번호', 'num'): return '번호?'
     return None
 
-PAT = (('주민번호', W.RRN), ('전화번호', W.MOB), ('전화번호', W.TEL), ('이메일', W.MAIL), ('계좌', W.ACC))
+PAT = (('주민번호', W.RRN), ('전화번호', W.MOB), ('전화번호', W.TEL), ('이메일', W.MAIL), ('여권번호', W.PASS), ('여권번호', W.PASS2), ('면허번호', W.LIC), ('면허번호', W.LIC2), ('계좌', W.ACC), ('계좌', W.ACC2))
+FIXED = ('주민번호', '여권번호', '면허번호')                          # 법이 따로 정한 고유식별정보. 허용해도 원본을 열지 않는다
 def scrub(v):
     """줄글 속에서도 형식이 분명한 번호·전자우편만 표시로 바꾼다."""
-    for k, p in PAT: v = p.sub('[' + k + ']', v)
+    for k, p in PAT: v = p.sub(lambda m: (m.groupdict().get('k') or '') + '[' + k + ']', v)
     return v
 
 def _names_in(v):
@@ -316,7 +319,7 @@ def find_table(sh):
         x = Column(); x.c = c; parts = grid.get(c, []); x.raw = ' / '.join(parts); vals = _sample([rows[r][c] for r in t.data if c in rows[r]])
         lab = [safe_label(p) for p in parts]; x.label = ' / '.join(a for a, _ in lab) or '이름 없는 열'; x.known = bool(lab) and all(b for _, b in lab)
         x.type = value_type(vals); hk = next((k for k in [header_kind(x.raw)] + [header_kind(p) for p in reversed(parts)] if k), None); vk = value_kind(vals)
-        if vk in ('전화번호', '주민번호') and _THING_ID.search(W.N(x.raw)) and all(re.fullmatch(r'[1-9]\d+', v) for v in vals): vk = None   # 숫자만으로는 물건 번호와 구별되지 않는다. 열 이름이 물건 번호라고 하면 그것을 따른다
+        if vk in ('전화번호', '주민번호', '여권번호') and _THING_ID.search(W.N(x.raw)) and all(re.fullmatch(r'[1-9]\d+|M\w+', v) for v in vals): vk = None   # 숫자만으로는 물건 번호와 구별되지 않는다. 열 이름이 물건 번호라고 하면 그것을 따른다
         if hk == '성명?': hk = '성명' if not vals or sum(map(_person_like, vals)) >= .3 * len(vals) and (vk or len(set(vals)) >= .5 * len(vals) or any(W.name_grade(v) for v in vals)) else None
         if hk == '교직원?':
             who = re.search(r'(?:담임|교사|강사|담당자|위원|직원|주무관|선생님)(?:명|이름|성명)?$', W.N(parts[-1] if parts else '')) and len(set(vals)) >= 3 and sum(_person_like(v) and not re.search(r'(?:부|과|실|팀|계|센터|학교|반|위원회)$', v) for v in vals) >= .8 * len(vals)   # 외국 이름처럼 꼴로 알 수 없는 이름
@@ -401,17 +404,17 @@ def _hidden(sh, t):
     for x in t.columns:
         vals = [v for v in (sh.rows[r].get(x.c) for r in t.data) if v]
         if not vals: continue
-        if x.kind in ('주민번호', '계좌', '이메일'):
+        if x.kind in FIXED + ('계좌', '이메일'):
             if x.kind != '이메일' or not all(W.OFFICE.match(m) for v in vals for m in W.MAIL.findall(v)) and not W.ORG.search(blob): out.append(x.kind)
         elif x.kind == '전화번호':
             if any(W.MOB.search(v) or re.fullmatch(r'0?1[016789]\d{7,8}', v) for v in vals): out.append(x.kind)          # 유선전화만 있으면 기관 번호로 본다
         elif x.kind == '성명' and len(vals) >= 2 and (W.L_SURE.search(W.N(x.raw)) or W.person_word(W.N(x.raw.split(' / ')[-1]))) and not any(map(_THING_COL.search, heads)) and sum(map(_person_like, vals)) >= .6 * len(vals): out.append(x.kind)
         elif x.kind == '담당자 이름' and len(vals) >= 3: out.append(x.kind)
     for _, k, _ in (t.shape['cols'] if t.shape else ()):
-        if k in ('주민번호', '계좌'): out.append(k)
+        if k in FIXED + ('계좌',): out.append(k)
     return sorted(set(out))
 
-STRONG = ('성명', '학번', '출석번호', '주민번호', '생년월일', '계좌', '보호자', '계정')
+STRONG = ('성명', '학번', '출석번호', *FIXED, '생년월일', '계좌', '보호자', '계정')
 def judge(book):
     """파일을 직접 읽어도 되는지: ('막음'|'모름'|'통과', [식별 열 종류])"""
     sheets = []
@@ -455,7 +458,7 @@ def _surely_students(book):
     for sh in book.sheets:
         if not sh.rows: continue
         t = find_table(sh)
-        if any(header_kind(x.raw) in ('학번', '주민번호') and x.type != '빈칸' for x in t.columns) or t.shape and any(k == '학번' for _, k, _ in t.shape['cols']) or _roster(sh, t) == '막음': return True
+        if any(header_kind(x.raw) in ('학번', *FIXED) and x.type != '빈칸' for x in t.columns) or t.shape and any(k == '학번' for _, k, _ in t.shape['cols']) or _roster(sh, t) == '막음': return True
     return False
 
 def _judge_loose(path, end):

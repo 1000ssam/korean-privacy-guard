@@ -2,6 +2,7 @@
 import re
 from collections import Counter
 from .people import PEOPLE
+from . import titles
 
 SUR = set('김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민나진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용예경봉사부')
 SUR2 = ('남궁', '황보', '제갈', '선우', '독고', '사공', '서문', '동방')
@@ -20,11 +21,12 @@ def name_grade(s):
     return _name_grade(re.sub(r'\s*\([^()]{1,12}\)\s*$', '', s.strip()) or s)
 def _name_grade(s):
     """0: 이름 아님, 1: 이름일 수 있음, 2: 이름 꼴이 뚜렷함. '김하양'처럼 끝 글자가 이름의 일부일 수 있어 떼기 전후를 모두 본다."""
-    s = _JOBS.sub('', _JOBS.sub('', _NUM.sub('', s.strip()).strip())).strip(); cut = _END.sub('', s).strip()
+    s = _LEAD.sub('', _JOBS.sub('', _JOBS.sub('', _NUM.sub('', s.strip()).strip())).strip()); cut = _END.sub('', s).strip()
     return max(_grade(s), _grade(cut)) if cut != s else _grade(s)
 
 # 이름 앞뒤의 직함과 도장 표시: '반정환 실장', '교장 나재윤', '표민서 (인)'
 _JOB = r'(?:대표이사|대표|이사장|이사|본부장|부장|차장|과장|실장|팀장|계장|대리|주임|사원|매니저|소장|원장|관장|점장|교장|교감|교사|교수|강사|주무관|선생님|선생|씨|님|귀하)'
+_LEAD = re.compile(r'^(?:%s)\s+(?=[가-힣]{2,4}$)' % '|'.join(sorted(titles.ALL, key=len, reverse=True)))   # '소방교 윤가람', '사무관 조은별'
 _JOBS = re.compile(r'^%s\s+|\s+%s$|(?<=[가-힣]{3})(?:선생님|님|씨)$|\s*\(인\)$' % (_JOB, _JOB))
 def _grade(s):
     m = _SP.match(s)
@@ -77,6 +79,11 @@ MOB = re.compile(r'(?<![\d-])(?:\+?82[- .]?1|01)[016789][-. )]*\d{3,4}[-. ]*\d{4
 TEL = re.compile(r'(?<![\d-])\(?0(?:2|[3-6][1-5]|70)\)?[-. ]\s*\d{3,4}[-. ]\d{4}(?!\d)')
 MAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
 ACC = re.compile(r'(?:국민|농협|축협|신한|우리|하나|기업|제일|씨티|대구|부산|경남|광주|전북|제주|수협|신협|산업|새마을(?:금고)?|우체국|카카오(?:뱅크)?|케이(?:뱅크)?|토스(?:뱅크)?|KB|NH|IBK|SC|MG)(?:은행|뱅크)?\s*[:)]?\s*\d(?:-?\d){9,15}(?!\d)', re.I)   # 은행 이름이 붙은 계좌번호
+ACC2 = re.compile(r'(?P<k>계좌(?:번호)?[^\d\n가-힣]{0,4}(?:[가-힣A-Za-z]{1,8}[^\d\n가-힣]{0,3})?)\d(?:-?\d){9,15}(?!\d)')   # '계좌'라는 말 뒤의 번호
+PASS = re.compile(r'(?<![A-Za-z0-9])M(?!(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01]))(?:\d{8}|\d{3}[A-Z]\d{4})(?![A-Za-z0-9])')   # 외교부 안내: 옛 여권 M12345678, 2021년부터 M123A4567. 'M20261227' 같은 문서 번호는 뺀다
+PASS2 = re.compile(r'(?P<k>여권\s?(?:번호)?[^\w\n]{0,4})[A-Za-z]{1,2}\d{3}[A-Za-z0-9]\d{3,4}(?![A-Za-z0-9])')
+LIC = re.compile(r'(?<![\d-])(?:1[1-9]|2[0-8])-\d{2}-\d{6}-\d{2}(?![\d-])')   # 지역 2자리(11~28)-연도 2자리-일련번호 6자리-2자리
+LIC2 = re.compile(r'(?P<k>면허\s?(?:증|번호|증\s?번호)?[^\w\n]{0,4}(?:[가-힣]{2}[\s-]?)?)\d{2}[\s-]?(?:\d{2}[\s-]?)?\d{6}[\s-]?\d{2}(?!\d)')
 ACCNO = re.compile(r'\d{2,6}-\d{2,7}-\d{2,8}(?:-\d{1,3})?')
 TEL0 = re.compile(r'0(?:2|[3-6][1-5]|70)\d{7,8}')   # 붙여 쓴 집전화
 OFFICE = re.compile(r'^(?:info|admin|help|contact|school|office|webmaster|sales|support|cs|master)', re.I)
@@ -179,7 +186,9 @@ def evidence(sheets):
             if len(v) < 9 and _PLAINNUM.match(v): continue            # 짧은 숫자에는 번호도 이름도 들어갈 수 없다. 큰 측정 자료에서 시간을 아낀다
             if RRN.search(v) and (not v.isdigit() or lab.get((0, c)) == 'birth'): pii['주민번호'] += 1
             elif MOB.search(v): pii['휴대전화'] += 1
-            if ACC.search(v): pii['계좌'] += 1
+            if ACC.search(v) or ACC2.search(v): pii['계좌'] += 1
+            if PASS2.search(v): pii['여권번호'] += 1                # '여권'이라는 말이 없으면 제품 번호와 구별되지 않아 열 단위로만 본다
+            if LIC.search(v) or LIC2.search(v): pii['면허번호'] += 1
             for m in MAIL.findall(v):
                 if not OFFICE.match(m): pii['이메일'] += 1
             for m in (list(GCN.finditer(v)) + list(NGC.finditer(v)) if len(v) <= SHORT else ()):

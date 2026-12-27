@@ -1,8 +1,9 @@
 """사용자가 대화창에 직접 적은 '원본 허용 파일이름'만 그 대화에서 연다.
 규칙에 예외를 늘리는 대신, 개인정보로 보이면 일단 막고 여는 결정은 사람이 한다.
-이 문구는 사람이 입력한 글에서만 찾는다. 연결부(adapters)가 그런 글만 넘겨야 한다. 주민등록번호가 든 파일은 허용해도 열지 않는다."""
+이 문구는 사람이 입력한 글에서만 찾는다. 연결부(adapters)가 그런 글만 넘겨야 한다. 주민등록번호·여권번호·운전면허번호가 든 파일은 허용해도 열지 않는다."""
 import hashlib, os, re, time
 from . import guard as g
+from .tables import FIXED
 SAY = '원본 허용 파일이름'
 CLOUD = '클라우드'                                                    # 인터넷에서 가져온 표. 이름을 짚을 수 없어 대화 단위로 허용한다
 _HEAD = re.compile(r'^\s*원본\s*허용\s*[:：]?\s+(.+)$')
@@ -37,7 +38,7 @@ def decide(prompt, cwd):
     for n in names:
         if n == CLOUD: ok.append(CLOUD); notes.append('인터넷에서 가져온 표: 이 대화에서 그대로 볼 수 있습니다'); continue
         p, why = find(n, cwd)
-        if p and '주민번호' in g.judged(p)[1]: p, why = None, '주민등록번호가 들어 있어 허용해도 열지 않습니다'
+        if p and set(FIXED) & set(g.judged(p)[1]): p, why = None, '주민등록번호나 여권번호, 운전면허번호가 들어 있어 허용해도 열지 않습니다'
         if p: ok.append(p); notes.append('%s: 이 대화에서 직접 열 수 있습니다' % n)
         else: notes.append('%s: %s' % (n, why))
     return ok, notes

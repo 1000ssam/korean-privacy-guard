@@ -498,7 +498,7 @@ def write(path, version, items, sheet=None, column=None, new_column=None, append
     if empty: res['아직 빈 줄'] = _ranges(empty); res['이어 쓰기'] = '남은 줄은 같은 path·version에 append_to로 이 사본 경로를 적어 이어서 넣으세요.'
     if book.kind in MOVED: enc = '원본이 %s이라 사본은 새 xlsx로 만들었습니다. 값·날짜 표시·병합·열 너비·숨긴 시트는 옮겼고, 글꼴·색·테두리·그림·차트·메모·매크로·인쇄 설정은 옮기지 않았습니다.%s 원본의 모양이 필요하면 사본의 %s열을 복사해 원본의 같은 줄에 붙여 넣으면 된다고 사용자에게 알리세요.' % (MOVED[book.kind], ' 수식 %d칸은 계산된 값만 넣었습니다.' % sum(len(x.formulas) for x in _sheets(book)) if any(x.formulas for x in book.sheets) else '', col_name(c))
     elif not dst and _suffix(book, data) != ext(p): enc = ' '.join(x for x in (_origin(book), enc) if x)
-    marks = [r for r, v in todo.items() if re.search(r'\[(?:본인|타인|이름|전화번호|주민번호|이메일|계좌)\]', v)]
+    marks = [r for r, v in todo.items() if re.search(r'\[(?:본인|타인|이름|전화번호|주민번호|여권번호|면허번호|이메일|계좌)\]', v)]
     if marks: enc = ' '.join(x for x in (enc, '넣은 글에 [본인], [타인] 같은 가림 표시가 남아 있습니다(%s번째 줄). 고칠지 사용자에게 확인하세요.' % _ranges(marks)) if x)
     if enc: res['알림'] = enc
     return res

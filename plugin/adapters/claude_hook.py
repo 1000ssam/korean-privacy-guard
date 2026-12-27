@@ -55,7 +55,10 @@ def after(d):
     from stg import allow, guard as g
     allow.recall(d.get('session_id') or '')
     if allow.CLOUD in g.ALLOWED: return
-    try: text = incoming.check(old)
+    full = old.get('persistedOutputPath') if isinstance(old, dict) else None      # 결과가 크면 앞부분만 오고 전체는 파일에 있다
+    try:
+        if full and os.path.isfile(full) and os.path.getsize(full) < 50_000_000: old = {**old, 'stdout': open(full, encoding='utf-8', errors='replace').read()}
+        text = incoming.check(old)
     except Exception as e: text = FAIL % type(e).__name__
     if text: say({'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'updatedToolOutput': shaped(old, text)}})
 

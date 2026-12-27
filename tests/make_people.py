@@ -12,6 +12,7 @@ for r in csv.DictReader(open(sys.argv[1], encoding='utf-8-sig')):
     n, d = r['공통표준용어명'], r['공통표준용어설명']; s = n[:-1]
     if not n.endswith('명') or n.endswith('성명') or not r['공통표준도메인명'].startswith('명') or NOT.search(s) or not re.search(r'(?:자|인|주|원|사|관|부모|장)$', s): continue
     if re.search(r'사람|(?:담당자|대표자|주인|식구|승무원|직원|이사|환자|의사|보호자|배우자|구성원|사용자|결재자|채무자|상관|자연인|삼자|수신자|쪽|여자|어머니|가진 자|있는 자|창작한 자)[^.]{0,20}이름', d): got.add(s)
+got |= {s[1:] for s in got if s[0] == '피' and len(s) >= 4}                              # 피신청인 → 신청인
 base = sorted(s for s in got if not any(s[i:] in got for i in range(1, len(s) - 1)))          # '거래처담당자'는 '담당자'로 끝나므로 '담당자'만 둔다
 sys.path.insert(0, str(Path(__file__).parents[1] / 'plugin')); sys.dont_write_bytecode = True
 from stg import words as W

@@ -59,3 +59,38 @@ def test_antigravity_and_codex(box, tmp_path):
     o = json.loads(agy_raw(e).stdout); assert set(o) == {'overwriteResult'}; clean(o['overwriteResult']); assert json.loads(agy_raw({**e, 'lastUserInput': '원본 허용 클라우드'}).stdout) == {} and json.loads(agy_raw({**e, 'result': '안녕'}).stdout) == {}
     c = {'session_id': 'x', 'cwd': str(box), 'hook_event_name': 'PostToolUse', 'tool_name': 'mcp__sheets__get', 'tool_input': {}, 'tool_response': {'content': [{'type': 'text', 'text': text}]}}
     o = json.loads(cx_raw(c).stdout); assert o['decision'] == 'block'; clean(o['reason']); assert not cx_raw({**c, 'tool_response': {'content': []}}).stdout.strip()
+
+# ---------- 진짜 구글·노션에서 받은 꼴(2026-12-27) ----------
+REAL = [['신청인', '연락처', '구분', '점수', '내용'], ['윤가람', '010-0000-1234', '서류 접수', '72', '조은별과 함께 방문함'], ['조은별', '010-0000-5678', '상담', '81', '대신 접수함'], ['쩐 반 남', '010-0000-7890', '상담', '77', '통역을 요청함']]
+def saved(t): return [l for l in t.splitlines() if l.endswith(('.csv', '.xlsx'))]
+def test_cli_json_after_a_notice_is_one_table(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
+    t = I.check({'stdout': 'Using keyring backend: file\n' + json.dumps({'majorDimension': 'ROWS', 'range': 'A1:E10', 'values': REAL}, ensure_ascii=False, indent=2)}); assert t and len(saved(t)) == 1
+    v, bad = call('view', {'path': saved(t)[0]}); assert not bad and len(v['자료']) == 3 and set(v['열'].values()) == {'구분', '점수', '내용'}, v
+
+def test_notion_rows_with_a_person_word_header(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
+    rows = [{'url': 'https://app.notion.com/p/%d' % i, 'createdTime': '2026-12-27T04:54:00Z', '점수': r[3], '내용': r[4], '구분': r[2], '신청인': r[0]} for i, r in enumerate(REAL[1:])]
+    t = I.check([{'type': 'text', 'text': json.dumps({'results': rows, 'has_more': False}, ensure_ascii=False)}]); assert t; v, bad = call('view', {'path': saved(t)[0]}); assert not bad and '신청인' not in v['열'].values() and len(v['자료']) == 3, v
+
+FILES = {'files': [{'id': 'a%d' % i, 'title': t, 'mimeType': 'application/vnd.google-apps.spreadsheet', 'owner': 'someone@example.com', 'parentId': 'p', 'viewUrl': 'https://docs.google.com/x', 'modifiedTime': '2026-12-27T04:53:50Z'} for i, t in enumerate(['예산안', '접수 양식', '회의록'])]}
+def test_file_list_is_not_blocked_by_its_owner():
+    assert I.check(FILES) is None and I.check([{'type': 'text', 'text': json.dumps(FILES, ensure_ascii=False)}]) is None
+    snip = json.loads(json.dumps(FILES)); snip['files'][0]['contentSnippet'] = '| ' + ' |\n| '.join(' | '.join(r) for r in REAL) + ' |'; assert I.check(snip)
+def test_column_names_alone_pass(): assert I.check({'schema': [{'name': n} for n in REAL[0]]}) is None
+
+@pytest.mark.parametrize('where', ['s/tool-results/x.txt', 'brain/a/.system_generated/steps/4/output.txt', 's/tool-results/x.json'])
+def test_big_result_saved_by_the_agent_is_guarded(where, monkeypatch, tmp_path):
+    from stg import guard as G
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path)); p = tmp_path / where; p.parent.mkdir(parents=True)
+    p.write_text('Using keyring backend: file\n' + json.dumps({'values': REAL}, ensure_ascii=False, indent=2), encoding='utf-8'); d = G.check_file(str(p)); t = G.explain(d, {})
+    assert d.block and len(saved(t)) == 1 and not call('view', {'path': saved(t)[0]})[1] and G.check_shell('cat "%s"' % p, str(tmp_path), 'cli.py', False).block; assert saved(G.explain(G.check_file(str(p)), {})) == saved(t)
+    p.write_text('build ok\n' * 50, encoding='utf-8'); assert not G.check_file(str(p)).block; q = tmp_path / '설정.json'; q.write_text(json.dumps({'values': REAL}), encoding='utf-8'); assert not G.check_file(str(q)).block
+
+def test_cut_output_keeps_whole_rows(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path)); s = 'notice\n' + json.dumps({'range': 'A1', 'values': REAL}, ensure_ascii=False, indent=2); t = I.check(s[:s.index('쩐 반 남') + 30])
+    assert len(saved(t)) == 1; v, bad = call('view', {'path': saved(t)[0]}); assert not bad and len(v['자료']) == 2
+def test_whole_output_is_read_from_the_saved_file(monkeypatch, tmp_path):
+    s = 'notice\n' + json.dumps({'values': REAL}, ensure_ascii=False, indent=2); p = tmp_path / 'full.txt'; p.write_text(s, encoding='utf-8'); env = {**os.environ, 'HOME': str(tmp_path), 'USERPROFILE': str(tmp_path)}
+    r = raw_hook({'hook_event_name': 'PostToolUse', 'tool_name': 'Bash', 'tool_input': {'command': 'gws sheets get'}, 'tool_response': {'stdout': s[:90], 'stderr': '', 'interrupted': False, 'persistedOutputPath': str(p)}, 'cwd': str(tmp_path), 'session_id': 't'}, env=env)
+    t = json.loads(r.stdout)['hookSpecificOutput']['updatedToolOutput']['stdout']; assert len(saved(t)) == 1 and len(open(saved(t)[0], encoding='utf-8-sig').read().splitlines()) == 4 and '윤가람' not in t

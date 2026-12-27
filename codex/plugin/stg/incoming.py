@@ -26,12 +26,15 @@ def _leaf(v, d=0):
     else: got = [_leaf(x, d + 1) for x in v[:50]]
     return ' '.join(dict.fromkeys(x for x in got if x))[:2000]
 
+_LISTING = {'mimetype', 'viewurl', 'webviewlink', 'resourceuri', 'parentid'}
+_OWNER = re.compile(r'owner|user|creator|author|sharedwith|email', re.I)
 def _record(o):
     """한 사람(한 줄)의 자료인 사전이면 {열 이름: 값}."""
     if not isinstance(o, dict): return None
     if isinstance(o.get('properties'), dict): o = o['properties']
     elif isinstance(o.get('fields'), dict): o = o['fields']
-    r = {str(k): _leaf(v) for k, v in o.items() if not META.match(str(k))}; r = {k: v for k, v in r.items() if v}
+    listing = len(_LISTING & {str(k).lower() for k in o}) >= 2      # 드라이브의 파일 목록. 파일 주인의 메일 주소 때문에 검색까지 막히지 않게 한다. 미리보기 글은 따로 살핀다
+    r = {str(k): _leaf(v) for k, v in o.items() if not META.match(str(k)) and not (listing and _OWNER.search(str(k)))}; r = {k: v for k, v in r.items() if v}
     return r or None
 
 def _from_records(rs):
@@ -63,6 +66,18 @@ def _split(text):
         flush(block, sep)
     return out
 
+def _cut_rows(s):
+    """끝이 잘린 JSON에서 온전한 줄까지만 살린다: {"values": [[칸…], [칸…], [칸"""
+    m = re.search(r'"(?:values|rows|data)"\s*:\s*\[\s*(?=\[)', s); out = []; dec = json.JSONDecoder()
+    i = m.end() if m else len(s)
+    while i < len(s) and s[i] == '[':
+        try: r, i = dec.raw_decode(s, i)
+        except (ValueError, RecursionError): break
+        out.append([_leaf(c) for c in r]); g = re.compile(r'\s*,\s*').match(s, i)
+        if not g: break
+        i = g.end()
+    return out if len(out) >= 2 else None
+
 def found(value, depth=0, room=None):
     """결과 속의 표들과 엑셀 파일들: [('rows', [[칸…]…]) | ('file', bytes)]"""
     room = room if room is not None else [400]; out = []
@@ -74,6 +89,13 @@ def found(value, depth=0, room=None):
         if s[0] in '[{':
             try: return found(json.loads(s), depth + 1, room)
             except (ValueError, RecursionError): pass
+        for m in list(re.finditer(r'(?m)^[\[{]', s))[:5] if '<properties>' not in s else ():             # 앞에 안내 글이 붙은 여러 줄 JSON(명령줄 도구의 출력)
+            if m.start() == 0: continue
+            try: v, end = json.JSONDecoder().raw_decode(s, m.start())
+            except (ValueError, RecursionError): continue
+            if end - m.start() > 40: return found(v, depth + 1, room) + found(s[end:], depth + 1, room)
+        cut = _cut_rows(s)
+        if cut: return [('rows', cut)]
         if re.match(r'UEsDB|0M8R4K', s) and re.fullmatch(r'[A-Za-z0-9+/=\s]+', s[:4000]):
             try: return [('file', base64.b64decode(re.sub(r'\s', '', s)))]
             except (binascii.Error, ValueError): return out
@@ -138,8 +160,11 @@ def keep(items):
             p = fresh(d, stem, '.xlsx' if sniff(x[:4096]) == 'zip' else '.xls')
             with open(p, 'wb') as f: f.write(x)
         else:
-            p = fresh(d, stem, '.csv')
-            with open(p, 'w', encoding='utf-8-sig', newline='') as f: csv.writer(f).writerows(x)
+            f = io.StringIO(newline=''); csv.writer(f).writerows(x); blob = f.getvalue().encode('utf-8-sig')
+            same = next((q for q in (os.path.join(d, n) for n in os.listdir(d)) if q.endswith('.csv') and os.path.getsize(q) == len(blob) and open(q, 'rb').read() == blob), None)
+            p = same or fresh(d, stem, '.csv')
+            if not same:
+                with open(p, 'wb') as f: f.write(blob)
         out.append(p)
     return out
 
@@ -156,5 +181,5 @@ def check(value):
     try: files = keep(hits)
     except OSError: return s + '내 컴퓨터에 저장하지 못했습니다. 사용자에게 엑셀(xlsx)로 내려받아 달라고 하고, 그 파일을 schema와 view로 다루세요. 같은 내용을 다른 방법으로 다시 가져오지 마세요.'
     return s + ('대신 내 컴퓨터에 저장했습니다:\n%s\n이 파일을 schema와 view로 열면 이름 등을 뺀 내용으로 이어서 일할 수 있습니다. 가져온 만큼만 저장되므로 빠진 줄이 없는지 줄 수를 확인하세요. '
-                '사용자에게 저장한 위치를 알리고, 일이 끝나면 지우도록 안내하세요. 같은 내용을 다른 방법으로 다시 가져오지 마세요. '
+                '사용자에게 저장한 위치를 알리고, 일이 끝나면 지우도록 안내하세요. 검색 결과처럼 일부만 왔으면 원래 표를 평소처럼 가져와 이어 가세요(그 결과도 똑같이 검사합니다). 가려진 이름을 보려고 다른 방법으로 다시 가져오지는 마세요. '
                 '이름 자체가 꼭 필요한 일일 때만, 사용자가 대화창 첫 줄에 직접 "원본 허용 클라우드"라고 입력하면 이 대화에서 가져온 표를 그대로 볼 수 있다고 알리세요.' % '\n'.join(files))

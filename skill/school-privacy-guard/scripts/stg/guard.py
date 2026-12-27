@@ -109,11 +109,23 @@ def in_results(path):
         d = n
     return False
 
+SAVED = re.compile(r'/tool-results/|/\.system_generated/|/tool_outputs?/')          # 에이전트가 큰 도구 결과를 스스로 저장해 두는 곳
+def _saved_result(path):
+    """인터넷에서 가져온 결과가 커서 에이전트가 파일로 저장해 둔 경우: 표에 개인정보가 있으면 표만 따로 저장하고 그 위치를 알린다."""
+    from . import allow, incoming
+    if allow.CLOUD in ALLOWED or os.path.getsize(path) > 50_000_000: return None
+    try: raw = open(path, 'rb').read(); t = incoming.check(next((raw.decode(c) for c in ('utf-8-sig', 'cp949') if incoming._ok(raw, c)), raw.decode('utf-8', 'replace')))
+    except Exception as x: t = '[학교 개인정보 보호기] 저장된 결과를 살피다가 오류(%s)가 나서 막았습니다. 범위를 줄여 다시 가져오세요.' % type(x).__name__
+    return Decision(True, t, hint='saved') if t else None
+
 def check_file(path, new=None):
     """존재하는 파일 하나를 직접 읽어도 되는지."""
     if os.path.isdir(path) or not os.path.exists(path): return Decision()
     e = ext(path)
     if os.path.basename(path).startswith('~$') or _allowed(path): return Decision()
+    if e not in TABLE and SAVED.search(path.replace(os.sep, '/')):
+        d = _saved_result(path)
+        if d: return d
     if e not in TABLE + MAYBE:
         return Decision(True, '개인정보가 든 표로 만든 결과 폴더의 파일입니다', hint='result') if in_results(path) and os.path.basename(path) not in (MARK, OLD_MARK) else Decision()
     v, why = judged(path, new)
@@ -217,7 +229,7 @@ def scan_text(text, cwd, extra=(), args=(), code=True):
                 for b in (cwd, os.path.expanduser('~')):
                     p = v if os.path.isabs(v) else os.path.join(b, v)
                     if s not in ('.', '/', '\\', '*') and os.path.isdir(p) and len(dirs) < 12: dirs.append(p)
-                    elif os.path.isfile(p) and ext(p) not in TABLE and (in_results(p) or ext(p) in MAYBE):
+                    elif os.path.isfile(p) and ext(p) not in TABLE and (in_results(p) or ext(p) in MAYBE or SAVED.search(p.replace(os.sep, '/'))):
                         d = check_file(p)
                         if d.block: return d
     for a in args:
@@ -350,7 +362,7 @@ def _files_from(args, cwd):
             p = v if os.path.isabs(v) else os.path.join(cwd, v)
             if os.path.isfile(p): out.append(p)
             elif re.search(r'[*?\[]', v): out += [f for f in G.iglob(p) if os.path.isfile(f)]
-    return [f for f in dict.fromkeys(out) if ext(f) in TABLE + MAYBE or in_results(f)]
+    return [f for f in dict.fromkeys(out) if ext(f) in TABLE + MAYBE or in_results(f) or SAVED.search(f.replace(os.sep, '/'))]
 
 def _opts(args, vals):
     """낱말들을 [(옵션, 값)]과 나머지로 나눈다. vals는 값을 받는 옵션."""
@@ -839,6 +851,7 @@ def check_prompt(prompt, cwd):
 
 def explain(d, names, allow=False):
     """에이전트에게 보여 줄 안내문. names는 도구 이름 {schema, view, run, write, save_original}."""
+    if d.hint == 'saved': return d.why
     k = '' if not d.kinds else ' (%s)' % ', '.join(d.kinds[:5])
     s = '[학교 개인정보 보호기] %s%s. 그래서 직접 읽는 것을 막았습니다.\n' % (d.why, k)
     if d.hint == 'search': return s + '개인정보가 없는 곳에서 찾는 중이라면 CSV와 xls를 빼고 다시 찾으세요. 예: 검색 도구 glob에 "!*.{csv,xls}", rg는 -g "!*.csv" -g "!*.xls", grep은 --exclude="*.csv" --exclude="*.xls", git diff는 -- . ":!*.csv" ":!*.xls". 확장자가 대문자이거나 tsv·cell이면 그것도 같은 방법으로 빼고, 찾을 폴더나 파일을 좁혀 적어도 됩니다.'

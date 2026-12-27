@@ -46,4 +46,7 @@ def open_columns(path, columns, elicit=None):
     if not yes: return {'열리지 않음': '사용자가 고른 열이 없습니다. 같은 열을 다시 묻지 말고, 가려진 채로 할 수 있는 일을 이어 가세요.'}
     who = allow.asker(p)
     if not who: return {'열리지 않음': '어느 대화의 요청인지 확인하지 못해 열지 않았습니다. 훅이 돌고 있는지 확인하도록 사용자에게 알리세요.'}
-    allow.remember_columns(who, p, [n for _, n in yes]); return {'열림': [c for c, _ in yes], '안내': '이 대화에서 view로 볼 수 있습니다. view를 다시 부르세요.'}
+    allow.remember_columns(who, p, [n for _, n in yes]); 
+    shut = [c for c, n, _ in items if (c, n) not in yes]; out = {'열림': [c for c, _ in yes], '안내': '이 대화에서 view로 볼 수 있습니다. view를 다시 부르세요.'}
+    if shut: out['계속 가림'] = shut; out['안내'] += " '계속 가림'에 든 열은 사용자가 창에서 보고 가려 두기로 정한 것입니다. 다시 묻지 말고, 답에는 가려 두었다고만 적으세요."
+    return out

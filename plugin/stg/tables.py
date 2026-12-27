@@ -41,6 +41,12 @@ def safe_label(text):
     if not known and unknown: return '모르는 이름', False
     return s or '(기호)', not unknown and bool(known or s)
 
+def title_label(text):
+    """AI에게 보여 줄 열 이름. '부두이름', '선박번호'처럼 끝말로 열 이름임이 분명하면 모르는 낱말이어도 그대로 보여 준다. 앞말이 사람 이름 같으면 가린다."""
+    s, ok = safe_label(text); v = text.strip(); m = re.fullmatch(r'([가-힣]{1,8}?)\s?(이름|명칭|번호)', v)
+    if ok or not m or W.name_grade(m[1]) == 2 or W.name_grade(m[1]) and len(m[1]) > 2 or len(v) <= 3 and v[0] in W.SUR: return s, ok
+    return v, ok
+
 # ---------- 식별 열 이름 ----------
 THING = re.compile(r'(?:제품|상품|파일|물품|품목|꽃|책|도서|팀|모둠|조|동아리|과목|강좌|단체|기관|업체|학교|대학|작품|행사|활동|프로그램|프로젝트|시설|부서|악기|동물|식물|색|곡|영화|장치|기기|과제|주제|단원|식당|메뉴|자격증|대회|(?<!대)상)(?:의)?(?:이름|명)')
 OPINION = re.compile(r'의견|내용|요청|희망|동의|면담|상담|바라는|여부|위치|선물|발송|한마디|소감|참여|총회|회차|만족')
@@ -321,7 +327,7 @@ def find_table(sh):
     t.header = header; cols = sorted(set(grid) | {c for r in t.data for c in rows[r]})
     for c in cols:
         x = Column(); x.c = c; parts = grid.get(c, []); x.raw = ' / '.join(parts); vals = _sample([rows[r][c] for r in t.data if c in rows[r]])
-        lab = [safe_label(p) for p in parts]; x.label = ' / '.join(a for a, _ in lab) or '이름 없는 열'; x.known = bool(lab) and all(b for _, b in lab)
+        lab = [title_label(p) for p in parts]; x.label = ' / '.join(a for a, _ in lab) or '이름 없는 열'; x.known = bool(lab) and all(b for _, b in lab)
         x.type = value_type(vals); hk = next((k for k in [header_kind(x.raw)] + [header_kind(p) for p in reversed(parts)] if k), None); vk = value_kind(vals)
         if vk in ('전화번호', '주민번호', '여권번호') and _THING_ID.search(W.N(x.raw)) and all(re.fullmatch(r'[1-9]\d+|M\w+', v) for v in vals): vk = None   # 숫자만으로는 물건 번호와 구별되지 않는다. 열 이름이 물건 번호라고 하면 그것을 따른다
         if hk == '성명?': hk = '성명' if not vals or sum(map(_person_like, vals)) >= .3 * len(vals) and (vk or len(set(vals)) >= .5 * len(vals) or any(W.name_grade(v) for v in vals)) else None

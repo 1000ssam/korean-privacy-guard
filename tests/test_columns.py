@@ -47,3 +47,7 @@ def test_short_phrase(isle, box, say, ok):
     allow.seen('가', {'path': isle}, str(box)); p, cols, _ = allow.decide_columns(say, str(box), '가'); assert bool(cols) == ok and (p == isle if ok else True)
     assert allow.decide_columns(say, str(box), '나')[1] == []
 def test_short_phrase_opens_two_columns(isle, box): allow.seen('가', {'path': isle}, str(box)); assert len(allow.decide_columns('섬이름, 관리자 연락처 허용', str(box), '가')[1]) == 2
+@pytest.mark.parametrize('title, shown', [('섬이름', '섬이름'), ('부두이름', '부두이름'), ('선박 번호', '선박 번호'), ('윤가람이름', '모르는 이름'), ('김이름', '모르는 이름'), ('윤가람', '모르는 이름'), ('윤가람 번호', '□ 번호')])
+def test_column_titles_shown_to_ai(title, shown):
+    from stg.tables import title_label
+    assert title_label(title)[0] == shown

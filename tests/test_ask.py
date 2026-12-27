@@ -28,7 +28,7 @@ yes = lambda **c: {'result': {'action': 'accept', 'content': c}}
 def after(isle, box, session): allow.grant(allow.columns_of(session), {'path': isle}, str(box)); return see(isle)
 
 def test_chosen_column_opens_only_here(isle, box):
-    r, asked = ask(isle, box, yes(column_1='show', column_2='hide'), ['섬이름', '관리자 연락처']); assert r['열림'] == ['섬이름']; t = after(isle, box, '가'); assert '은빛도' in t and '010-0000' not in t and '은빛도' not in after(isle, box, '나')
+    r, asked = ask(isle, box, yes(column_1='show', column_2='hide'), ['섬이름', '관리자 연락처']); assert r['열림'] == ['섬이름'] and r['계속 가림'] == ['관리자 연락처'] and '다시 묻지 말고' in r['안내']; t = after(isle, box, '가'); assert '은빛도' in t and '010-0000' not in t and '은빛도' not in after(isle, box, '나')
     q = asked[0]; assert '섬현황.xlsx' in q['message'] and 'AI 서비스로 전송' in q['message'] and '보여 줄 열을 골라' in q['message'] and all(sum(2 if ord(ch) > 0x1100 else 1 for ch in l) <= 80 for l in q['message'].splitlines()) and '계속 가리기로 두세요' in q['message'] and q['message'].count('\n') == 2 and '은빛도' not in json.dumps(q, ensure_ascii=False)
     f = q['requestedSchema']['properties']; assert [x['title'] for x in f.values()] == ['섬이름', '관리자 연락처'] and all(x['default'] == 'hide' and [o['title'] for o in x['oneOf']] == ['계속 가리기', 'AI에게 보여 주기'] for x in f.values()) and '실제 개인정보로' in f['column_2']['description'] and '아닐 때만' in f['column_1']['description']
 @pytest.mark.parametrize('reply', [yes(), yes(column_1='hide'), yes(column_1=True), {'result': {'action': 'decline'}}, {'result': {'action': 'cancel'}}, {'error': {'code': -1, 'message': 'x'}}, {'result': {'action': 'accept'}}])

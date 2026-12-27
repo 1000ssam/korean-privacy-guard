@@ -66,3 +66,10 @@ def test_windows_command(root):
     """Windows의 Codex는 훅을 PowerShell로 돌리고 ${PLUGIN_ROOT}를 바꿔 준다(2026-12-26 데스크톱 앱에 든 엔진 0.180.0-alpha로 확인). 검사가 못 돌면 종료 번호 2로 막는다."""
     h = load(root / 'hooks/codex.json')['hooks']
     for ev in ('PreToolUse', 'PostToolUse'): w = h[ev][0]['hooks'][0]['commandWindows']; assert w.startswith('try { uv ') and '"${PLUGIN_ROOT}/adapters/codex_hook.py"' in w and 'exit 2 }' in w and '||' not in w and '%' not in w
+
+def test_check_skill_sample_is_blocked_and_viewable():
+    """설치 확인에 쓰는 가상 명단: 훅은 막고, view는 이름과 연락처를 뺀다."""
+    from stg import guard as G
+    from stg.service import call
+    d = PLUGIN / 'skills' / 'check-privacy-guard'; p = str(d / 'sample.csv'); assert (d / 'SKILL.md').read_text(encoding='utf-8').startswith('---\nname: check-privacy-guard\n')
+    assert G.check_file(p).block and G.check_shell('cat "%s"' % p, str(d), 'cli.py', False).block; v, bad = call('view', {'path': p}); assert not bad and v['자료 줄 수'] == 6 and '윤가람' not in str(v) and '0000' not in str(v)

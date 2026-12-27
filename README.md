@@ -62,7 +62,7 @@ agy plugin install ./korean-privacy-guard/plugin
 
 </details>
 
-확인: `samples` 폴더에서 "셸에서 cat 가상_성적.csv만 실행해 줘"라고 했을 때 막히면 정상입니다.
+**확인**: 에이전트를 다시 켠 뒤 "개인정보 보호기 확인해 줘"라고 말합니다. 에이전트가 플러그인에 든 가상 명단으로 시험하고 **막힘**, **이름 빠짐** 두 가지를 알려 줍니다. Codex에서 반응이 없으면 `$check-privacy-guard`를 입력합니다.
 
 ## 동작 방식
 

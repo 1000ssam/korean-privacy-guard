@@ -19,7 +19,7 @@ _SP = re.compile(r'^([가-힣]{1,2})\s+([가-힣]{1,3})$')
 
 def name_grade(s):
     """'김종민(원고)'처럼 뒤에 괄호가 붙은 것은 괄호 앞만 본다."""
-    s = s.strip(); m = re.fullmatch(r'([^()]{1,20}?)\s*\(([^()]{1,30})\)', s)
+    s = s.strip().lstrip('故').strip(); m = re.fullmatch(r'([^()]{1,20}?)\s*\(([^()]{1,30})\)', s)
     if m: return _name_grade(m[1])                                 # '윤가람(원고)', '윤가람(NH20731)'
     return _name_grade(re.sub(r'(?<=[가-힣]{3})\s+[A-Z]$', '', s))                                      # '윤가람 T'
 def _name_grade(s):
@@ -71,7 +71,7 @@ L_PUBLIC = re.compile(r'^(?:인물|인물명|위인|작가|저자|왕|왕명|화
 L_SID = re.compile(r'^(?:학번|학적번호|수험번호|개인번호|학생번호|학생코드|학생id|studentid|sid|학번이름|학번성명|학년반번호)$')
 L_SURE = re.compile(r'(?<![속독특])성명|학생명|학생이름|성함|보호자명|학부모명|studentname|fullname')   # 사람 말고는 쓰지 않는 열 이름
 L_PHONE = re.compile(r'연락|전화|휴대|핸드폰|폰번호|^h\.?p|phone|mobile|^tel|^비상$|^긴급$')
-L_BIRTH = re.compile(r'생년월일|(?<![발재])생일|출생|태어난|생년$|^생년|birth|^dob$|주민(?:등록)?번호|^주민(?:등록)?$')
+L_BIRTH = re.compile(r'생년월일|출산(?:예정)?일|(?<![발재])생일|출생|태어난|생년$|^생년|birth|^dob$|주민(?:등록)?번호|^주민(?:등록)?$')
 L_ADDR = re.compile(r'주소|거주(?!자|인)|사는곳|address|집$')
 L_MAIL = re.compile(r'이메일|메일|mail')
 ORG = re.compile(r'(?:학교|고등|중학|초등|기관|업체|상호|회사|상사|센터|교육청|병원|주식|거래처|공급|대표전화|교육지원청|도서관|박물관|지점|업소|매장|식당)')

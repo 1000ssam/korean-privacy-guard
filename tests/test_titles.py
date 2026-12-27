@@ -40,3 +40,8 @@ def test_name_shaped_columns_in_people_tables(head, vals, box):
 def test_other_three_letter_columns_stay(head, vals, box):
     rows = [['성명', '연락처', head]] + [[n, '010-0000-%d' % (1300 + i), v] for i, (n, v) in enumerate(zip(['윤서진', '조하늘', '한보람', '서유림', '배나래'], vals))]
     v, bad = call('view', {'path': str(S.book(box / 'a.xlsx', {'표': rows}))}); assert not bad and vals[0] in str(v['자료'])
+
+def test_names_of_the_dead_and_due_dates(box):
+    p = S.book(box / '상속.xlsx', {'S': [['피상속인', '관계', '비고'], ['故 윤가람', '장남', '윤가람 명의 토지'], ['故 조은별', '차녀', '서류 보완'], ['故 한도윤', '장남', '조은별 씨 통장']]})
+    v, bad = call('view', {'path': str(p)}); assert not bad and not any(n in str(v) for n in ('윤가람', '조은별', '한도윤')), v
+    assert header_kind('출산예정일') == '생년월일' and header_kind('출하예정일') is None

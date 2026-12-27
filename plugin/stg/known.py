@@ -28,7 +28,7 @@ def _key(v): return re.sub(r'\s', '', unicodedata.normalize('NFC', v)).lower()
 def _names(v):
     """한 칸에 든 이름들. 앞뒤 번호·직함·괄호는 뗀다."""
     for x in _SPLIT.split(v)[::2]:
-        x = re.sub(r'\s*\([^)]*\)\s*$', '', x).strip(); m = re.fullmatch(r'[\d\s학년반번.)\-_:]*(\D+)', x); x = W._JOBS.sub('', (m[1] if m else x).strip()).strip()
+        x = re.sub(r'\s*\([^)]*\)\s*$', '', x).strip().lstrip('故').strip(); m = re.fullmatch(r'[\d\s학년반번.)\-_:]*(\D+)', x); x = W._JOBS.sub('', (m[1] if m else x).strip()).strip()
         if len(x) <= 30 and x not in VOC and x not in W.NOT and (re.fullmatch(r'[가-힣]{2,8}|[가-힣]{1,8}(?: [가-힣]{1,8}){1,4}', x) and len(_key(x)) >= 2 or re.fullmatch(r"[A-Za-z][A-Za-z.'\-]*(?: [A-Za-z][A-Za-z.'\-]*){0,3}", x) and len(x) >= 4): yield x
 def _given(n):
     """성을 뺀 이름. 외국 이름은 띄어 쓴 조각."""

@@ -157,4 +157,4 @@ AI가 만든 작은 가상 표라 실제 파일에서는 더 놓칠 수 있습�
 
 ## 라이선스
 
-[MIT](LICENSE) 라이선스를 따릅니다. 낱말 목록의 출처는 행정안전부 [공공데이터 공통표준용어](https://www.data.go.kr/data/15156379/fileData.do)와 [공통표준단어](https://www.data.go.kr/data/15156439/fileData.do), 국립국어원 [한국어 학습용 어휘 목록](https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70)(공공누리 제1유형)입니다. 한셀 견본 일부는 [Untack](https://github.com/LimePencil/untack)의 MIT 자료입니다. 직함 목록은 [ko-pii](https://github.com/Marker-Inc-Korea/ko-pii)의 MIT 자료를 참고했습니다.
+[MIT](LICENSE) 라이선스를 따릅니다. 낱말 목록의 출처는 행정안전부 [공공데이터 공통표준용어](https://www.data.go.kr/data/15156379/fileData.do)와 [공통표준단어](https://www.data.go.kr/data/15156439/fileData.do), 국립국어원 [한국어 학습용 어휘 목록](https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70)(공공누리 제1유형)입니다. 한셀 견본 일부는 [Untack](https://github.com/LimePencil/untack)의 MIT 자료입니다. 직함 목록은 공무원·교원 관련 법령, 경기도교육청 직종표, [ko-pii](https://github.com/Marker-Inc-Korea/ko-pii)의 MIT 자료에서 옮겼습니다. 목록별 개수와 직접 정한 낱말은 [낱말 목록의 출처](docs/accuracy.md#낱말-목록의-출처)에 있습니다.

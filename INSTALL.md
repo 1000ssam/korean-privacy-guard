@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | Claude Code(터미널, 데스크톱 앱 코드 탭의 Local), Codex, ChatGPT 데스크톱 앱(내 컴퓨터에서 도는 작업), 안티그래비티 | 플러그인(1~3번) | 직접 열기 막기, 가리기 |
 | 일반 채팅에 사용자 컴퓨터의 폴더를 연결했고, 그 폴더를 읽는 셸이 있음 | 스킬판(4번) | 가리기. 셸이 사용자 컴퓨터에서 돌면 가린 결과만 AI로 전달됨 |
-| 그 밖의 일반 채팅(Claude, ChatGPT 등), 클라우드에서 도는 작업(제미나이 작업 등) | 스킬판(4번) | 가리기. 첨부한 원본은 이미 서버에 올라가 있음 |
+| 명령을 실행할 수 있는 그 밖의 채팅, 클라우드에서 도는 작업 | 스킬판(4번) | 가리기. 첨부한 원본은 이미 서버에 올라가 있음 |
 | 명령을 실행할 수 없는 채팅 | 없음 | 위의 다른 곳에서 쓰도록 안내 |
 
 훅(직접 열기를 강제로 막는 장치)과 가리는 프로그램은 따로 돕니다. 훅이 없는 곳에서도 가리는 프로그램은 작동합니다.
@@ -76,7 +76,7 @@ agy plugin install ./korean-privacy-guard/plugin
 
 사용자의 Windows나 Mac에 설치하는 것이 아닙니다. **표 파일을 읽는 셸**의 임시 폴더에 내려받아 바로 씁니다. uv는 필요 없고 파이썬 3.10 이상이면 됩니다.
 
-1. 압축 파일을 내려받아 풉니다. 내려받기가 막히면 `git clone`으로 저장소를 받아 `skill/korean-privacy-guard` 폴더를 씁니다. 그것도 막히면(ChatGPT 채팅 등) 거기서 멈추지 말고, 사용자에게 [압축 파일](https://github.com/1000ssam/korean-privacy-guard/raw/main/downloads/korean-privacy-guard-skill.zip)을 받아 이 채팅에 첨부해 달라고 하세요. 첨부하면 그 파일을 풀어 2번으로 갑니다.
+1. 압축 파일을 내려받아 풉니다. 내려받기가 막히면 `git clone`으로 저장소를 받아 `skill/korean-privacy-guard` 폴더를 씁니다. 그것도 막히면 거기서 멈추지 말고, 사용자에게 [압축 파일](https://github.com/1000ssam/korean-privacy-guard/raw/main/downloads/korean-privacy-guard-skill.zip)을 받아 이 채팅에 첨부해 달라고 하세요. 첨부하면 그 파일을 풀어 2번으로 갑니다.
 
 ```bash
 cd "$(mktemp -d)" && pwd
@@ -99,7 +99,7 @@ python3 korean-privacy-guard/scripts/cli.py view "$PWD/sample.csv"
    - 이 대화에서는 표를 읽을 때 이름과 연락처 같은 열을 가립니다.
    - 훅이 없어서 AI가 실수로 원본을 직접 여는 것까지 막지는 못합니다. 그것까지 막으려면 Claude Code나 Codex에 플러그인을 설치해야 합니다.
    - 첨부한 파일이라면 원본은 이미 서버에 올라갔습니다.
-   - 새 대화에서는 다시 받아야 합니다. Claude 채팅에서 계속 쓰려면 사용자가 [압축 파일](https://github.com/1000ssam/korean-privacy-guard/raw/main/downloads/korean-privacy-guard-skill.zip)을 받아 **Plugins > Add > Upload plugin**(메뉴가 Customize로 보이면 **Skills > + > Create skill > Upload a skill**)에 올립니다. 설정의 **코드 실행 및 파일 생성**이 켜져 있어야 합니다.
+   - 새 대화에서는 다시 받아야 합니다. 스킬을 등록할 수 있는 서비스라면 사용자가 [압축 파일](https://github.com/1000ssam/korean-privacy-guard/raw/main/downloads/korean-privacy-guard-skill.zip)을 받아 등록하면 계속 쓸 수 있습니다.
 
 스킬 폴더가 따로 있는 앱이라면 `skill/korean-privacy-guard` 폴더를 그 앱의 스킬 폴더에 복사해도 됩니다.
 

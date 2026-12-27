@@ -36,7 +36,9 @@ codex plugin marketplace add 1000ssam/korean-privacy-guard
 codex plugin add korean-privacy-guard@korean-privacy-guard
 ```
 
-사용자에게 이렇게 알리세요. "Codex를 새로 켜면 **Hooks need review** 화면이 나옵니다. **Trust all and continue**를 골라야 보호가 시작됩니다. 그 전에는 막지 않습니다." 데스크톱 앱에서는 **Settings > Hooks**에서 신뢰합니다.
+**`codex --version`이 0.180보다 낮으면 먼저 새 판으로 올리세요.** 0.166에서는 설치는 되지만 훅을 읽지 못해 경고 없이 보호가 빠지는 것을 확인했습니다.
+
+사용자에게 이렇게 알리세요. "Codex를 새로 켜면 **Hooks need review** 화면이 나옵니다. **Trust all and continue**를 골라야 보호가 시작됩니다. 그 전에는 막지 않습니다." ChatGPT 데스크톱 앱은 이 화면이 나오지 않습니다. 사용자가 **설정 > Hook > AI 개인정보 보호기 > 모두 신뢰**를 직접 눌러야 보호가 시작된다고 꼭 알리세요.
 
 **안티그래비티**
 

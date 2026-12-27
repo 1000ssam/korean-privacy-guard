@@ -184,6 +184,7 @@ def _below(sh, order, r):
     return out
 
 _NUMB = re.compile(r'-?[\d,]+(?:\.\d+)?%?')
+_BLANK = re.compile(r'[\s\-–—./*xX]*|(?:해당\s*)?없음|미정|미상|미등록|미제출|미기재|모름|n/?a|none|null', re.I)
 def _contrast(sh, order, r):
     """칸의 글이 바로 아래 열의 꼴과 다른 열의 수. 열 이름은 '점수'처럼 아래 숫자와 다르고, 자료 줄은 제 열의 꼴과 같다."""
     n = 0
@@ -197,6 +198,7 @@ def _contrast(sh, order, r):
         elif any(share(lambda x: bool(p.search(x))) for _, p in PAT): n += not any(p.search(v) for _, p in PAT)
         elif share(lambda x: bool(_SID.match(x))): n += not _SID.match(v)
         elif sum(map(len, col)) >= 25 * len(col): n += len(v) <= 15 or bool(_ASK.search(v))
+        elif len(col) > 1 and all(re.search(r'\d', x) for x in col): n += not re.search(r'\d', v) and len(v) <= 15 and not _BLANK.fullmatch(v)   # 아래는 모두 'VF-101' 같은 번호인데 이 칸에만 숫자가 없음
         elif len(col) > 1 and share(lambda x: W.name_grade(x) > 0): n += bool(not W.name_grade(v) and (_known(v)))
     return n
 
@@ -230,6 +232,10 @@ def _sample(vals, most=4000):
     return vals if len(vals) <= most else vals[::len(vals) // most + 1]
 
 _THING_ID = re.compile(r'(?:물품|상품|제품|품목|자산|비품|자재|부품|도서|재고|문서|주문|접수|송장|운송장|사업|예산|시설|장비|분류|표준|행정|지역|우편)(?:관리|식별|일련|등록)?(?:코드|번호|id)|바코드|isbn|issn|sku|^(?:코드|품번|모델번호|시리얼(?:번호)?|일련번호)$')
+def _each_person(n, vals):
+    """줄마다 다른 '신도번호', '차트번호' 같은 열인지. n은 다듬은 열 이름."""
+    return len(vals) >= 3 and len(set(vals)) == len(vals) and bool(re.search(r'.(?:번호|사번|no|id|코드)$', n)) and not _THING_ID.search(n) and not re.search(r'문항|좌석|순번|연번|호실|차시|사건', n) and all(re.search(r'\d', v) and 4 <= len(v) <= 30 for v in vals)
+
 def find_table(sh):
     t = Table(); rows = sh.rows; order = sorted(rows)
     if not order: t.problem = '빈 시트'; return t
@@ -328,9 +334,17 @@ def find_table(sh):
     for x in t.columns:                                            # 뜻을 모르는 열에 자릿수가 같고 겹치지 않는 긴 번호가 있으면 학번으로 본다
         vals = [rows[r][x.c] for r in t.data if x.c in rows[r]]
         if person and not x.kind and not x.known and len(vals) >= 3 and all(re.fullmatch(r'[A-Za-z]{0,2}\d{7,10}', v) for v in vals) and len({len(v) for v in vals}) == 1 and len(set(vals)) == len(vals): x.kind = '학번'
+    # 열 이름을 새로 붙인 표에서는 원래 열 이름이 자료 첫 줄로 밀려 있을 수 있다. 그 줄도 열 이름으로 보고 판단한다
+    old = rows[t.data[0]] if t.data else {}; old = old if len(old) >= 2 and sum(bool(header_kind(v)) for v in old.values()) >= 2 and not any(map(_personal, old.values())) else {}
+    for x in t.columns:
+        if x.kind or x.c not in old: continue
+        k = header_kind(old[x.c]) or ''; vals = [rows[r][x.c] for r in t.data[1:] if x.c in rows[r]]; n = W.N(re.sub(r'\([^)]*\)', '', old[x.c]))
+        if k and not k.endswith('?') and k != '저자': x.kind = k
+        elif k == '성명?' and vals and sum(map(_person_like, vals)) >= .3 * len(vals): x.kind = '성명'
+        elif _each_person(n, vals): x.kind = '개인별 번호'
     for x in t.columns:                                            # 사람 명단에서 줄마다 다른 '신도번호', '차트번호' 같은 열은 그 사람의 번호로 본다
         vals = [rows[r][x.c] for r in t.data if x.c in rows[r]]; n = W.N(re.sub(r'\([^)]*\)', '', x.raw.split(' / ')[-1]))
-        if person and not x.kind and len(vals) >= 3 and len(set(vals)) == len(vals) and re.search(r'.(?:번호|사번|no|id|코드)$', n) and not _THING_ID.search(n) and not re.search(r'문항|좌석|순번|연번|호실|차시|사건', n) and all(re.search(r'\d', v) and 4 <= len(v) <= 30 for v in vals): x.kind = '개인별 번호'
+        if person and not x.kind and _each_person(n, vals): x.kind = '개인별 번호'
     labs = {W.N(x.raw.split(' / ')[-1]) for x in t.columns}; seat = bool(labs & {'반', '학급', '학년반'}) and bool(labs & {'번호', '번'})   # 반과 번호가 함께 있으면 학생을 짚을 수 있다
     for x in t.columns:
         if x.kind == '번호?': x.kind = '출석번호' if person or seat and W.N(x.raw.split(' / ')[-1]) in ('번호', '번') else None

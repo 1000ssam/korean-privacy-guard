@@ -78,3 +78,17 @@ def test_example_code_guards_row_count(tmp_path):
     """header=None을 빼먹으면 줄 수 대조에서 멈춘다."""
     p = S.book(tmp_path / 'a.xlsx', {'Sheet1': [[S.SID[i], S.NAMES[i], S.T(i)] for i in range(8)]}); code = call('schema', {'path': str(p)})[0]['시트 목록'][0]['코드 예시'].replace('header=None, ', 'header=0, ')
     o, _ = call('run', {'paths': [str(p)], 'code': code}); assert not o['성공'] and o['오류 종류'] == 'AssertionError'
+
+ROLL = [['점검원번호', '아무개칸', '역할칸', '비상연락(Mobile)', '사는곳(상세주소)']] + [['QX-%d' % (301 + i), n, '반장', '010-0000-%d' % (1200 + i), '가상시 가상동 %d-2 %d호' % (10 + i, 101 + i)] for i, n in enumerate(['윤가람', '조은별', '한도윤', '서지안', '문태오'])]
+def test_header_over_code_column_is_found(tmp_path):
+    p = tmp_path / 'a.csv'
+    with open(p, 'w', encoding='utf-8-sig', newline='') as f: csv.writer(f).writerows(ROLL)
+    v, bad = call('view', {'path': str(p)}); assert not bad and v['자료 줄 수'] == 5 and 'QX-30' not in str(v) and '윤가람' not in str(v)
+def test_old_header_pushed_into_data_still_hides_the_column(tmp_path):
+    p = tmp_path / 'b.csv'
+    with open(p, 'w', encoding='utf-8-sig', newline='') as f: csv.writer(f).writerows([['A열', '성명', 'C열', '전화번호', '주소']] + ROLL)
+    v, bad = call('view', {'path': str(p)}); assert not bad and 'QX-30' not in str(v) and '반장' in str(v)
+def test_blank_words_are_not_a_header(tmp_path):
+    p = tmp_path / 'c.csv'
+    with open(p, 'w', encoding='utf-8-sig', newline='') as f: csv.writer(f).writerows([['윤가람', '미등록', '없음']] + [[n, '010-0000-%d' % (1300 + i), 'QX-%d' % (401 + i)] for i, n in enumerate(['조은별', '한도윤', '서지안', '문태오'])])
+    v, bad = call('view', {'path': str(p)}); assert bad and '윤가람' not in str(v)

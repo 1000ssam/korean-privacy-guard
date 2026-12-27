@@ -41,6 +41,11 @@ def _from_records(rs):
     head = list(dict.fromkeys(k for r in rs for k in r))[:300]
     return [head] + [[r.get(k, '') for k in head] for r in rs]
 
+def _cells(line):
+    """마크다운 표의 한 줄. 칸 안의 \\| 와 \\_ 같은 표시는 원래 글자로 되돌린다."""
+    s = line.strip(); s = s[1:] if s.startswith('|') else s; s = s[:-1] if s.endswith('|') and not s.endswith('\\|') else s
+    return [re.sub(r'\\([\\`*_{}\[\]()#+\-.!|~<>&$])', r'\1', c.strip()) for c in re.split(r'(?<!\\)\|', s)]
+
 def _split(text):
     """글 속의 표: HTML, 마크다운, CSV·TSV. 줄글 사이에 있어도 찾는다."""
     out = []
@@ -48,16 +53,19 @@ def _split(text):
         rows = [[re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]*>', ' ', c))).strip() for c in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>', r, re.S | re.I)] for r in re.findall(r'<tr\b.*?</tr>', t, re.S | re.I)]
         out.append([r for r in rows if r])
     lines = re.sub(r'<table\b.*?</table>', '', text, flags=re.S | re.I).splitlines()
+    used = set()                                                   # 마크다운 표로 읽은 줄은 쉼표가 있어도 CSV로 다시 읽지 않는다
     def flush(block, sep):
         if len(block) < 2: return
-        if sep == '|': rows = [[c.strip() for c in l.strip().strip('|').split('|')] for l in block if not re.fullmatch(r'[\s|:\-+]+', l)]
+        if sep == '|':
+            rows = [_cells(l) for l in block if not re.fullmatch(r'[\s|:\-+]+', l)]
+            used.update(l for l in block if l.lstrip().startswith('|'))
         else:
             try: rows = [[c.strip() for c in r] for r in csv.reader(block, delimiter=sep)]
             except csv.Error: return
         if len(rows) >= 2: out.append(rows)
     for sep in ('|', '\t', ',', ';'):
         block, width = [], 0
-        for l in lines + ['']:
+        for l in [x for x in lines if x not in used] + ['']:
             if sep == '|' and block and re.fullmatch(r'[\s|:\-+]+', l) and l.strip(): continue
             n = l.count(sep)
             if n and (not block or abs(n - width) <= max(1, width // 3) or sep == '|'): block.append(l); width = max(width, n)

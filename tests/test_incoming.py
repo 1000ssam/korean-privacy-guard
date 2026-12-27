@@ -94,3 +94,8 @@ def test_whole_output_is_read_from_the_saved_file(monkeypatch, tmp_path):
     s = 'notice\n' + json.dumps({'values': REAL}, ensure_ascii=False, indent=2); p = tmp_path / 'full.txt'; p.write_text(s, encoding='utf-8'); env = {**os.environ, 'HOME': str(tmp_path), 'USERPROFILE': str(tmp_path)}
     r = raw_hook({'hook_event_name': 'PostToolUse', 'tool_name': 'Bash', 'tool_input': {'command': 'gws sheets get'}, 'tool_response': {'stdout': s[:90], 'stderr': '', 'interrupted': False, 'persistedOutputPath': str(p)}, 'cwd': str(tmp_path), 'session_id': 't'}, env=env)
     t = json.loads(r.stdout)['hookSpecificOutput']['updatedToolOutput']['stdout']; assert len(saved(t)) == 1 and len(open(saved(t)[0], encoding='utf-8-sig').read().splitlines()) == 4 and '윤가람' not in t
+
+def test_markdown_table_with_commas_is_one_table(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
+    t = I.check('## Table\n| 신청인 | 이메일 | 금액 | 비고 |\n| :-: | :-: | :-: | :-: |\n| 윤가람 | ga\\_ram@example.com | 30,000 | 가\\|나 |\n| 조은별 | eun@example.com | 1,200,000 | |\n| 한도윤 | do@example.com | 20,000 | |\n\n### 끝\n')
+    assert len(saved(t)) == 1; import csv; r = list(csv.reader(open(saved(t)[0], encoding='utf-8-sig'))); assert r[1] == ['윤가람', 'ga_ram@example.com', '30,000', '가|나'] and len(r) == 4

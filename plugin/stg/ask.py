@@ -15,7 +15,7 @@ def candidates(path, columns):
         if any(x.kind in FIXED for x in hit): raise Stop("'%s' 열에는 주민등록번호나 여권번호, 운전면허번호가 있어 허용할 수 없습니다." % c)
         real = any(x.kind in SURE for x in hit) or W.person_word(W.N(hit[0].raw)) or W.L_SURE.search(W.N(hit[0].raw))
         where.append([] if book.kind == 'csv' else list(dict.fromkeys(s for _, s in got)))
-        out.append((c, W.N(c), '실제 개인정보로 보입니다. 계속 가리기를 권합니다' if real else '사람 이름이 아닐 때만 보여 주기를 고르세요'))
+        out.append((c, W.N(c), '실제 개인정보로 보입니다. 계속 가리기를 권합니다' if real else "사람 이름이 아닐 때만 'AI에게 보여 주기'로 바꾸세요"))
     one = where[0][0] if where[0] and all(w == where[0] and len(w) == 1 for w in where) else ''
     if not one: out = [(c, n, why + (' (시트: %s)' % ', '.join(w) if w else '')) for (c, n, why), w in zip(out, where)]
     return p, out, one

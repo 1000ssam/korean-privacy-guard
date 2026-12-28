@@ -286,11 +286,11 @@ def _patterns():
 
 def _person(label, v):
     """'주무관 배시우', '신청인 윤가람'처럼 직함이나 사람을 가리키는 말 뒤의 이름인지"""
-    from . import grid as G, tables as T, titles, words as W
+    from . import grid as G, known as K, tables as T, titles, words as W
     n = re.sub(r'\s', '', v); lab = W.N(label)
     if ' ' in v.strip() and not 2 <= len(n) <= 4 or T._known(n) and W.name_grade(n) != 2 or n in titles.ALL or T._TITLE_END.search(n): return False
     if not any(lab.endswith(t) for t in titles.ALL) and not G._kind(label) and not G._who(label): return False
-    return W.name_grade(n) == 2 and n not in T.VOC or T._surnamed(n)
+    return W.name_grade(n) == 2 and n not in T.VOC and not K._word(n)   # '지원을', '인증은'처럼 낱말에 조사가 붙은 것은 이름이 아니다
 
 def told(text):
     """본문 한 문단에서 사람임이 드러난 이름들"""

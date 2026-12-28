@@ -40,6 +40,7 @@ def save_original(path, version, result):
     if os.path.realpath(q) == p: raise Stop('result에는 write나 run이 만든 결과 파일의 경로를 적으세요.')
     src, info = _made(q)
     if book.version not in src: raise Stop('이 원본의 지금 내용으로 write나 run이 만든 결과가 아닙니다. 원본에 저장하지 않았습니다. 지금 원본으로 결과를 다시 만드세요.')
+    if book.flow: raise Stop('문서에는 저장할 수 없습니다. 원본은 그대로입니다.')
     if book.kind in MOVED: raise Stop('원본이 %s이라 그 형식으로는 저장할 수 없습니다. 원본은 그대로 두었습니다. 결과 파일을 쓰거나, 원본을 xlsx로 다시 저장한 뒤 하도록 사용자에게 알리세요.' % MOVED[book.kind])
     if ext(q) != ext(p) or new.kind != book.kind: raise Stop('결과의 형식(%s)이 원본(%s)과 달라 원본에 저장하지 않았습니다. 한셀(cell)은 write의 결과만 원본에 저장할 수 있습니다. 결과 파일은 그대로 있습니다.' % (ext(q), ext(p)))
     data = open(q, 'rb').read()

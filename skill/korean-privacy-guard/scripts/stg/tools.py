@@ -2,7 +2,8 @@
 import csv, hashlib, io, json, os, re, unicodedata
 from collections import Counter
 from . import words as W
-from .reader import Unreadable, LEGACY, XLSX, TEXT, col_index, col_name, digest, ext, read, read_xlsx, read_csv, sniff
+from .reader import Unreadable, DOC, LEGACY, MD, XLSX, TEXT, col_index, col_name, digest, ext, read, read_xlsx, read_csv, sniff
+from .grid import readable, shown
 from .tables import find_table, safe_label, scrub, judge_path, mixed_names, _swap
 
 OLD_MARKS = ('.student-table-guard', '.school-privacy-guard')       # 이름을 바꾸기 전 판이 만든 결과 폴더도 계속 보호한다
@@ -27,7 +28,7 @@ def local(path):
 def open_book(path):
     p = os.path.abspath(local(path))
     if not os.path.isfile(p): raise Stop('파일을 찾지 못했습니다. 전체 경로가 맞는지 확인하세요.')
-    if ext(p) not in XLSX + TEXT + LEGACY + ('.txt',): raise Stop('xlsx·xlsm·xls·cell·csv·tsv 파일만 다룹니다. 다른 형식은 엑셀이나 한셀에서 xlsx로 다시 저장해야 합니다.')
+    if ext(p) not in XLSX + TEXT + LEGACY + DOC + MD + ('.txt',): raise Stop('표(xlsx·xlsm·xls·cell·csv·tsv)와 문서(hwpx·hwp·docx·doc·pdf·md)만 다룹니다. 다른 형식은 엑셀이나 한셀에서 xlsx로 다시 저장해야 합니다.')
     from .allow import granted
     try:
         book = read(p); names = granted(p)
@@ -38,6 +39,7 @@ def open_book(path):
     except OSError: raise Stop('파일을 읽지 못했습니다.')
 
 def _unreadable(p, e):
+    if ext(p) in DOC: return '문서를 읽지 못했습니다: %s. %s 뒤 그 파일로 시도하도록 사용자에게 안내하세요.' % (e, 'PDF에 걸린 암호를 풀거나 원래 문서(한글·워드)로 받은' if ext(p) == '.pdf' else '%s에서 열어 암호를 풀고 %s로 다시 저장한' % (('한글', 'hwpx') if ext(p) in ('.hwp', '.hwpx') else ('워드', 'docx')))
     app = '한셀' if ext(p) == '.cell' else '엑셀'
     return '파일을 읽지 못했습니다: %s. %s에서 열어 암호나 보호가 있으면 풀고, "다른 이름으로 저장"에서 xlsx를 골라 저장한 뒤 그 파일로 시도하도록 사용자에게 안내하세요.' % (e, app)
 
@@ -134,6 +136,7 @@ HELP = {'이름이 가로로 놓임': '사용자에게 표 모양을 확인한 �
 def schema(path):
     """시트·열 이름·자료형만 돌려준다."""
     p, book = open_book(path); out = []
+    if book.flow: return _doc_schema(book)
     for i, sh in enumerate(_sheets(book), 1):
         name, ok = safe_label(sh.name)
         d = {'시트': i, '시트 이름': '(CSV)' if book.kind == 'csv' else name if ok else '(이름 가림)'}
@@ -143,6 +146,7 @@ def schema(path):
             d['멈춤'] = t.problem
             if t.detail: d['설명'] = t.detail
             if HELP[t.problem]: d['다음 할 일'] = HELP[t.problem]
+            if readable(sh, t): d['짜임'] = d.pop('멈춤'); d['다음 할 일'] = '명단이 아니라 칸마다 가려서 보여 주는 표입니다. view로 읽으세요.'; d.pop('설명', None); out.append(d); continue
         if t.header: d['열 이름 줄'] = t.header
         if t.data: d['자료 줄'] = '%d~%d번째 줄, %d줄' % (t.data[0], t.data[-1], len(t.data))
         if t.columns:
@@ -347,9 +351,57 @@ def _headless_code(book, sheet, t):
     else: load = 'pd.read_excel(INPUTS[0], sheet_name=%d, header=None, names=range(%d), dtype=str)' % (sheet - 1, s['width'])
     return '\n'.join(['import pandas as pd', 'df = ' + load, "df = df.iloc[%d:].dropna(how='all')" % (s['first'] - 1), 'assert len(df) == %d  # 원본에서 내용이 있는 줄 수' % s['count'], 'df.columns = %r' % names, "df.to_excel('열이름_붙임.xlsx', index=False)"])
 
+DOCS = {'hwpx': '한글문서(hwpx)', 'hwp': '한글문서(hwp)', 'docx': '워드(docx)', 'doc': '옛 워드(doc)', 'pdf': 'PDF', 'md': '마크다운'}
+def _doc_schema(book):
+    """문서: 표마다 크기와 열 이름만 알려 준다. 한 줄이나 한 칸짜리 표는 꾸미기용이라 뺀다."""
+    out = []
+    for i, sh in enumerate(_sheets(book), 1):
+        if len(sh.rows) < 2 or sh.width() < 2: continue
+        t = find_table(sh); d = {'표': i, '크기': '%d줄 %d칸' % (max(sh.rows), sh.width())}
+        if not t.problem: d['열'] = ['%s열: %s%s' % (col_name(x.c), x.label if x.raw else '이름 없는 열', ' [가림: %s]' % x.kind if x.kind else '') for x in t.columns]
+        out.append(d)
+    return {'판본': book.version, '형식': DOCS[book.kind], '본문': '%d문단' % sum(k != '표' for k, _ in book.flow), '표 목록': out, '안내': 'view(path)로 부르면 본문과 표를 차례대로, 개인정보를 가려서 보여 줍니다. 표 하나만 줄 번호와 함께 보려면 sheet에 표 번호를 적으세요.'}
+
+def _doc_view(book, start=None):
+    """문서 전체를 나온 차례대로 가려서 보여 준다."""
+    from .document import Mask
+    m = Mask(book); rows = m.lines(); a = max(1, int(start or 1)); out, size, more = [], 0, None
+    for i, x in enumerate(rows[a - 1:], a):
+        size += len(x) + 4
+        if out and size > PAGE: more = i; break
+        out.append(x)
+    notes = ['[이름], [성명], [주소]처럼 적힌 곳은 원본에 값이 있지만 가린 것입니다. 이 표시를 글에 옮겨 쓰지 마세요.', '호칭이나 항목 이름 없이 본문에만 적힌 이름은 남아 있을 수 있습니다. 보여도 옮겨 적지 마세요.', '문서에는 write로 글을 넣을 수 없습니다. 결과는 답으로 주거나 새 파일로 만드세요.']
+    if book.kind == 'pdf' and book.pictures: notes.append('글자가 없는 쪽이 %d쪽 있습니다(스캔한 그림일 수 있음). 그 쪽은 읽지 못했습니다.' % book.pictures)
+    elif book.kind != 'pdf' and book.pictures: notes.append('그림이 %d개 있습니다. 그림 속 글자는 읽지 못했습니다.' % book.pictures)
+    if book.cut: notes.append('문서가 길어 끝까지 읽지 못했습니다. 뒤쪽 내용이 빠져 있습니다.')
+    if m.shut: notes.append('짜임을 알 수 없는 명단 %d개는 내용을 넘기지 않았습니다. 필요하면 사용자에게 엑셀로 옮긴 파일을 달라고 하세요.' % len(m.shut))
+    res = {'판본': book.version, '형식': DOCS[book.kind], '내용': out, '알림': notes}
+    if more: res['다음'] = '아직 남았습니다. start_row=%d로 이어서 부르세요.' % more
+    return res
+
+def _grid_view(book, n, sh, g, start_row=None):
+    """명단이 아닌 표: 열을 빼지 않고 칸마다 가려서 보여 준다."""
+    from .known import Known
+    known = Known(_sheets(book), '[이름]'); out, size, more = {}, 0, None
+    for r, line in shown(sh, g, known).items():
+        if start_row and r < int(start_row): continue
+        size += sum(len(v) + 8 for v in line.values())
+        if out and size > PAGE: more = r; break
+        out[str(r)] = {col_name(c): v for c, v in line.items()}
+    res = {'판본': book.version, '시트': n, '짜임': '사람이 옆으로 놓인 표' if g.turned else '항목 옆에 값을 적은 서식', '자료': out, '알림': ['열을 빼지 않고 칸마다 가렸습니다. [성명], [주소]처럼 적힌 칸은 원본에 값이 있지만 가린 것입니다. 이 표시를 글에 옮겨 쓰지 마세요.', '이 표에는 write로 글을 넣을 수 없습니다. 값을 바꾸거나 표로 옮겨야 하면 run을 쓰세요.']}
+    if more: res['다음'] = '아직 남았습니다. start_row=%d로 이어서 부르세요.' % more
+    if sh.pending: res['알림'].append('계산된 값이 없는 수식 칸이 있는 열: %s.' % ', '.join(col_name(c) for c in sorted({c for _, c in sh.pending})))
+    return res
+
 def view(path, sheet=None, start_row=None, columns=None, link_path=None, link_sheet=None, fill_down=False, person_column=None, link_person_column=None, ignore_number=False):
     """식별 열을 뺀 나머지 열과 줄 번호를 돌려준다."""
-    p, book = open_book(path); n, sh = _sheet(book, sheet); t = _ready(sh); notes = []
+    p, book = open_book(path)
+    if book.flow and sheet is None and not (link_path or link_sheet): return _doc_view(book, start_row)
+    n, sh = _sheet(book, sheet)
+    if not (link_path or link_sheet):
+        g = readable(sh, find_table(sh))
+        if g: return _grid_view(book, n, sh, g, start_row)
+    t = _ready(sh); notes = []
     show = [x for x in t.columns if not x.kind and x.type != '빈칸']
     if columns:
         want = {str(c).strip().upper() for c in columns}; gone = [col_name(x.c) for x in t.columns if x.kind and col_name(x.c) in want]
@@ -426,6 +478,7 @@ def write(path, version, items, sheet=None, column=None, new_column=None, append
     """줄 번호별 글을 새 사본의 그 줄에 넣는다. 원본은 고치지 않는다."""
     import shutil, tempfile
     p, book = open_book(path)
+    if book.flow: raise Stop('문서(%s)에는 글을 넣을 수 없습니다. 원본은 그대로입니다. 결과를 답으로 주거나, 표만 xlsx로 옮긴 새 파일을 만들어 이어 가세요.' % DOCS[book.kind])
     if str(version) != book.version: raise Stop('판본이 다릅니다. 내용을 본 뒤에 원본이 바뀌었거나 다른 파일입니다. 줄이 밀렸을 수 있으므로 쓰지 않았습니다. schema와 view부터 다시 하세요.')
     if bool(column) == bool(new_column): raise Stop('column(기존 열 글자)과 new_column(새 열 이름) 가운데 하나만 적으세요.')
     n, sh = _sheet(book, sheet); t = _ready(sh); todo = {}; fresh_xlsx = None

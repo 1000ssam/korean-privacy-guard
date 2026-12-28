@@ -8,7 +8,7 @@ from .tools import STATE as _STATE
 SAY = '원본 허용 파일이름'
 CLOUD = '클라우드'                                                    # 인터넷에서 가져온 표. 이름을 짚을 수 없어 대화 단위로 허용한다
 _HEAD = re.compile(r'^\s*원본\s*허용\s*[:：]?\s+(.+)$')
-_FILE = re.compile(r'''"([^"]+)"|'([^']+)'|@?\[?(.+?\.(?:xlsx|xlsm|xltx|xltm|xlsb|xls|cell|csv|tsv|tab|ods|numbers|nxl|hcdt|txt|dat|psv))\]?(?=[\s,、]|$)''', re.I)
+_FILE = re.compile(r'''"([^"]+)"|'([^']+)'|@?\[?(.+?\.(?:xlsx|xlsm|xltx|xltm|xlsb|xls|cell|csv|tsv|tab|ods|numbers|nxl|hcdt|hwpx|hwp|docx|docm|dotx|doc|pdf|md|markdown|txt|dat|psv))\]?(?=[\s,、]|$)''', re.I)
 
 def key(path): return CLOUD if path == CLOUD else hashlib.sha256(os.path.normcase(os.path.realpath(path)).encode('utf-8', 'surrogatepass')).hexdigest()[:32]
 

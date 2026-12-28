@@ -2,6 +2,7 @@
 맥락은 판단하지 않는다. '지원'처럼 일반 낱말이기도 한 이름은 호칭이나 '이가'처럼 사람임을 알려 주는 말이 붙을 때만 바꾼다."""
 import re, unicodedata
 from . import titles, words as W
+from .grid import names, readable
 from .people import COMMON, DAILY
 from .tables import VOC, find_table
 PERSON = ('성명', '이름으로 보이는 값', '이름이 든 칸', '보호자', '담당자 이름')
@@ -68,11 +69,18 @@ def told(sh, t):
     return False
 
 class Known:
-    def __init__(s, sheets):
-        s.names, s.given, s.numbers, phrases = set(), set(), set(), set()
+    def __init__(s, sheets, one=None):
+        """one을 주면 [본인]·[타인] 대신 그 표시로 바꾼다. 서식이나 문서에는 줄마다의 '본인'이 없다."""
+        s.names, s.given, s.numbers, phrases = set(), set(), set(), set(); s.one = one
         for sh in sheets:
             t = find_table(sh)
-            if t.problem: continue
+            if t.problem:
+                g = readable(sh, t)
+                for v in names(sh, g) if g else ():
+                    for n in _names(v):
+                        s.names.add(_key(n)); s.given.update(map(_key, _given(n)))
+                        if ' ' in n or n.isascii(): phrases.add(n)
+                continue
             for x in t.columns:
                 for r in t.data if x.kind in PERSON or x.kind in NUMBER else ():
                     v = sh.rows[r].get(x.c, '').strip()
@@ -104,17 +112,17 @@ class Known:
                 k, rest = w[:n], w[n:]; near = bool(_NEAR.match(rest + after))
                 if k in s.names and (_TAIL.fullmatch(rest) or near or re.fullmatch(_WHO, rest)): return tag(k) + rest           # 이름 열에 있으면 두 글자여도, 낱말과 겹쳐도 가린다
                 if k in s.given and (near or _IJOSA.fullmatch(rest) or re.fullmatch(_WHO, rest) or k not in WORDS and _BARE.fullmatch(rest)): return tag(k) + rest
-            n = _stranger(w, after); return '[타인]' + w[n:] if n else w
+            n = _stranger(w, after); return (s.one or '[타인]') + w[n:] if n else w
         return re.sub(r'[가-힣]{2,}', f, v)
     def hide(s, v, own):
         if not v: return v
-        tag = lambda k: '[본인]' if k in own else '[타인]'
+        tag = lambda k: s.one or ('[본인]' if k in own else '[타인]')
         if v.strip() in s.numbers: new = tag(v.strip())
         elif re.fullmatch(r'[\d.,:%+\-]+', v): return v
         else:
             new = ''.join(x if i % 2 else tag(_key(x)) if x.strip() and _key(x) in s.names else x for i, x in enumerate(_SPLIT.split(v))) if len(v) <= 60 else v   # 칸이 이름만으로 되어 있으면 두 글자도 바꾼다
             if s.phrase: new = s.phrase.sub(lambda m: tag(_key(m[0])), new)
-            new = _ABC.sub('[타인]', s._run(new, tag))
+            new = _ABC.sub(s.one or '[타인]', s._run(new, tag))
             if s.numbers: new = re.sub(r'(?<![\w-])[\w-]{5,}', lambda m: tag(m[0]) if m[0] in s.numbers else m[0], new)
         s.count += new != v
         return new

@@ -308,12 +308,13 @@ def read(path, deadline=None, typed=False):
     if k == 'pdf':
         from . import pdf
         return pdf.read_pdf(path, b, 'judge', max(3, min(18, deadline - time.monotonic()))) if deadline else pdf.read_pdf(path, b)
-    if k == 'ole':
+    if k == 'ole' and e in DOC:
         from . import document, legacy
-        top = legacy.Ole(b).top if b[:4] == b'\xd0\xcf\x11\xe0' else {}
+        try: top = legacy.Ole(b).top
+        except Exception: raise Unreadable('암호가 걸렸거나 깨진 파일')
         if 'fileheader' in top: return document.read_hwp(path, b)
         if 'worddocument' in top: return document.read_doc(path, b)
-        if 'encryptedpackage' in top and e in DOC: raise Unreadable('암호가 걸린 문서')
+        if 'encryptedpackage' in top: raise Unreadable('암호가 걸린 문서')
     if b[:20].startswith(b'HWP Document File V'): raise Unreadable('아주 옛 한글문서(3.0 이하)')
     if e in DOC and k not in ('html', 'mixed', 'xml'): raise Unreadable('서식 있는 글(rtf)' if b[:5] == b'{\\rtf' else '문서가 아니거나 깨진 파일')
     if e in MD:

@@ -2,11 +2,11 @@
 안내문에는 칸 값이나 새로 찾은 파일 이름을 넣지 않는다."""
 import glob as G, hashlib, json, os, re, time, unicodedata
 from . import RULES, VERSION
-from .reader import MAYBE, RAW, TABLE, TEXT, ext, printable, sniff
+from .reader import DOC, MAYBE, MD, RAW, SHEET, TABLE, TEXT, ext, printable, sniff
 from .tables import judge_path
 from .tools import MARK, OLD_MARKS, _state, local
 
-EXT = r'\.(?:xlsx|xlsm|xltx|xltm|xlsb|xls|csv|tsv|tab|ods|cell|numbers|nxl|hcdt)(?![A-Za-z0-9])'
+EXT = r'\.(?:xlsx|xlsm|xltx|xltm|xlsb|xls|csv|tsv|tab|ods|cell|numbers|nxl|hcdt|hwpx|hwp|docx|docm|dotx|doc|pdf)(?![A-Za-z0-9])'
 HAS = re.compile(EXT, re.I)
 TAIL = re.compile(r'''(?:\\.|[^\\\s"'\x60;|&<>()=,\[\]{}]|\{[^{}\s]*\}|\[[^\]\s]*\])*\\?''' + EXT + '$', re.I)   # 역슬래시는 한 갈래로만 읽는다(두 갈래면 시간이 폭증)
 def mentions(text):
@@ -131,8 +131,9 @@ def check_file(path, new=None):
     v, why = judged(path, new)
     if v == '통과' and e in MAYBE and in_results(path): return Decision(True, '개인정보가 든 표로 만든 결과 폴더의 파일입니다', hint='result')
     if v == '통과': return Decision()
-    if v == '막음': return Decision(True, '사람을 알아볼 수 있는 정보가 든 표입니다', why)
-    return Decision(True, '개인정보가 있는지 판단하지 못한 표입니다', why)
+    doc = e in DOC + MD
+    if v == '막음': return Decision(True, '사람을 알아볼 수 있는 정보가 든 %s입니다' % ('문서' if doc else '표'), why, 'doc' if doc else '')
+    return Decision(True, '개인정보가 있는지 판단하지 못한 %s입니다' % ('문서' if doc else '표'), why, 'doc' if doc else '')
 
 def _bases(cwd, extra=()):
     out = []
@@ -251,7 +252,7 @@ def scan_text(text, cwd, extra=(), args=(), code=True):
                 return d
         elif re.search(r'\$|\{|%[sd(]', s) and not re.search(r'\{[^{}]*$', s) and READER.search(text): return Decision(True, '코드나 명령이 읽는 표 파일의 위치를 확인하지 못했습니다', hint='path')
     if code and not found and READER.search(text):
-        d = _any(tables_under(bases, TABLE, walk))
+        d = _any(tables_under(bases, SHEET, walk))
         if d: d.why = '표 파일을 읽는 코드인데 어느 파일인지 알 수 없고, 이 폴더에 보호할 표가 있습니다'; d.hint = 'path'; d.kinds = []; return d
     return None
 
@@ -685,6 +686,9 @@ def check_shell(cmd, cwd, cli=None, ps=False, depth=0):
             if '<' in words:
                 d = _any(_files_from(args, here))
                 if d: return d
+            if low in ('unzip', '7z', '7za', '7zz', 'tar', 'bsdtar', 'expand-archive') and (low in ('unzip', 'expand-archive') and not re.search(r'\s-(?:l|Z|t)', raw) or low.startswith('7z') and re.search(r'\s[xe]\s', raw) or 'tar' in low and re.search(r'\s(?:-?\w*x|--extract)', raw)):       # 엑셀·한글문서·워드의 압축을 풀면 속 글이 그대로 나온다
+                d = _any([f for f in _files_from(args, here) if ext(f) in DOC + ('.xlsx', '.xlsm', '.cell')])
+                if d: d.why = '개인정보가 든 파일의 압축을 풀면 내용이 그대로 나옵니다'; return d
             if low in ('unzip', '7z', '7za', '7zz', 'tar', 'bsdtar', 'zcat', 'gzcat', 'gunzip', 'gzip') and re.search(r'^\s*(?:g?zcat)|\s-(?:[a-zA-Z]*[pcO]|so)\b|\s--(?:stdout|to-stdout)|\sx\w*O', raw):
                 d = _packed(args, here, raw)
                 if d: return d
@@ -704,7 +708,7 @@ def check_shell(cmd, cwd, cli=None, ps=False, depth=0):
             if low in MOVER and len(args) >= 2:
                 dst = [a for a in args if not a.startswith('-')][-1:] or ['']; e = ext(dst[0])
                 srcs = [a for a in args if a != dst[0] and ext(a) in TABLE]
-                if srcs and e and e not in TABLE + MAYBE and '/' not in e and not os.path.isdir(os.path.join(here, _expand(dst[0]))):
+                if srcs and e and (e not in TABLE + MAYBE or e in MD) and '/' not in e and not os.path.isdir(os.path.join(here, _expand(dst[0]))):
                     d = _any(_files_from(srcs, here))
                     if d: d.why = '개인정보가 든 표를 다른 확장자로 바꾸면 보호가 풀립니다'; return d
             if low in QUIET or not low: continue
@@ -833,14 +837,14 @@ def check_prompt(prompt, cwd):
     def pasted(p):
         if ext(p) in RAW:
             with open(p, 'rb') as f: return sniff(f.read(4096)) != 'zip'
-        return printable(p) or ext(p) not in TABLE and in_results(p)
+        return printable(p) or ext(p) == '.pdf' or ext(p) not in TABLE and in_results(p)
     seen = set()
     for m in MENTION.finditer(prompt or ''):
         s = m[1] or m[2] or m[3]
         if s in seen: continue                                     # 같은 파일을 여러 번 적은 긴 글에서 되풀이해 찾지 않는다
         seen.add(s)
         if not m[1] and not m[2]:
-            k = re.match(r'.*?\.(?:csv|tsv|tab|txt|dat|psv|cell|nxl|hcdt|xls[xmb]?)', s, re.I); s = k[0] if k else s
+            k = re.match(r'.*?\.(?:csv|tsv|tab|txt|dat|psv|cell|nxl|hcdt|xls[xmb]?|pdf|docx?|hwpx?|md)', s, re.I); s = k[0] if k else s
         s = re.sub(r'#L?\d+(?:-L?\d+)?$', '', s)
         for v in _variants(s):
             p = v if os.path.isabs(v) else os.path.join(cwd, v)
@@ -860,6 +864,9 @@ def explain(d, names, allow=False):
     if d.hint == 'zip': return s + '압축을 먼저 폴더에 푼 다음, 나온 표를 이 플러그인의 도구(schema부터)로 다루세요.'
     if d.hint == 'path': s += '개인정보와 관계없는 파일이라면 파일의 전체 경로를 명령에 직접 적어 다시 시도하세요.\n'
     if d.hint == 'glob': s += '여러 파일을 한꺼번에 고르는 명령이라면 개인정보가 든 표를 빼고 파일 이름을 하나씩 적으세요.\n'
+    if d.hint == 'doc': return s + ('이 문서는 %(view)s로 다루세요. 본문과 표를 차례대로, 개인정보를 가려서 보여 줍니다. 표 목록만 필요하면 %(schema)s를 부릅니다. ' % names
+                + '압축을 풀거나 다른 형식으로 바꾸거나 다른 프로그램으로 읽어 돌아가지 마세요. 사용자가 이름까지 든 원본을 보고 싶어 하면 한글, 워드, PDF 보기 프로그램에서 직접 열도록 안내하세요. 대화창에 내용을 붙여 넣으라고 권하지 마세요.'
+                + ('\n이름이나 연락처 자체가 있어야만 할 수 있는 일이면 하던 일을 멈추고 사용자에게 까닭을 알리세요. 사용자가 대화창 첫 줄에 직접 "원본 허용 파일이름"이라고 입력하면 그 파일만 이 대화에서 열 수 있습니다. 위 도구로 되는 일이면 권하지 마세요.' if allow else ''))
     if d.hint == 'result': s += '사용자가 엑셀이나 탐색기에서 직접 열어 보도록 안내하세요. 에이전트가 확인해야 하면 run에서 결과를 xlsx나 csv로 저장하고 schema와 view로 보세요.\n'
     return s + ('이 파일은 다음 도구로 다루세요. ① %(schema)s: 시트와 열 이름 확인 ② %(view)s: 식별 열을 뺀 내용과 줄 번호 보기 ③ %(run)s: 계산·합치기·변환 ④ %(write)s: 줄 번호별 글을 새 사본에 넣기. 결과는 새 파일로 남깁니다. 사용자가 원본에 저장하라고 한 때에만 이어서 ⑤ %(save_original)s로 원본을 바꿉니다. '
                 '다른 이름으로 복사하거나 다른 프로그램으로 읽어 돌아가지 마세요. '

@@ -452,6 +452,12 @@ def _hidden(sh, t):
 
 STRONG = ('성명', '학번', '출석번호', *FIXED, '생년월일', '계좌', '보호자', '계정')
 def judge(book):
+    if book.kind == 'hwpx':
+        from . import document                                     # document가 이 파일을 쓰므로 여기서 부른다
+        return document.judge(book)
+    return judge_book(book)
+
+def judge_book(book):
     """파일을 직접 읽어도 되는지: ('막음'|'모름'|'통과', [식별 열 종류])"""
     sheets = []
     for sh in book.sheets:

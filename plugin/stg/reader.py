@@ -1,4 +1,4 @@
-"""표 파일(xlsx·xlsm·xls·한셀 cell·csv·tsv)과 한글문서(hwpx)를 칸 단위로 읽는다. 형식은 확장자가 아니라 내용으로 가린다.
+"""표 파일(xlsx·xlsm·xls·한셀 cell·csv·tsv)과 문서(hwpx·hwp·docx·doc·pdf·md)를 칸 단위로 읽는다. 형식은 확장자가 아니라 내용으로 가린다.
 읽지 못하면 까닭 이름만 담은 Unreadable을 낸다(칸 값은 오류에 넣지 않는다)."""
 import csv, datetime, hashlib, io, itertools, os, re, time
 
@@ -11,11 +11,13 @@ def _load():
 XLSX = ('.xlsx', '.xlsm', '.xltx', '.xltm')
 TEXT = ('.csv', '.tsv', '.tab')
 LEGACY = ('.xls', '.cell')                                         # 속이 여러 가지다: 옛 엑셀·한셀 이진 파일, xlsx와 같은 zip, HTML·XML·CSV 글
-DOC = ('.hwpx',)                                                   # 한글문서. 표마다 시트 하나로 보고 본문은 따로 둔다(document.py)
+DOC = ('.hwpx', '.hwp', '.docx', '.docm', '.dotx', '.doc', '.pdf')  # 문서. 표마다 시트 하나로 보고 본문은 따로 둔다(document.py)
+MD = ('.md', '.markdown')                                          # 어느 폴더에나 많은 글이라 직접 가리킨 파일만 본다
 UNSUPPORTED = ('.xlsb', '.ods', '.numbers', '.nxl', '.hcdt')       # 표 파일이지만 이번 판에서는 읽지 못한다(nxl: 넥셀, hcdt: 한셀 서식)
-RAW = LEGACY + ('.nxl', '.hcdt')                                   # 이진이어도 압축되지 않아 원문을 쏟아 내면 번호가 보일 수 있다
-MAYBE = ('.txt', '.dat', '.psv', '', '.bak', '.old', '.orig', '.tmp', '.out')   # 표가 들어 있을 수도 있는 글 파일(확장자를 떼거나 바꾼 사본 포함)
-TABLE = XLSX + TEXT + LEGACY + DOC + UNSUPPORTED
+RAW = LEGACY + ('.nxl', '.hcdt', '.doc')                                   # 이진이어도 압축되지 않아 원문을 쏟아 내면 번호가 보일 수 있다
+MAYBE = MD + ('.txt', '.dat', '.psv', '', '.bak', '.old', '.orig', '.tmp', '.out')   # 표가 들어 있을 수도 있는 글 파일(확장자를 떼거나 바꾼 사본 포함)
+SHEET = XLSX + TEXT + LEGACY + UNSUPPORTED
+TABLE = SHEET + DOC
 MAX_XML = 700 * 1024 * 1024
 csv.field_size_limit(2 ** 31 - 1)
 
@@ -32,9 +34,9 @@ class Sheet:
     def width(s): return max((max(r) + 1 for r in s.rows.values() if r), default=0)
 
 class Book:
-    __slots__ = ('path', 'kind', 'sheets', 'version', 'encoding', 'delimiter', 'newline', 'b1904', 'flow', 'pictures')   # kind: csv | xlsx(xlsm·한셀 cell 포함) | xls | cell(옛 한셀) | html | xml | hwpx
+    __slots__ = ('path', 'kind', 'sheets', 'version', 'encoding', 'delimiter', 'newline', 'b1904', 'flow', 'pictures', 'cut')   # kind: csv | xlsx(xlsm·한셀 cell 포함) | xls | cell(옛 한셀) | html | xml | hwpx | hwp | docx | doc | pdf | md
     def __init__(s, path, kind, sheets, version, encoding=None, delimiter=None, newline=None):
-        s.flow, s.pictures = [], 0                                 # 한글문서에서만 채운다: 글과 표가 나온 차례, 그림 수
+        s.flow, s.pictures, s.cut = [], 0, False                   # 문서에서만 채운다: 글과 표가 나온 차례, 그림 수(PDF는 글자가 없는 쪽 수), 다 읽지 못했는지
         s.path, s.kind, s.sheets, s.version, s.encoding, s.delimiter, s.newline = path, kind, sheets, version, encoding, delimiter, newline
 
 def ext(path):
@@ -250,6 +252,7 @@ def _binary(b):
     """이진 파일의 첫머리. 글로 된 파일이면 None."""
     if b[:4] in (b'PK\x03\x04', b'PK\x05\x06'): return 'zip'
     if b[:4] == b'\xd0\xcf\x11\xe0': return 'ole'
+    if b[:5] == b'%PDF-': return 'pdf'
     if b[:1] == b'\x09' and b[1:2] in (b'\x00', b'\x02', b'\x04', b'\x08') and b[2:4] in (b'\x04\0', b'\x06\0', b'\x08\0', b'\x10\0'): return 'biff'
     return None
 
@@ -299,9 +302,23 @@ def read(path, deadline=None, typed=False):
         except Exception: pass
         from . import document
         if z and document.is_hwpx(z): return document.read_hwpx(path, b, z)
-        if e in DOC: raise Unreadable('한글문서가 아니거나 깨진 파일')
+        if z and document.is_docx(z): return document.read_docx(path, b, z)
+        if e in DOC: raise Unreadable('문서가 아니거나 깨진 파일')
         return read_xlsx(path, deadline, b)
-    if e in DOC: raise Unreadable('암호가 걸렸거나 옛 형식(hwp)으로 저장한 문서' if k == 'ole' else '한글문서가 아니거나 깨진 파일')
+    if k == 'pdf':
+        from . import pdf
+        return pdf.read_pdf(path, b, 'judge', max(3, min(18, deadline - time.monotonic()))) if deadline else pdf.read_pdf(path, b)
+    if k == 'ole':
+        from . import document, legacy
+        top = legacy.Ole(b).top if b[:4] == b'\xd0\xcf\x11\xe0' else {}
+        if 'fileheader' in top: return document.read_hwp(path, b)
+        if 'worddocument' in top: return document.read_doc(path, b)
+        if 'encryptedpackage' in top and e in DOC: raise Unreadable('암호가 걸린 문서')
+    if b[:20].startswith(b'HWP Document File V'): raise Unreadable('아주 옛 한글문서(3.0 이하)')
+    if e in DOC and k not in ('html', 'mixed', 'xml'): raise Unreadable('서식 있는 글(rtf)' if b[:5] == b'{\\rtf' else '문서가 아니거나 깨진 파일')
+    if e in MD:
+        from . import document
+        return document.read_md(path, b)
     if k == 'mixed':                                               # 제목 글이 표보다 먼저 나오는 웹 문서이거나, 칸 안에 표시가 든 CSV
         t = '' if sheetlike else decode(b)[0]; k = 'text' if t and _even(t, sniff_delimiter(t)) else 'html'
     if k == 'markup' and sheetlike: raise Unreadable('표가 없는 글 문서')

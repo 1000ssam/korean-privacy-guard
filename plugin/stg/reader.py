@@ -296,6 +296,7 @@ def read(path, deadline=None, typed=False):
     if e in UNSUPPORTED: raise Unreadable('이 판에서 읽지 못하는 형식(' + e + ')')
     with open(path, 'rb') as f: b = f.read()
     k = sniff(b); sheetlike = e in LEGACY + XLSX
+    if e == '.pdf' and b'%PDF-' in b[:1024]: k = 'pdf'             # 앞에 다른 글이 조금 붙은 PDF도 있다
     if k == 'zip':
         _load(); z = None
         try: z = zipfile.ZipFile(io.BytesIO(b))

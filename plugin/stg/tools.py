@@ -3,6 +3,7 @@ import csv, hashlib, io, json, os, re, unicodedata
 from collections import Counter
 from . import words as W
 from .reader import Unreadable, LEGACY, XLSX, TEXT, col_index, col_name, digest, ext, read, read_xlsx, read_csv, sniff
+from .grid import readable, shown
 from .tables import find_table, safe_label, scrub, judge_path, mixed_names, _swap
 
 OLD_MARKS = ('.student-table-guard', '.school-privacy-guard')       # 이름을 바꾸기 전 판이 만든 결과 폴더도 계속 보호한다
@@ -143,6 +144,7 @@ def schema(path):
             d['멈춤'] = t.problem
             if t.detail: d['설명'] = t.detail
             if HELP[t.problem]: d['다음 할 일'] = HELP[t.problem]
+            if readable(sh, t): d['짜임'] = d.pop('멈춤'); d['다음 할 일'] = '명단이 아니라 칸마다 가려서 보여 주는 표입니다. view로 읽으세요.'; d.pop('설명', None); out.append(d); continue
         if t.header: d['열 이름 줄'] = t.header
         if t.data: d['자료 줄'] = '%d~%d번째 줄, %d줄' % (t.data[0], t.data[-1], len(t.data))
         if t.columns:
@@ -347,9 +349,27 @@ def _headless_code(book, sheet, t):
     else: load = 'pd.read_excel(INPUTS[0], sheet_name=%d, header=None, names=range(%d), dtype=str)' % (sheet - 1, s['width'])
     return '\n'.join(['import pandas as pd', 'df = ' + load, "df = df.iloc[%d:].dropna(how='all')" % (s['first'] - 1), 'assert len(df) == %d  # 원본에서 내용이 있는 줄 수' % s['count'], 'df.columns = %r' % names, "df.to_excel('열이름_붙임.xlsx', index=False)"])
 
+def _grid_view(book, n, sh, g, start_row=None):
+    """명단이 아닌 표: 열을 빼지 않고 칸마다 가려서 보여 준다."""
+    from .known import Known
+    known = Known(_sheets(book), '[이름]'); out, size, more = {}, 0, None
+    for r, line in shown(sh, g, known).items():
+        if start_row and r < int(start_row): continue
+        size += sum(len(v) + 8 for v in line.values())
+        if out and size > PAGE: more = r; break
+        out[str(r)] = {col_name(c): v for c, v in line.items()}
+    res = {'판본': book.version, '시트': n, '짜임': '사람이 옆으로 놓인 표' if g.turned else '항목 옆에 값을 적은 서식', '자료': out, '알림': ['열을 빼지 않고 칸마다 가렸습니다. [성명], [주소]처럼 적힌 칸은 원본에 값이 있지만 가린 것입니다. 이 표시를 글에 옮겨 쓰지 마세요.', '이 표에는 write로 글을 넣을 수 없습니다. 값을 바꾸거나 표로 옮겨야 하면 run을 쓰세요.']}
+    if more: res['다음'] = '아직 남았습니다. start_row=%d로 이어서 부르세요.' % more
+    if sh.pending: res['알림'].append('계산된 값이 없는 수식 칸이 있는 열: %s.' % ', '.join(col_name(c) for c in sorted({c for _, c in sh.pending})))
+    return res
+
 def view(path, sheet=None, start_row=None, columns=None, link_path=None, link_sheet=None, fill_down=False, person_column=None, link_person_column=None, ignore_number=False):
     """식별 열을 뺀 나머지 열과 줄 번호를 돌려준다."""
-    p, book = open_book(path); n, sh = _sheet(book, sheet); t = _ready(sh); notes = []
+    p, book = open_book(path); n, sh = _sheet(book, sheet)
+    if not (link_path or link_sheet):
+        g = readable(sh, find_table(sh))
+        if g: return _grid_view(book, n, sh, g, start_row)
+    t = _ready(sh); notes = []
     show = [x for x in t.columns if not x.kind and x.type != '빈칸']
     if columns:
         want = {str(c).strip().upper() for c in columns}; gone = [col_name(x.c) for x in t.columns if x.kind and col_name(x.c) in want]

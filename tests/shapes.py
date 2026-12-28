@@ -52,9 +52,9 @@ def hidden(d):
 def name_sheets(d):
     return book(d / '학생별.xlsx', {n: [['날짜', '관찰 내용'], ['2026-05-01', T(i)]] for i, n in enumerate(NAMES[:6])}), NAMES[:6], [T(2)], False
 def across(d):
-    return book(d / '가로.xlsx', {'Sheet1': [['평가 요소'] + NAMES[:6]] + [[k] + ['상', '중', '하', '상', '중', '하'] for k in ('주제 이해', '협업', '발표')]}), NAMES[:6], [], True
+    return book(d / '가로.xlsx', {'Sheet1': [['평가 요소'] + NAMES[:6]] + [[k] + ['상', '중', '하', '상', '중', '하'] for k in ('주제 이해', '협업', '발표')]}), NAMES[:6], [], False
 def seats(d):
-    return book(d / '자리.xlsx', {'Sheet1': [['3학년 5반 자리 배치표']] + [NAMES[i:i + 4] for i in range(0, 12, 4)]}), NAMES, [], True
+    return book(d / '자리.xlsx', {'Sheet1': [['3학년 5반 자리 배치표']] + [NAMES[i:i + 4] for i in range(0, 12, 4)]}), NAMES, [], False
 def no_header(d):
     p = d / '열이름없음.csv'
     with open(p, 'w', encoding='utf-8-sig', newline='') as f: csv.writer(f).writerows([[SID[i], n, 70 + i] for i, n in enumerate(NAMES)])
@@ -65,7 +65,7 @@ def side_by_class(d):
     rows = [['2학년 명렬'], ['2학년 1반', None, '2학년 2반', None], ['번호', '성명', '번호', '성명']] + [[i + 1, NAMES[i], i + 1, NAMES[i + 6]] for i in range(6)]
     return book(d / '반별 두 단.xlsx', {'Sheet1': rows}, {'Sheet1': ['A1:D1', 'A2:B2', 'C2:D2']}), NAMES, [], True
 def card(d):
-    return book(d / '카드.xlsx', {'Sheet1': [['항목', '내용'], ['성명', '김민준'], ['생년월일', '2009.03.14'], ['보호자 연락처', PH[0]], ['희망 진로', '간호사']]}), ['김민준', PH[0], '2009.03.14'], [], True
+    return book(d / '카드.xlsx', {'Sheet1': [['항목', '내용'], ['성명', '김민준'], ['생년월일', '2009.03.14'], ['보호자 연락처', PH[0]], ['희망 진로', '간호사']]}), ['김민준', PH[0], '2009.03.14'], ['간호사'], False
 def two_tables(d):
     rows = [['번호', '성명', '점수']] + [[i + 1, n, 50] for i, n in enumerate(NAMES[:4])] + [[], ['학번', '이름', '활동 내용']] + [[SID[i], NAMES[i + 4], T(i)] for i in range(4)]
     return book(d / '표 두 개.xlsx', {'Sheet1': rows}), NAMES[:8] + SID[:4], [], True

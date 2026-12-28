@@ -40,6 +40,13 @@ for case in sorted(os.listdir(cases)):
             while True:
                 a=['view',p,'--sheet',str(i)]+(['--start_row',str(start)] if start else []); v,rc=cli(*a)
                 if '자료' not in v: r['views'].append((i,'멈춤',str(v)[:160])); break
+                if '짜임' in v:                                     # 서식이나 옆으로 놓인 표: 칸마다 가린 결과
+                    for q,line in v['자료'].items():
+                        for c,x in line.items():
+                            shown+=1; (name,c+q) in full and x.strip()==C[name].get(c+q,'').strip() and leak.append((name,c+q))
+                    r['views'].append((i,'칸마다 가림')); m=re.search(r'start_row=(\d+)',v.get('다음',''))
+                    if not m: break
+                    start=int(m[1]); continue
                 cols=[c for c in v['차례'] if re.fullmatch('[A-Z]+',c)]; off=len(v['차례'])-len(cols)
                 for line in v['자료']:
                     for c,x in zip(cols,line[off:]):

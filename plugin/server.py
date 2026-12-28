@@ -15,7 +15,7 @@ def answer(m, elicit=None):
     if k == 'initialize':
         v = (m.get('params') or {}).get('protocolVersion'); CLIENT.clear(); CLIENT.update((m.get('params') or {}).get('capabilities') or {})
         r = {'protocolVersion': v if v in PROTOCOLS else PROTOCOLS[0], 'capabilities': {'tools': {}}, 'serverInfo': {'name': 'korean-privacy-guard', 'version': VERSION},
-             'instructions': '개인정보가 든 표 파일(xlsx·xls·cell·csv)은 직접 읽지 말고 schema → view → (run) → write 차례로 다룹니다. 결과는 새 파일로 남기고, 사용자가 원본에 저장하라고 한 때에만 save_original을 씁니다.'}
+             'instructions': '개인정보가 든 표 파일(xlsx·xls·cell·csv)은 직접 읽지 말고 schema → view → (run) → write 차례로 다룹니다. 문서(hwp·hwpx·doc·docx·pdf·md)는 view로 가린 글을 봅니다. 결과는 새 파일로 남기고, 사용자가 원본에 저장하라고 한 때에만 save_original을 씁니다.'}
     elif k == 'ping': r = {}
     elif k == 'tools/list': r = {'tools': SPEC}
     elif k == 'tools/call':

@@ -4,13 +4,13 @@
 
 ![라이선스](https://img.shields.io/badge/라이선스-MIT-blue) ![버전](https://img.shields.io/badge/버전-0.2%20시험판-orange)
 
-코딩 에이전트(Claude Code, Codex, 안티그래비티)가 표를 열 때 이름과 연락처 같은 개인정보가 AI에 넘어가는 것을 막는 플러그인입니다. AI는 개인정보를 뺀 내용으로 작업합니다. 결과는 내 컴퓨터에서 원래 줄에 넣습니다.
+코딩 에이전트(Claude Code, Codex, 안티그래비티)가 표나 문서를 열 때 이름과 연락처 같은 개인정보가 AI에 넘어가는 것을 막는 플러그인입니다. AI는 개인정보를 뺀 내용으로 작업합니다. 결과는 내 컴퓨터에서 원래 줄에 넣습니다.
 
 | 구분 | 대상 |
 | --- | --- |
 | 표 파일 | xlsx, xls, cell(한셀), csv, tsv |
 | 온라인 표 | 구글 시트, 노션 데이터베이스 |
-| 준비 중 | 한글문서(hwpx) |
+| 문서 | hwp, hwpx(한글), doc, docx(워드), pdf, md |
 
 ## 설치
 
@@ -99,7 +99,9 @@ agy plugin install ./korean-privacy-guard/plugin
 
 ## 한계
 
-- **표만 지원**: PDF, 한글문서, 워드 파일은 막지 못합니다. 메일, 대화창에 붙여 넣은 글, 화면 캡처도 막지 못합니다.
+- **그림·스캔 PDF와 문서 밖 내용**: 문서 속 그림과 스캔한 PDF의 글자는 읽지도 막지도 못합니다. 메일, 대화창에 붙여 넣은 글, 화면 캡처도 막지 못합니다.
+- **PDF**: 선으로 칸이 나뉜 표만 표로 읽습니다. 선이 없는 표에 개인정보가 보이면 그 부분을 넘기지 않습니다. 논문·설명서까지 막지 않도록, 본문에 직함과 함께 적힌 이름이나 메일만 있으면 막지 않습니다. 처음 한 번은 PDF를 읽는 부품(pdfplumber)을 내려받는 데 인터넷이 필요합니다.
+- **마크다운**: 표만 검사합니다. 본문에 적힌 이름만으로는 막지 않습니다.
 - **! 명령**: 대화창에 `! cat 명단.csv`처럼 직접 입력하면 훅이 돌지 않습니다. 파일이 그대로 넘어가므로 말로 요청합니다.
 - **막기는 로컬 전용**: 일반 채팅과 클라우드에서 도는 작업에서는 훅이 돌지 않아 원본 열기를 막지 못합니다. 가리기는 [스킬판](#스킬판)으로 할 수 있습니다.
 - **규칙 기반**: 코드 레벨에서 필터링하므로 추론이나 판단이 필요한 데이터는 거르지 못합니다. 예를 들어 "지원이 필요함"의 "지원"이 사람인지 낱말인지 구분하지 못합니다.
@@ -155,6 +157,10 @@ AI가 만든 작은 가상 표라 실제 파일에서는 더 놓칠 수 있습�
 | 옛 xls, 옛 한셀 cell | 새 xlsx로 저장 |
 | xlsb, ods, numbers | 막고 xlsx로 다시 저장 안내 |
 | 암호 걸린 표 파일 | 막고 xlsx로 다시 저장 안내 |
+| 한글 hwp(5.0 이후)·hwpx, 워드 doc(97 이후)·docx, pdf, md | 가려서 읽기만 |
+| 암호 걸린 문서, 한글 3.0 이하 | 막고 다시 저장 안내 |
+
+문서는 본문과 표를 차례대로 가려서 보여 주며, 문서에 글을 써넣는 기능은 없습니다. 한글문서와 워드는 가릴 것이 하나라도 있으면 원본 열기를 막습니다. 신청서처럼 항목 옆에 값을 적은 표와 사람이 옆으로 늘어선 표도 엑셀을 포함해 칸마다 가립니다.
 
 ## 놓친 열 제보
 
@@ -188,4 +194,4 @@ AI가 만든 작은 가상 표라 실제 파일에서는 더 놓칠 수 있습�
 
 ## 라이선스
 
-[MIT](LICENSE) 라이선스를 따릅니다. 낱말 목록의 출처는 행정안전부 [공공데이터 공통표준용어](https://www.data.go.kr/data/15156379/fileData.do)와 [공통표준단어](https://www.data.go.kr/data/15156439/fileData.do), 국립국어원 [한국어 학습용 어휘 목록](https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70)(공공누리 제1유형)입니다. 한셀 견본 일부는 [Untack](https://github.com/LimePencil/untack)의 MIT 자료입니다. 직함 목록은 공무원·교원 관련 법령, 경기도교육청 직종표, [ko-pii](https://github.com/Marker-Inc-Korea/ko-pii)의 MIT 자료에서 옮겼습니다. 목록별 개수와 직접 정한 낱말은 [낱말 목록의 출처](docs/accuracy.md#낱말-목록의-출처)에 있습니다.
+[MIT](LICENSE) 라이선스를 따릅니다. 낱말 목록의 출처는 행정안전부 [공공데이터 공통표준용어](https://www.data.go.kr/data/15156379/fileData.do)와 [공통표준단어](https://www.data.go.kr/data/15156439/fileData.do), 국립국어원 [한국어 학습용 어휘 목록](https://www.korean.go.kr/front_eng/down/down_02V.do?etc_seq=70)(공공누리 제1유형)입니다. 한셀 견본 일부는 [Untack](https://github.com/LimePencil/untack)의 MIT 자료입니다. 직함 목록은 공무원·교원 관련 법령, 경기도교육청 직종표, [ko-pii](https://github.com/Marker-Inc-Korea/ko-pii)의 MIT 자료에서 옮겼습니다. 한글문서(hwp) 읽기는 [syhwp](https://github.com/sysphere/syhwp)(MIT), 옛 워드(doc) 읽기는 [doc2docx](https://github.com/HuiTurn/doc2docx)(MIT), PDF 읽기는 [pdfplumber](https://github.com/jsvine/pdfplumber)(MIT)를 씁니다. 본 제품은 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. 목록별 개수와 직접 정한 낱말은 [낱말 목록의 출처](docs/accuracy.md#낱말-목록의-출처)에 있습니다.

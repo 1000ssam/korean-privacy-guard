@@ -80,22 +80,20 @@ class _Map:
                 q = s.at.get((i, j))
                 if q and q != p and q not in seen: seen.append(q); yield q
 
-_WHO = re.compile(r'(?:인|자|생|객|님|가족|학생|아동|청소년|어르신|환자|회원|고객|담당|(?:조합|종업|직|사|위|연구|단|대|팀|부|교|임|상담|봉사|요)원|(?:차|선|화|건물|건축|사업|소유|세대|점포|업|견|묘|예금|지|혼)주|(?:기|강|교|의|호|도우|지도|지원|상담|복지|보호|세무|통역|영양|치료|관리)사)$')
-_ROLE = set('원아 차주 환아 기사 강사 회원 고객 봉사자 신고인 신청인 구매자 이용자 이용인 조합원 주문자 문의자 양수인 양도인 임차인 임대인 지원자 제보자 인솔자 주최자 추천인 민원인 매수인 매도인 연수생 강습생 장학생 안내자 공급자 진정인 채무자 채권자 고소인 도급인 수급인 소유주 차주 선주 화주 건축주 사업주'.split())
 def _who(v):
-    """'매수인', '청소년명', '신고인/소유주'처럼 사람을 가리키는 말로 보이는 항목 이름. 옆의 값이 사람 이름일 때만 쓴다."""
-    from . import tables as T
+    """사람을 가리키는 말로 끝나는 항목 이름. 낱말은 정부 표준용어에서 뽑은 PEOPLE과 법령에서 옮긴 직함만 쓴다(시험에서 본 낱말을 손으로 더하지 않는다). 옆의 값이 사람 이름일 때만 쓴다."""
+    from . import tables as T, titles
     full = W.N(re.sub(r'\([^)]*\)', '', v)); n = re.sub(r'(?:성명|이름|명)$', '', full)
-    if T._strong(full) and full not in _ROLE and not (n != full and (n in _ROLE or n in W.PEOPLE)): return ''   # '임채원', '김춘자'는 '원', '자'로 끝나도 이름이다
     if not n or len(v) > 16 or re.search(r'\d', v) or T._sentence(v) or T.THING.search(W.N(v)): return ''
-    return '성명?' if n in _ROLE or _WHO.search(n) or W.person_word(full) else '이름?' if n != full else ''
+    if W.person_word(full) or any(n.endswith(t) for t in titles.ALL if len(t) > 1): return '성명?'
+    return '이름?' if n != full and not T._strong(full) else ''
 def _named(v):
-    """사람을 가리키는 항목 옆에 있을 때 이름으로 볼 값"""
+    """사람을 가리키는 항목 옆에 있을 때 이름으로 볼 값: 이름 꼴, 띄어 쓴 외국 이름 꼴, '별이(윤가람)'"""
     from . import tables as T
-    v = re.sub(r'^故\s*', '', v.strip()); inner = re.fullmatch(r'[^()]{1,12}\(([^()]{2,20})\)', v)
+    v = v.strip(); inner = re.fullmatch(r'[^()]{1,12}\(([^()]{2,20})\)', v)
     if inner and _name(inner[1]): return True
-    if re.fullmatch(r"[A-ZÀ-Þ][\w'’\-]*(?:[ /][A-ZÀ-Þ][\w'’\-]*){1,3}", v) and not all(x.lower() in T.EN for x in re.split(r'[ /]', v)): return True   # 'Ahmed Rahimi', 'DUBOIS/CAMILLE MS'
-    return _name(v) or _abroad(v) or not T._known(v) and (T._surnamed(v) or bool(re.fullmatch(r'[가-힣]{3}', v)) and v[0] in W.SUR_ALL and v not in W.NOT and not T._TITLE_END.search(v) and not re.search(r'[시군구읍면동리권장점팀부과실계]$', v))
+    if re.fullmatch(r"[A-ZÀ-Þ][\w'’\-]*(?:[ /][A-ZÀ-Þ][\w'’\-]*){1,3}", v) and not all(x.lower() in T.EN for x in re.split(r'[ /]', v)): return True
+    return _name(v) or _abroad(v) or T._surnamed(v) and not T._known(v)
 def _pair(k, v):
     """항목 이름과 그 옆 칸이 '성명 | 윤가람'처럼 짝을 이루면 그 종류"""
     from . import tables as T
@@ -236,7 +234,7 @@ def misread(sh, header, data):
     if pairs and not data and not all(word(top[c]) or _who(top[c]) for c in cells): return True
     if pairs >= 2 and pairs * 2 >= .7 * len(cells) and len(data) <= 12: return True
     def led(c):                                                     # 그 열이 서로 다른 항목 이름으로 이어지는지
-        xs = [rows[q][c] for q in data if c in rows[q]]; return len(set(xs)) == len(xs) and sum(word(x) or _who(x) in ('성명?',) and x in _ROLE for x in xs) >= .5 * len(xs)
+        xs = [rows[q][c] for q in data if c in rows[q]]; return len(set(xs)) == len(xs) and sum(word(x) or _who(x) == '성명?' for x in xs) >= .5 * len(xs)
     for r in data[:60]:                                             # 아래 줄에서: 왼쪽 끝이 항목 이름이고 그 값 위에 열 이름이 없다
         line = rows[r]; cs = sorted(line)
         for i, (c, d) in enumerate(zip(cs, cs[1:])):
@@ -272,6 +270,7 @@ def grid_kinds(sh, t):
         if k == '성명': return T._person_like(v)
         if k == '보호자': return bool(T._names_in(v))
         if k == '성명?' and _who(lab): return _named(v) or bool(re.fullmatch(r'[가-힣]{2,7}', v)) and not T._known(v) and not T._TITLE_END.search(v)
+        if k == '이름?': return T._strong(v)                         # 모르는 '…명' 항목이라도 view가 이름으로 가리는 값이면 원본도 막는다
         if k in ('성명?', '교직원?'): return _name(v) or _abroad(v)
         if k == '전화번호': return bool(W.MOB.search(v))
         if k == '이메일': return '@' in v and not W.OFFICE.match(v)

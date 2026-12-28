@@ -123,3 +123,16 @@ def test_antigravity_truncated_output_reads_full_file(box, tmp_path):
     o = json.loads(agy_raw(e).stdout); assert set(o) == {'overwriteResult'}; clean(o['overwriteResult'])
     files = saved(o['overwriteResult']); assert len(files) == 1
     v, bad = call('view', {'path': files[0]}); assert not bad and v['자료 줄 수'] == 12, v
+
+def test_truncated_google_sheets_rowdata_is_blocked(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
+    full = json.dumps({'sheets': [{'properties': {'title': 'Sheet1'}, 'data': [{'rowData': [{'values': [{'formattedValue': c, 'userEnteredValue': {'stringValue': c}} for c in r]} for r in ROWS]}]}]}, ensure_ascii=False)
+    for cut in (
+        full[:int(len(full) * 0.45)],
+        full[:900] + '\n<truncated 3000 bytes from the middle of the output>\n' + full[-900:],
+        full[:full.index(S.SID[0]) + 3] + '\n<truncated 3000 bytes from the middle of the output>\n' + full[-900:],
+    ):
+        t = I.check(cut); assert t and len(saved(t)) == 1; clean(t)
+    # 개인정보 없는 rowData 잘림은 여전히 통과
+    fine = json.dumps({'sheets': [{'data': [{'rowData': [{'values': [{'formattedValue': c} for c in r]} for r in [['반', '국어'], ['1반', '71'], ['2반', '72'], ['3반', '73']]]}]}]}, ensure_ascii=False)
+    assert I.check(fine[:len(fine) - 40]) is None

@@ -75,7 +75,7 @@ def _split(text):
     return out
 
 def _cut_rows(s):
-    """끝이 잘린 JSON에서 온전한 줄까지만 살린다: {"values": [[칸…], [칸…], [칸"""
+    """끝이나 가운데가 잘린 JSON에서 온전한 줄까지만 살린다: {"values": [[칸…], [칸…], [칸"""
     m = re.search(r'"(?:values|rows|data)"\s*:\s*\[\s*(?=\[)', s); out = []; dec = json.JSONDecoder()
     i = m.end() if m else len(s)
     while i < len(s) and s[i] == '[':
@@ -84,6 +84,30 @@ def _cut_rows(s):
         out.append([_leaf(c) for c in r]); g = re.compile(r'\s*,\s*').match(s, i)
         if not g: break
         i = g.end()
+    if m and len(out) < 2 and '<truncated' in s:
+        base = pos = s.find('<truncated')
+        for h in re.finditer(r'\[', s[base:]):
+            at = base + h.start()
+            if at < pos: continue
+            try: r, end = dec.raw_decode(s, at)
+            except (ValueError, RecursionError): continue
+            if isinstance(r, list) and r and all(not isinstance(c, (dict, list)) for c in r): out.append([_leaf(c) for c in r]); pos = end
+            if len(out) >= 2000: break
+    return out if len(out) >= 2 else None
+
+def _cut_rowdata(s):
+    """끝이나 가운데가 잘린 Google Sheets rowData JSON에서 온전한 {"values":[...]} 행들을 살린다."""
+    if '"rowData"' not in s: return None
+    dec = json.JSONDecoder(); out, pos = [], 0
+    for m in re.finditer(r'\{\s*"values"\s*:\s*\[', s):
+        if m.start() < pos: continue
+        try: obj, end = dec.raw_decode(s, m.start())
+        except (ValueError, RecursionError): continue
+        if isinstance(obj, dict) and isinstance(obj.get('values'), list):
+            row = [_leaf(c) for c in obj['values']]
+            if any(row): out.append(row)
+            pos = end
+        if len(out) >= 5000: break
     return out if len(out) >= 2 else None
 
 def _cut_props(s):
@@ -156,7 +180,7 @@ def found(value, depth=0, room=None, _from_list=False):
                 if '<truncated' in s: break
                 continue
             if end - m.start() > 40: return found(v, depth + 1, room) + found(s[end:], depth + 1, room)
-        cut = _cut_rows(s)
+        cut = _cut_rows(s) or _cut_rowdata(s)
         if cut: return [('rows', cut)]
         rec = _cut_records(s)
         if rec: return [('rows', rec)]

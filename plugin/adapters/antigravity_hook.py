@@ -76,6 +76,19 @@ def opened(d):
 def late():
     if deny('[AI 개인정보 보호기] 파일 검사가 너무 오래 걸려 안전하게 막았습니다. 파일 이름을 하나씩 적어 명령을 나누어 다시 시도하고, 계속되면 사용자에게 알리세요.'): os._exit(0)
 
+def _full_output(res):
+    """안티그래비티가 긴 출력을 잘라 파일에 남겼으면 그 전체 파일을 읽어 검사한다."""
+    if not isinstance(res, str) or 'output.txt' not in res: return res
+    m = re.search(r'file://([^\s\'"<>]+[/\\]\.system_generated[/\\]steps[/\\]\d+[/\\]output\.txt)\b', res)
+    if not m: return res
+    from urllib.parse import unquote
+    p = unquote(m[1])
+    if os.name == 'nt' and re.match(r'^/[A-Za-z]:', p): p = p[1:]
+    try:
+        if os.path.isfile(p) and os.path.getsize(p) < 50_000_000: return open(p, encoding='utf-8', errors='replace').read()
+    except OSError: pass
+    return res
+
 def after(d):
     """도구가 돌아온 뒤: 인터넷이나 데이터베이스에서 가져온 표에 개인정보가 있으면 바꿔 끼울 글을 돌려준다."""
     c = d.get('toolCall') or {}; tool, inp = c.get('name') or '', c.get('args') or {}
@@ -83,7 +96,7 @@ def after(d):
     if own(tool, inp) or tool in TALK or tool in ('read_file', 'edit_file'): return None
     name = '%s %s' % (inp.get('ServerName', ''), inp.get('ToolName', '')) if tool == 'call_mcp_tool' else tool
     if not incoming.wanted(name, str(inp.get('CommandLine') or '') if tool == 'run_command' else None): return None
-    try: text = incoming.check(d.get('result') or '')
+    try: text = incoming.check(_full_output(d.get('result') or ''))
     except Exception as e: return '[AI 개인정보 보호기] 가져온 결과를 검사하다가 오류(%s)가 나서 내용을 넘기지 않았습니다. 사용자에게 엑셀로 내려받아 달라고 하거나, 범위를 줄여 다시 시도하세요.' % type(e).__name__
     if not text: return None
     from stg import allow, guard as g

@@ -86,7 +86,59 @@ def _cut_rows(s):
         i = g.end()
     return out if len(out) >= 2 else None
 
-def found(value, depth=0, room=None):
+def _cut_props(s):
+    """가운데가 잘려 닫히지 않은 "properties":{...} 안에서 온전한 "열":{...} 쌍만 건진다."""
+    dec = json.JSONDecoder(); rs = []
+    for m in re.finditer(r'"(?:properties|fields)"\s*:\s*\{', s):
+        i, r = m.end(), {}
+        while i < len(s) and len(r) < 120:
+            ws = re.match(r'\s*,?\s*', s[i:]); i += ws.end() if ws else 0
+            if i >= len(s) or s[i] != '"': break
+            try: k, j = dec.raw_decode(s, i)
+            except (ValueError, RecursionError): break
+            col = re.match(r'\s*:\s*', s[j:])
+            if not col: break
+            try: v, i = dec.raw_decode(s, j + col.end())
+            except (ValueError, RecursionError): break
+            if not META.match(str(k)):
+                leaf = _leaf(v)
+                if leaf: r[str(k)] = leaf
+        if r: rs.append(r)
+        if len(rs) >= 200: break
+    return rs
+
+def _cut_records(s):
+    """끝이나 가운데가 잘린 JSON에서 온전한 레코드 객체들(노션 페이지, 사전 배열)을 살린다."""
+    has_prop = '"properties"' in s or '"fields"' in s
+    if not has_prop and not re.search(r'"(?:results|items|records|rows|data)"\s*:\s*\[\s*\{', s): return None
+    dec = json.JSONDecoder(); rs, seen, pos = [], set(), 0
+    if has_prop:
+        for m in re.finditer(r'\{\s*"(?:object|id|properties|fields|url)"\s*:', s):
+            if m.start() < pos: continue
+            try: obj, end = dec.raw_decode(s, m.start())
+            except (ValueError, RecursionError): continue
+            if isinstance(obj, dict) and (isinstance(obj.get('properties'), dict) or isinstance(obj.get('fields'), dict)):
+                r = _record(obj)
+                if r:
+                    k = json.dumps(r, ensure_ascii=False, sort_keys=True)
+                    if k not in seen: seen.add(k); rs.append(r)
+                pos = end
+            if len(rs) >= 500: break
+        if not rs: rs = _cut_props(s)
+    if not rs:
+        for m in re.finditer(r'"(?:results|items|records|rows|data)"\s*:\s*\[\s*(?=\{)', s):
+            i = m.end()
+            while i < len(s) and s[i] == '{' and len(rs) < 500:
+                try: obj, i = dec.raw_decode(s, i)
+                except (ValueError, RecursionError): break
+                r = _record(obj)
+                if r: rs.append(r)
+                g = re.compile(r'\s*,\s*').match(s, i)
+                if not g: break
+                i = g.end()
+    return _from_records(rs) if rs else None
+
+def found(value, depth=0, room=None, _from_list=False):
     """결과 속의 표들과 엑셀 파일들: [('rows', [[칸…]…]) | ('file', bytes)]"""
     room = room if room is not None else [400]; out = []
     if depth > 9 or room[0] <= 0: return out
@@ -97,13 +149,17 @@ def found(value, depth=0, room=None):
         if s[0] in '[{':
             try: return found(json.loads(s), depth + 1, room)
             except (ValueError, RecursionError): pass
-        for m in list(re.finditer(r'(?m)^[\[{]', s))[:5] if '<properties>' not in s else ():             # 앞에 안내 글이 붙은 여러 줄 JSON(명령줄 도구의 출력)
+        for m in list(re.finditer(r'(?m)^[\[{]', s))[:20] if '<properties>' not in s else ():             # 앞에 안내 글이 붙은 여러 줄 JSON(명령줄 도구의 출력)
             if m.start() == 0: continue
             try: v, end = json.JSONDecoder().raw_decode(s, m.start())
-            except (ValueError, RecursionError): continue
+            except (ValueError, RecursionError):
+                if '<truncated' in s: break
+                continue
             if end - m.start() > 40: return found(v, depth + 1, room) + found(s[end:], depth + 1, room)
         cut = _cut_rows(s)
         if cut: return [('rows', cut)]
+        rec = _cut_records(s)
+        if rec: return [('rows', rec)]
         if re.match(r'UEsDB|0M8R4K', s) and re.fullmatch(r'[A-Za-z0-9+/=\s]+', s[:4000]):
             try: return [('file', base64.b64decode(re.sub(r'\s', '', s)))]
             except (binascii.Error, ValueError): return out
@@ -125,13 +181,14 @@ def found(value, depth=0, room=None):
         if len(value) >= 2 and all(isinstance(x, list) for x in value): return [('rows', [[_leaf(c) for c in r] for r in value])]
         if value and all(isinstance(x, dict) and isinstance(x.get('values'), list) for x in value): return [('rows', [[_leaf(c) for c in x['values']] for x in value])]
         plain = value and all(isinstance(x, dict) and x.get('type') in ('text', 'image', 'resource', 'resource_link', 'audio') for x in value)
+        grouped = False
         if value and not plain:
             rs = [r for r in map(_record, value) if r]
-            if rs and (len(rs) >= 2 or any(isinstance(x, dict) and ('properties' in x or 'fields' in x) for x in value)): out.append(('rows', _from_records(rs)))
-        for x in value[:300]: out += found(x, depth + 1, room)
+            if rs and (len(rs) >= 2 or any(isinstance(x, dict) and ('properties' in x or 'fields' in x) for x in value)): out.append(('rows', _from_records(rs))); grouped = True
+        for x in value[:300]: out += found(x, depth + 1, room, _from_list=grouped)
         return out
     if isinstance(value, dict):
-        if isinstance(value.get('properties'), dict) and value.get('object') != 'database' and value.get('object') != 'data_source':
+        if not _from_list and isinstance(value.get('properties'), dict) and value.get('object') != 'database' and value.get('object') != 'data_source':
             r = _record(value)
             if r: out.append(('rows', _from_records([r])))
         for k, x in value.items():

@@ -99,3 +99,27 @@ def test_markdown_table_with_commas_is_one_table(monkeypatch, tmp_path):
     monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
     t = I.check('## Table\n| 신청인 | 이메일 | 금액 | 비고 |\n| :-: | :-: | :-: | :-: |\n| 윤가람 | ga\\_ram@example.com | 30,000 | 가\\|나 |\n| 조은별 | eun@example.com | 1,200,000 | |\n| 한도윤 | do@example.com | 20,000 | |\n\n### 끝\n')
     assert len(saved(t)) == 1; import csv; r = list(csv.reader(open(saved(t)[0], encoding='utf-8-sig'))); assert r[1] == ['윤가람', 'ga_ram@example.com', '30,000', '가|나'] and len(r) == 4
+
+def test_notion_list_saves_single_csv(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
+    t = I.check(SHAPES['노션 목록'](tmp_path)); assert t and len(saved(t)) == 1
+    v, bad = call('view', {'path': saved(t)[0]}); assert not bad and v['자료 줄 수'] == 12, v
+
+def test_middle_truncated_notion_json_is_blocked(monkeypatch, tmp_path):
+    monkeypatch.setenv('HOME', str(tmp_path)); monkeypatch.setenv('USERPROFILE', str(tmp_path))
+    full = json.dumps({'object': 'list', 'results': [notion(r) for r in ROWS[1:]]}, ensure_ascii=False)
+    cut = 'Command exited with code 0.\n\nCommand output:\n' + full[:600] + '\n<truncated 2000 of 3000 bytes from the middle of the output>\n' + full[-600:]
+    t = I.check(cut); assert t and len(saved(t)) == 1; clean(t)
+    # 단 1개 행의 properties 중간이 잘려 닫히지 않은 경우에도 막는다
+    one = json.dumps({'object': 'list', 'results': [notion(ROWS[1])]}, ensure_ascii=False)
+    t2 = I.check(one[:one.index('연락처') + 20]); assert t2; clean(t2)
+
+def test_antigravity_truncated_output_reads_full_file(box, tmp_path):
+    full = 'Command exited with code 0.\n\nCommand output:\n' + json.dumps({'object': 'list', 'results': [notion(r) for r in ROWS[1:]]}, ensure_ascii=False)
+    out = tmp_path / 'brain' / 'c' / '.system_generated' / 'steps' / '174' / 'output.txt'; out.parent.mkdir(parents=True); out.write_text(full, encoding='utf-8')
+    uri = out.as_uri()
+    preview = f"The tool's output was truncated due to being too long. You can find the full output in a file at {uri}.\n\nHere is a preview with the middle of the output truncated:\n{full[:400]}\n<truncated 1000 of 2000 bytes from the middle of the output>\n{full[-400:]}"
+    e = agy_event('run_command', {'CommandLine': 'node -e "notion.call()"'}, box); e.update(hookEventName='PostToolUse', result=preview)
+    o = json.loads(agy_raw(e).stdout); assert set(o) == {'overwriteResult'}; clean(o['overwriteResult'])
+    files = saved(o['overwriteResult']); assert len(files) == 1
+    v, bad = call('view', {'path': files[0]}); assert not bad and v['자료 줄 수'] == 12, v

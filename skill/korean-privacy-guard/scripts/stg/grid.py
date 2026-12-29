@@ -111,6 +111,16 @@ def _abroad(v):
     p = v.split(); return 2 <= len(p) <= 4 and all(re.fullmatch(r'[가-힣]{1,6}', x) and (len(x) == 1 or x not in T.VOC and x not in W.NOT) for x in p) and any(len(x) > 1 for x in p)
 
 def scan(sh):
+    from . import glue
+    g = _scan(sh)
+    if not glue.split(sh): return g
+    for by in ('', ' '):
+        h = _scan(glue.sheet(sh, by))
+        for q, k in h.hide.items():
+            if q not in g.hide and '\n' in sh.rows[q[0]][q[1]]: g.hide[q] = k; g.labels.discard(q)
+        g.sure += [x for x in h.sure if x not in g.sure]
+    return g
+def _scan(sh):
     """가릴 칸을 모두 찾는다."""
     from . import tables as T
     g = Grid(); m = _Map(sh); kind, plain = {}, set()

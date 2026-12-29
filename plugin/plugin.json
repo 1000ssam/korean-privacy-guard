@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "korean-privacy-guard",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "표 파일(xlsx·xls·cell·csv), 문서(hwp·hwpx·doc·docx·pdf·md), 구글 시트·노션 데이터베이스의 개인정보가 AI에게 넘어가는 것을 줄입니다.",
   "author": {
     "name": "korean-privacy-guard contributors"

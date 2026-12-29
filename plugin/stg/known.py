@@ -28,7 +28,8 @@ _SPLIT = re.compile(r'(\s*[,/·;\n]\s*)')
 def _key(v): return re.sub(r'\s', '', unicodedata.normalize('NFC', v)).lower()
 def _names(v):
     """한 칸에 든 이름들. 앞뒤 번호·직함·괄호는 뗀다."""
-    for x in _SPLIT.split(v)[::2]:
+    from . import glue
+    for x in _SPLIT.split(glue.name(v))[::2]:
         x = re.sub(r'\s*\([^)]*\)\s*$', '', x).strip().lstrip('故').strip(); m = re.fullmatch(r'[\d\s학년반번.)\-_:]*(\D+)', x); x = W._JOBS.sub('', (m[1] if m else x).strip()).strip()
         if len(x) <= 30 and x not in VOC and x not in W.NOT and (re.fullmatch(r'[가-힣]{2,8}|[가-힣]{1,8}(?: [가-힣]{1,8}){1,4}', x) and len(_key(x)) >= 2 or re.fullmatch(r"[A-Za-z][A-Za-z.'\-]*(?: [A-Za-z][A-Za-z.'\-]*){0,3}", x) and len(x) >= 4): yield x
 def _given(n):
@@ -71,7 +72,7 @@ def told(sh, t):
 class Known:
     def __init__(s, sheets, one=None):
         """one을 주면 [본인]·[타인] 대신 그 표시로 바꾼다. 서식이나 문서에는 줄마다의 '본인'이 없다."""
-        s.names, s.given, s.numbers, phrases = set(), set(), set(), set(); s.one = one
+        s.names, s.given, s.numbers, phrases = set(), set(), set(), set(); s.one = one; s.whole = None; s.size = None
         for sh in sheets:
             t = find_table(sh)
             if t.problem:
@@ -124,5 +125,11 @@ class Known:
             if s.phrase: new = s.phrase.sub(lambda m: tag(_key(m[0])), new)
             new = _ABC.sub(s.one or '[타인]', s._run(new, tag))
             if s.numbers: new = re.sub(r'(?<![\w-])[\w-]{5,}', lambda m: tag(m[0]) if m[0] in s.numbers else m[0], new)
+        if s.whole is None or s.size != (len(s.names), len(s.numbers)):     # 세 글자 이상 이름과 번호는 앞뒤에 무엇이 붙어도, 사이가 벌어져도 찾는다
+            loose = lambda ks: '|'.join(r'\s*'.join(map(re.escape, k)) for k in sorted(ks, key=len, reverse=True)); ks = [k for k in s.names if len(k) >= 3 and re.fullmatch(r'[가-힣]+', k)]
+            s.size = (len(s.names), len(s.numbers)); s.whole = [re.compile(loose(x)) if x and len(x) <= 3000 else False for x in (ks, s.numbers)]
+        a, b = s.whole
+        if a: new = a.sub(lambda m: tag(_key(m[0])), new)
+        if b: new = b.sub(lambda m: tag(re.sub(r'\s', '', m[0])), new)
         s.count += new != v
         return new

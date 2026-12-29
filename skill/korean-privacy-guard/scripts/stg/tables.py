@@ -91,6 +91,9 @@ def _header_kind(label):
 PAT = (('주민번호', W.RRN), ('전화번호', W.MOB), ('전화번호', W.TEL), ('이메일', W.MAIL), ('여권번호', W.PASS), ('여권번호', W.PASS2), ('면허번호', W.LIC), ('면허번호', W.LIC2), ('계좌', W.ACC), ('계좌', W.ACC2))
 FIXED = ('주민번호', '여권번호', '면허번호')                          # 법이 따로 정한 고유식별정보. 허용해도 원본을 열지 않는다
 def scrub(v):
+    from . import glue
+    v = _scrub(v); return glue.marks(v, PAT) if '\n' in v else v
+def _scrub(v):
     """줄글 속에서도 형식이 분명한 번호·전자우편만 표시로 바꾼다."""
     for k, p in PAT: v = p.sub(lambda m: (m.groupdict().get('k') or '') + '[' + k + ']', v)
     return v
@@ -252,6 +255,19 @@ def _each_person(n, vals):
     return len(vals) >= 3 and len(set(vals)) == len(vals) and bool(re.search(r'.(?:번호|사번|no|id|코드)$', n)) and not _THING_ID.search(n) and not re.search(r'문항|좌석|순번|연번|호실|차시|사건', n) and all(re.search(r'\d', v) and 4 <= len(v) <= 30 for v in vals)
 
 def find_table(sh, grid=True):
+    """줄이 나뉜 칸이 있으면 붙인 글로도 보고, 어느 한쪽에서 개인정보로 나온 열은 뺀다."""
+    from . import glue
+    t = _find_table(sh, grid)
+    if not glue.split(sh): return t
+    for by in ('', ' '):                                            # '010-/1234'는 붙여야, 'KIM/YOUNGSU'는 띄워야 보인다
+        u = _find_table(glue.sheet(sh, by), grid)
+        if t.problem and not u.problem: t = u; continue
+        if not t.problem and not u.problem and t.header == u.header:
+            more = {x.c: x.kind for x in u.columns}
+            for x in t.columns:
+                if x.kind is None and not x.opened: x.kind = more.get(x.c)
+    return t
+def _find_table(sh, grid=True):
     """grid가 거짓이면 서식을 명단으로 잘못 보았는지 다시 살피지 않는다(grid.py가 줄과 열을 바꿔 부를 때)."""
     t = Table(); rows = sh.rows; order = sorted(rows)
     if not order: t.problem = '빈 시트'; return t
@@ -457,6 +473,16 @@ def judge(book):
     return judge_book(book)
 
 def judge_book(book):
+    from . import glue
+    v, why = _judge_book(book); mail = book.kind == 'pdf' and v == '막음' and set(why) <= {'이메일'}
+    if mail: why = sorted({*why, *(k for sh in book.sheets if sh.rows and not sh.note for t in [find_table(sh)] for k in grid_kinds(sh, t) + [x.kind for x in t.columns if x.kind in STRONG and x.type != '빈칸' and header_kind(x.raw) in STRONG])})   # PDF는 메일만 있으면 통과시키므로 다른 것이 더 있는지 끝까지 본다
+    if v == '막음' and not mail or not any(map(glue.split, book.sheets)): return v, why
+    for by in ('', ' '):
+        a, b = _judge_book(glue.book(book, by))
+        if a == '막음' and not mail: return a, b
+        if mail: why = sorted({*why, *b})
+    return v, why
+def _judge_book(book):
     """파일을 직접 읽어도 되는지: ('막음'|'모름'|'통과', [식별 열 종류])"""
     sheets = []
     for sh in book.sheets:

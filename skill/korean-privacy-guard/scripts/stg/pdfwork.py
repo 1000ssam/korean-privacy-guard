@@ -21,6 +21,23 @@ def lines(page, boxes):
         res.append((top, t, gap))
     return res
 
+def joined(crop, a, c, pad):
+    """칸 안의 줄을 잇는다. 다음 말이 윗줄에 들어갈 자리가 있었으면 일부러 바꾼 줄, 없었으면 칸이 좁아 꺾인 줄이다."""
+    ls = crop.extract_text_lines(x_tolerance=1.5, return_chars=True)
+    if len(ls) < 2: return (crop.extract_text(x_tolerance=1.5) or '').strip()
+    out = ls[0]['text'].strip()
+    for u, v in zip(ls, ls[1:]):
+        t = v['text'].strip(); ch = [x for x in v['chars'] if x['text'].strip()]
+        if not t or not ch: continue
+        w = ch[0]['x1']; n = len(t.split()[0]); w = ch[min(n, len(ch)) - 1]['x1'] - ch[0]['x0']; one = ch[0]['x1'] - ch[0]['x0']; room = (c - a - 2 * pad) - (u['x1'] - u['x0'])
+        spaced = any(x['text'].isspace() and x['x0'] >= u['x1'] - 1 and abs(x['top'] - u['top']) < 4 for x in crop.chars)
+        if room > w + one * .5: out += '\n' + t
+        elif re.search(r'[-@._]$', out) and t[0].isascii(): out += t
+        elif spaced: out += ' ' + t
+        elif room < one * 1.05: out += t
+        else: out += ' ' + t
+    return out
+
 def grid(table):
     """선으로 나뉜 표를 병합까지 살린 칸으로: (칸, 병합, 세로 선 자리)"""
     xs = sorted({round(c[0]) for c in table.cells} | {round(c[2]) for c in table.cells}); ys = sorted({round(c[1]) for c in table.cells} | {round(c[3]) for c in table.cells})
@@ -32,10 +49,15 @@ def grid(table):
             if not out or v - out[-1] > 3: out.append(v)
         return out
     xs, ys = thin(xs), thin(ys); cells, merges = [], []
+    gaps = []
+    for a, b, c, d in table.cells:
+        q = [x['x0'] - a for x in table.page.crop((max(a, table.page.bbox[0]), max(b, table.page.bbox[1]), min(c, table.page.bbox[2]), min(d, table.page.bbox[3])), strict=False).chars if x['text'].strip()]
+        if q: gaps.append(min(q)); right = [c - x['x1'] for x in table.page.crop((max(a, table.page.bbox[0]), max(b, table.page.bbox[1]), min(c, table.page.bbox[2]), min(d, table.page.bbox[3])), strict=False).chars if x['text'].strip()]; gaps.append(max(0, min(right)))
+    pad = max(0, min(gaps)) if gaps else 0
     for a, b, c, d in table.cells:
         r, q, k, m = near(b, ys), near(d, ys), near(a, xs), near(c, xs)
         if q <= r or m <= k: continue
-        t = (table.page.crop((max(a, table.page.bbox[0]), max(b, table.page.bbox[1]), min(c, table.page.bbox[2]), min(d, table.page.bbox[3])), strict=False).extract_text(x_tolerance=1.5) or '').strip()
+        t = joined(table.page.crop((max(a, table.page.bbox[0]), max(b, table.page.bbox[1]), min(c, table.page.bbox[2]), min(d, table.page.bbox[3])), strict=False), a, c, pad)
         cells.append((r, k, t))
         if q - r > 1 or m - k > 1: merges.append((r, k, q - 1, m - 1))
     return cells, merges, xs, len(ys) - 1
@@ -52,7 +74,7 @@ def main(path, limit, mode):
     doc.close()
     with pdfplumber.open(path) as p:
         for i, text in enumerate(texts):
-            if mode == 'judge' and not LIKELY.search(text): continue
+            if mode == 'judge' and not LIKELY.search(text) and not LIKELY.search(re.sub(r'\s+', '', text)): continue
             if time.monotonic() > end: out['cut'] = True; break
             page = p.pages[i]; items = []; boxes = []
             for t in page.find_tables():

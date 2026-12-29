@@ -81,7 +81,7 @@ class _Map:
                 if q and q != p and q not in seen: seen.append(q); yield q
 
 def _who(v):
-    """사람을 가리키는 말로 끝나는 항목 이름. 낱말은 정부 표준용어에서 뽑은 PEOPLE과 법령에서 옮긴 직함만 쓴다(시험에서 본 낱말을 손으로 더하지 않는다). 옆의 값이 사람 이름일 때만 쓴다."""
+    """사람을 가리키는 말로 끝나는 항목 이름. 낱말은 정부 표준용어에서 뽑은 PEOPLE, 직접 적은 roles.ALL, 법령에서 옮긴 직함을 쓴다. 옆의 값이 사람 이름일 때만 쓴다."""
     from . import tables as T, titles
     full = W.N(re.sub(r'\([^)]*\)', '', v)); n = re.sub(r'(?:성명|이름|명)$', '', full)
     if not n or len(v) > 16 or re.search(r'\d', v) or T._sentence(v) or T.THING.search(W.N(v)): return ''
@@ -132,6 +132,11 @@ def scan(sh):
     cn = {c: sum(q in label for q in v) for c, v in col.items()}; rn = {r: sum(q in label for q in v) for r, v in row.items()}
     def cs(p): return (cn[p[1]] - (p in label)) / (len(col[p[1]]) - 1) if len(col[p[1]]) > 1 else 0      # 같은 열의 다른 칸 가운데 항목 이름의 비율
     def rs(p): return (rn[p[0]] - (p in label)) / (len(row[p[0]]) - 1) if len(row[p[0]]) > 1 else 0
+    for r, line in row.items():                                     # '참여대상 | 초등학생', '항목 | 1조 조교'처럼 항목 이름이 줄지은 열의 바로 오른쪽 칸은 사람을 가리키는 말이어도 값이다
+        lead = False
+        for a, q in zip(line, line[1:]):
+            lead = kind.get(q, '').endswith('?') and cs(q) < .5 and (lead or a in label and cs(a) >= .5 and len(col[a[1]]) > 2)
+            if lead: del kind[q]; label.discard(q)
     def fits(k, v):
         if k in ('성명?', '이름?', '교직원?'): return _named(v) or bool(T._names_in(v)) or k == '성명?' and T._person_like(v) and not T._known(v) and not T._TITLE_END.search(v)
         return _fits(k, v) or k.rstrip('?') in ('성명', '이름', '보호자', '교직원') and _named(v)
@@ -176,6 +181,8 @@ def scan(sh):
                 if q in kind and not kind[q].endswith('?') or q[1] < p[1] and m.span.get(q, q)[1] > y0: break
                 g.hide.setdefault(q, k.rstrip('?')); g.labels.add(p)
             g.sure.append((k, m.text(d1), m.text(p)))
+        for q, s in ((r1, a), (d1, b)):                             # 고르지 않은 쪽도 바로 옆 칸이 이름이면 가린다
+            if s is not None and k in ('성명?', '이름?') and _named(m.text(q)): g.hide.setdefault(q, k.rstrip('?'))
     for p, k in kind.items(): mark(p, k, seen[p])
     # 열에 쓰는 규칙을 줄에도 쓴다: 사람이 옆으로 놓인 표
     first = {r: min(line) for r, line in sh.rows.items()}; lead = [m.text((r, c)) for r, c in first.items() if len(sh.rows[r]) > 1]
@@ -200,7 +207,8 @@ def scan(sh):
     if any(k in _FOLK + ('이름',) for k in g.hide.values()):         # 사람이 있는 표에서는 '차트번호', '조합원ID'도 그 사람의 번호로 본다
         for r, line in sh.rows.items():
             for c, v in line.items():
-                n = W.N(re.sub(r'\([^)]*\)', '', v))
+                n = W.N(re.sub(r'\([^)]*\)', '', v)); near = [next((q for _, q in m.right((r, c))), None), next(m.below((r, c)), None)]
+                if (r, c) not in kind and (r, c) not in g.hide and len(v) <= 20 and re.search(r'동호|세대|호수|호실', n) and any(q and re.fullmatch(r'\d{3,4}\s?(?:동|-)\s?\d{3,4}\s?호?', m.text(q)) for q in near): kind[r, c] = '주소'; mark((r, c), '주소', look((r, c), '주소')); continue   # 명단의 '세대 동호' 열과 같은 규칙
                 if (r, c) in kind or (r, c) in g.hide or len(v) > 20 or not re.search(r'.(?:번호|사번|no|id|코드)$', n) or T._THING_ID.search(n) or re.search(r'문항|좌석|순번|연번|호실|차시|사건', n): continue
                 kind[r, c] = '개인별 번호'; mark((r, c), '개인별 번호', look((r, c), '개인별 번호'))
     for q in list(g.hide):

@@ -2,7 +2,7 @@
 
 `korean-privacy-guard`
 
-![라이선스](https://img.shields.io/badge/라이선스-MIT-blue) ![버전](https://img.shields.io/badge/버전-0.3%20시험판-orange)
+![라이선스](https://img.shields.io/badge/라이선스-MIT-blue) ![버전](https://img.shields.io/badge/버전-0.3.1%20시험판-orange)
 
 코딩 에이전트(Claude Code, Codex, 안티그래비티)가 표나 문서를 열 때 이름과 연락처 같은 개인정보가 AI에 넘어가는 것을 막는 플러그인입니다. AI는 개인정보를 뺀 내용으로 작업합니다. 결과는 내 컴퓨터에서 원래 줄에 넣습니다.
 
@@ -67,6 +67,24 @@ agy plugin install ./korean-privacy-guard/plugin
 </details>
 
 **확인**: 에이전트를 다시 켠 뒤 "개인정보 보호기 확인해 줘"라고 말합니다. 에이전트가 플러그인에 든 가상 명단으로 시험합니다. 결과로 **막힘**과 **이름 빠짐** 두 가지를 알려 줍니다. Codex에서 반응이 없으면 `$check-privacy-guard`를 입력합니다.
+
+### 업데이트
+
+새 판이 나오면 대화창에 한 줄로 알려 줍니다. 이렇게 말하면 에이전트가 새 판으로 바꿉니다.
+
+```text
+개인정보 보호기 업데이트해 줘
+```
+
+알림은 0.3.1부터 나옵니다. 0.3 이하를 쓰고 있다면 한 번은 직접 업데이트해야 합니다.
+
+- **Claude Code**: `claude plugin marketplace update korean-privacy-guard`를 실행한 뒤 `claude plugin update korean-privacy-guard@korean-privacy-guard`
+- **Codex**: `codex plugin marketplace upgrade korean-privacy-guard`
+- **안티그래비티**: 저장소를 새로 받아 `agy plugin install ./korean-privacy-guard/plugin`
+
+업데이트한 뒤에는 프로그램을 다시 켭니다. **Codex는 훅을 다시 신뢰해야 막기가 작동합니다.** Claude Code에서는 `/plugin` > **Marketplaces** > korean-privacy-guard에서 자동 업데이트를 켤 수도 있습니다.
+
+**인터넷 접속**: 하루에 한 번 이 저장소의 [plugin.json](plugin/plugin.json)을 내려받아 버전 번호만 읽습니다. 표 내용, 파일 이름, 사용자 정보는 보내지 않습니다. 다른 웹 접속처럼 GitHub에 IP 주소는 남습니다. 끄려면 "보호기 업데이트 알림 꺼 줘"라고 말합니다. 끄면 확인도 하지 않습니다.
 
 ## 동작 방식
 

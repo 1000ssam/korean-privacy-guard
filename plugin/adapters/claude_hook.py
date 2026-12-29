@@ -9,7 +9,9 @@ else: sys.dont_write_bytecode = True
 T = 'mcp__plugin_korean-privacy-guard_table__'
 NAMES = {k: T + k for k in ('schema', 'view', 'run', 'write', 'save_original')}
 
+SAID = []
 def say(obj):
+    SAID.append(1)
     sys.stdout.buffer.write(json.dumps(obj, ensure_ascii=True).encode('ascii')); sys.stdout.flush()
 
 def deny(event, text):
@@ -70,7 +72,9 @@ def main():
         d = json.loads(sys.stdin.buffer.read().decode('utf-8')); event = d.get('hook_event_name') or event; prompt = d.get('prompt') or ''
         if event == 'PostToolUse': return after(d)
         r = decide(d)
-        if not r.block: return
+        if not r.block:
+            if event == 'UserPromptSubmit' and not SAID: news()
+            return
         if event == 'UserPromptSubmit':
             deny(event, '[AI 개인정보 보호기] @로 붙인 파일은 %s. @로 붙이면 파일 내용이 통째로 AI에게 넘어갑니다. @를 지우고 파일 이름이나 경로만 적어 다시 보내 주세요. 이름까지 든 원본을 꼭 넘겨야 하면 첫 줄에 "원본 허용 파일이름"이라고 적으세요.' % r.why.replace('입니다', '로 보입니다' if r.why.endswith('표입니다') else '입니다'))
             return
@@ -81,6 +85,12 @@ def main():
     except BaseException as e:
         if event == 'UserPromptSubmit' and '@' not in prompt: return   # 허용은 기록되지 않으므로 계속 막힌다.   # 파일을 붙이지 않은 대화까지 멈추지 않는다
         deny(event, '[AI 개인정보 보호기] 파일을 검사하다가 오류(%s)가 나서 안전하게 막았습니다. 개인정보와 관계없는 작업이라면 명령을 짧게 나누어 다시 시도하고, 계속되면 사용자에게 알리세요.' % type(e).__name__)
+
+def news():
+    """새 판이 나왔으면 사용자 화면에만 한 줄 보인다. AI에게는 넘기지 않는다."""
+    from stg import update
+    text = update.notice()
+    if text: say({'systemMessage': text})
 
 def tool_is_edit(d): return d.get('tool_name') in ('Edit', 'NotebookEdit')
 

@@ -6,7 +6,7 @@ sys.path.insert(0, str(PLUGIN)); sys.dont_write_bytecode = True
 
 @pytest.fixture(autouse=True)
 def state(tmp_path_factory, monkeypatch):
-    monkeypatch.setenv('STG_STATE_DIR', str(tmp_path_factory.mktemp('state')))
+    monkeypatch.setenv('STG_STATE_DIR', str(tmp_path_factory.mktemp('state'))); monkeypatch.setenv('KOREAN_PRIVACY_GUARD_NO_UPDATE_CHECK', '1')      # 시험 중에는 인터넷에 접속하지 않는다
 
 @pytest.fixture
 def box(tmp_path):

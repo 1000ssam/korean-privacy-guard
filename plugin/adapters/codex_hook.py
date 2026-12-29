@@ -79,6 +79,9 @@ def allowed(d):
         if notes and _once.acquire(blocking=False):
             o = {'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': '[AI 개인정보 보호기] 사용자가 원본 열기를 허용했습니다. ' + ' / '.join(notes) + '. 열 수 있다고 적힌 파일은 셸 명령(cat 등)으로 바로 읽으세요. 막히지 않습니다. privacy_table 도구는 허용한 파일에서도 이름을 빼고 보여 주므로 이 파일에는 쓰지 마세요. 이름 등 개인정보가 들어 있으니 필요한 만큼만 쓰세요. 허용되지 않은 파일이 있으면 사용자에게 까닭을 알리세요.'}}
             sys.stdout.buffer.write(json.dumps(o, ensure_ascii=True).encode('ascii')); sys.stdout.flush()
+        from stg import update
+        new = '' if _once.locked() else update.notice()
+        if new and _once.acquire(blocking=False): sys.stdout.buffer.write(json.dumps({'systemMessage': new}, ensure_ascii=True).encode('ascii')); sys.stdout.flush()      # 사용자 화면에만 보인다
     except Exception: pass
 
 def after(d):

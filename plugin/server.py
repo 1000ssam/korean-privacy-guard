@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _c = os.environ.get('STG_STATE_DIR') or os.environ.get('CLAUDE_PLUGIN_DATA')
 if _c and '$' not in _c: sys.pycache_prefix = os.path.join(_c, 'pycache')   # 플러그인 폴더에는 쓰지 않고, 다음 실행을 빠르게 한다
 else: sys.dont_write_bytecode = True
-from stg import VERSION
+from stg import VERSION, update
 from stg.service import SPEC, call
 PROTOCOLS = ('2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05')
 
@@ -19,7 +19,8 @@ def answer(m, elicit=None):
     elif k == 'ping': r = {}
     elif k == 'tools/list': r = {'tools': SPEC}
     elif k == 'tools/call':
-        p = m.get('params') or {}; out, bad = call(p.get('name'), p.get('arguments'), elicit)
+        p = m.get('params') or {}; out, bad = call(p.get('name'), p.get('arguments'), elicit); new = update.notice() if isinstance(out, dict) else ''
+        if new: out = {**out, '새 판 안내': new + ' 이 말을 사용자에게 그대로 전하세요. 사용자가 말하기 전에는 업데이트하지 마세요.'}      # 대화창 훅이 없는 안티그래비티는 여기서만 알 수 있다
         r = {'content': [{'type': 'text', 'text': json.dumps(out, ensure_ascii=False)}], 'isError': bad}
     else: return {'jsonrpc': '2.0', 'id': i, 'error': {'code': -32601, 'message': 'method not found'}}
     return {'jsonrpc': '2.0', 'id': i, 'result': r}
@@ -53,6 +54,7 @@ class Line:
 
 def main():
     io = Line(sys.stdin.buffer, sys.stdout.buffer); sys.stdout = sys.stderr      # 실수로 찍은 글이 통신을 깨지 않게 한다
+    update.start()
     while True:
         m = io.read()
         if m is None: return

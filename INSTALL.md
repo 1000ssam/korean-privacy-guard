@@ -95,6 +95,14 @@ python3 korean-privacy-guard/scripts/cli.py view "$PWD/sample.csv"
 
 스킬 폴더가 따로 있는 앱이라면 `skill/korean-privacy-guard` 폴더를 그 앱의 스킬 폴더에 복사해도 됩니다.
 
+## 업데이트
+
+- Claude Code: `claude plugin marketplace update korean-privacy-guard`를 먼저 실행하고 `claude plugin update korean-privacy-guard@korean-privacy-guard`를 실행합니다. 앞 명령을 빼면 새 판이 있어도 "이미 최신"이라고 나옵니다.
+- Codex: `codex plugin marketplace upgrade korean-privacy-guard`
+- 안티그래비티: 저장소를 새로 받아 `agy plugin install ./korean-privacy-guard/plugin`을 다시 실행합니다. 앱만 쓰면 `plugin` 폴더를 덮어씁니다.
+
+끝나면 사용자가 프로그램을 다시 켜야 합니다. **Codex와 ChatGPT 데스크톱 앱은 훅을 다시 신뢰해야 하며, 그 전에는 막지 않는다고 꼭 알리세요.** 그다음 3번대로 확인합니다.
+
 ## 지우기
 
 - Claude Code: `claude plugin uninstall korean-privacy-guard@korean-privacy-guard`
